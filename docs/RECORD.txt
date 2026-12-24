@@ -1,0 +1,15 @@
+이 증명을 만든 과정의 기록
+
+이 증명은 AI(Claude Code)와의 긴 대화 속에서 만들어졌다. 모든 질문과 답, 실행한 모든 명령과 그 출력을 저장소 주인이 파일
+하나로 보관하고 있다. 사적인 대화라서 공개하지 않는다. 아래의 지문은 그 파일이 그날 이후로 바뀌지 않았다는 것을 나중에
+보여 주기 위한 것이다. 파일이 한 글자라도 달라지면 지문이 달라진다.
+
+The record of how this proof was made: the whole conversation with the AI that wrote it, every command and its complete
+output. The owner of this repository keeps it; it is private. The fingerprint shows later that it has not been changed.
+
+   omok-ai-backup-2026-12-24.zip
+   SHA-256 7da946b8473cf7438b5b1ae5b5a3e4d0c709af26fe1bc8bac44cb548fc340204
+   24 December 2026 (UTC), 5,887,106 bytes
+
+   sha256sum omok-ai-backup-2026-12-24.zip                      Linux
+   certutil -hashfile omok-ai-backup-2026-12-24.zip SHA256      Windows

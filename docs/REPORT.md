@@ -256,6 +256,7 @@ build/check build/f5-a1.cert
 질문은 저장소 주인의 오목 AI 프로젝트([omok-ai](https://github.com/baesunghu/omok-ai))에서 나왔다. 11×11에 집중하고 엄밀하게 재검증하자는 방향도 저장소 주인이 정했다.
 증명기, 채점기, Coq와 Lean 증명, 문서는 2026년 12월에 Claude Code(AI)가 썼다. 자리 추천에는 공개 엔진 [Rapfi](https://github.com/dhbloo/rapfi)를 썼다.
 정리가 맞는지는 누가 썼는지와 상관없이 Coq나 Lean으로 확인할 수 있다.
+작업 과정의 전체 기록은 저장소 주인이 따로 보관하고, 그 파일의 지문만 [RECORD.txt](RECORD.txt)에 적어 두었다.
 
 ## 9. 검토를 기다린다
 
