@@ -22,7 +22,7 @@ theorem first_player_wins_within : WinsWithin 39 empty            -- Lean
 
 - **이기는 첫 수는 정중앙이 아니라 바로 옆 칸이다.** 첫 수는 흑이 고르므로 이기는 첫 수가 하나 있으면 충분하다. 정중앙에 두어도 이기는지는 별개의 질문이고 아직 모른다([정중앙에서 시작하면](docs/CENTRE.md)).
 - **백의 응수는 하나도 빼지 않았다.** 첫 응수 120가지와 그 뒤의 모든 응수를 끝까지 따졌다. 채점기 넷(C++, Python, Coq, Lean)이 모두 통과시켰다. 느린 Python만 무작위로 뽑은 일부를 보았고, 나머지 셋은 하나도 빼지 않고 보았다. Coq와 Lean의 채점기는 채점 방법이 옳다는 것까지 증명되어 있다.
-- **다른 컴퓨터에서도 확인했다.** GitHub의 컴퓨터가 이 저장소의 파일만 가지고 Coq 8.18, Rocq 9.3.1, Lean 4로 처음부터 끝까지 돌려 모두 통과했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215)). 증명서를 수첩에서 다시 만들어 C++와 Python으로 채점하는 것도 통과했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51607885936)).
+- **다른 컴퓨터에서도 확인했다.** GitHub의 컴퓨터가 이 저장소의 파일만 가지고 Coq 8.18, Rocq 9.3.1, Lean 4로 처음부터 끝까지 돌려 모두 통과했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215)). 증명서를 수첩에서 다시 만들어 C++와 Python으로 채점하는 것도 통과했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51632471230)).
 - **새로운 것은 증명이다.** 흑이 이긴다는 말 자체는 중국 오목 애호가들 사이에 적어도 2016년부터 있었다. 누구나 다시 확인할 수 있는 증명은 찾지 못했다([보고서 7절](docs/REPORT.md#7-이미-알려진-것과-새로운-것)).
 - **이 분야의 연구자가 아직 검토하지 않았다.** 틀린 곳이나 먼저 나온 증명을 안다면 [이슈](https://github.com/baesunghu/gomoku-11x11-proof/issues)로 알려 주면 고맙겠다.
 
@@ -46,7 +46,7 @@ sudo apt install coq python3
 formal/verify.sh f5-a1
 ```
 
-65가지 전부와 정리까지 확인하기(코어 4개로 약 1시간):
+65가지 전부와 정리까지 확인하기(코어 4개로 1시간에서 1시간 반):
 
 ```bash
 formal/verify.sh
@@ -66,7 +66,7 @@ cd lean && python3 lists.py && lake build
 
 ### 아무것도 설치하지 않고
 
-GitHub 계정만 있으면 된다. 이 저장소를 포크하고, 포크한 저장소의 Actions 탭에서 워크플로를 켠 다음 `proof`를 골라 `Run workflow`를 누른다. GitHub의 컴퓨터가 Coq 8.18, Rocq 9.3.1, Lean 4로 전부 확인한다. 가장 느린 것이 약 1시간 걸린다.
+GitHub 계정만 있으면 된다. 이 저장소를 포크하고, 포크한 저장소의 Actions 탭에서 워크플로를 켠 다음 `proof`를 골라 `Run workflow`를 누른다. GitHub의 컴퓨터가 Coq 8.18, Rocq 9.3.1, Lean 4로 전부 확인한다. 가장 느린 것이 1시간에서 1시간 반 걸린다.
 
 ### 두어 보기
 
@@ -93,7 +93,7 @@ build/check a1.cert
 ```
 
 마지막 줄에 `VERIFIED`와 `claim: 11x11 freestyle, f5 a1, black to move: black wins`가 나오면 "1.f5 a1에서 흑이 반드시 이긴다"가 확인된 것이다. 파이썬 채점기(`python tools/check.py a1.cert --sample 300`)로 한 번 더 볼 수 있다(Linux에서는 `python` 대신 `python3`이라고 친다).
-응수 65가지를 모두 확인하려면 `python tools/finish.py build/f5 --known "books/11x11/f5/*.book" f5`를 돌린다(리눅스, 코어 4개로 20분에서 1시간).
+응수 65가지를 모두 확인하려면 `python tools/finish.py build/f5 --known "books/11x11/f5/*.book" f5`를 돌린다(코어 4개로 20분에서 1시간). 이 명령들은 GitHub의 Windows 컴퓨터와 Linux 컴퓨터에서 그대로 돌려 보았고, 65가지 모두 통과했다([Windows 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621701303), [Linux 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51632471230)).
 
 좌표는 `열 글자 + 행 번호`다. `f6`은 11×11의 한가운데, `a1`은 왼쪽 위 구석이다.
 
@@ -145,7 +145,7 @@ build/prove11 --guide net/guide11.net --seconds 600 --threads 4 --book my.book -
 | `books/11x11/f6-*.book` | 첫 수 f6에서 채점기를 통과한 증명의 수첩 |
 | `books/11x11/partial/` | 응수 하나만 빼고 이긴 국면의 수첩. `e5-g5-e7`은 f6 e5 g5 다음 e7을 뺀 모든 응수라는 뜻이다 |
 | `books/11x11/open/` | 아직 안 풀린 국면(첫 수 f6)을 이어서 풀 때 쓰는 자료. 지금까지 증명한 국면을 모두 모았다 |
-| `tests/` | `test_core.cpp`(모양·구역을 단순한 코드와 비교), `test_check.py`(채점기가 틀린 증명서를 거부하는지), `test_rules.py`(Coq와 Lean에 적힌 규칙이 단순한 프로그램이나 엔진의 기보와 맞는지) |
+| `tests/` | `test_core.cpp`(모양·구역을 단순한 코드와 비교), `test_check.py`(채점기가 틀린 증명서를 거부하는지), `test_kernel.py`(Coq의 빠른 계산 장치와 핵심부의 답이 같은지), `test_rules.py`(Coq와 Lean에 적힌 규칙이 단순한 프로그램이나 엔진의 기보와 맞는지) |
 
 ## 어디서 왔나
 

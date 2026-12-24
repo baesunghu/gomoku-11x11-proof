@@ -56,7 +56,7 @@ sudo apt install coq python3
 ./verify.sh f5-a1
 ```
 
-정리 전체를 확인하기(응수 65가지, 코어 4개로 약 1시간):
+정리 전체를 확인하기(응수 65가지, 코어 4개로 1시간에서 1시간 반):
 
 ```bash
 ./verify.sh
@@ -86,7 +86,7 @@ Coq에 딸린 별도의 검사기(`coqchk`, 새 이름 `rocqchk`)로 컴파일�
 python3 recheck.py f5-a1
 ```
 
-`native.py`로는 목록 65개와 정리 전부를 세 버전(Coq 8.18, Coq 8.20.1, Rocq 9.3.1)으로 해 보았고 통과했다. 기록은 `RESULT.txt`에 있다. GitHub에서는 워크플로 `extra`가 이 둘을 한다.
+두 가지 모두 목록 65개와 정리 전부를 해 보았고 통과했다. 기록은 `RESULT.txt`에 있다. GitHub에서는 워크플로 `extra`가 이 둘을 한다.
 
 `./verify.sh`의 마지막에는 정리들이 의지하는 가정의 목록이 나온다. 거기에 Coq의 기계어 정수(`Uint63`)와 배열(`PArray`) 말고 다른 것이 있으면 안 된다. 있으면 `verify.sh`가 오류를 내고 멈춘다.
 

@@ -104,6 +104,14 @@ Two complete checks of 24 December 2026, Linux x86-64, up to 4 runs in parallel,
    rocqchk also names four types of the library (eq, eq_dep, eq_true, null) whose indices do not count for their universe level;
    that is the ordinary rule of Coq, not an assumption of this proof.
 
+   On a computer of GitHub (point 8) ./recheck.py has then let rocqchk compute every one of the 65 lists of moves again, from the
+   compiled files, with its evaluation machine switched on (option -bytecode-compiler yes), and check Main, Larger, SmallBoards
+   and Examples: all accepted. In these runs the library was taken as checked. That is why rocqchk then also names what the
+   library modules Under_rel and Nat.PrivateImplementsBitwiseSpec prove: they hide their proofs behind a signature. The complete
+   check above went through those proofs, and its list does not name them. rocqchk runs the bytecode that it finds in the
+   compiled files and does not compile the definitions again (see COQ_BUGS.md), so this repeats the computation but is not
+   independent of the compiler for bytecode. Point 5 is.
+
 5. ANOTHER WAY OF COMPUTING. ./native.py has checked the same 65 lists and Main.v with native_compute, which runs the checker as
    machine code made by the OCaml compiler, where points 1 and 2 use vm_compute, an interpreter for bytecode. All accepted, with
    the assumptions of point 2, by three versions:
@@ -111,12 +119,19 @@ Two complete checks of 24 December 2026, Linux x86-64, up to 4 runs in parallel,
    Coq 8.18.0, built from the source package of Ubuntu 24.04 (coq_8.18.0+dfsg.orig.tar.xz) with ./configure -native-compiler
       ondemand and OCaml 4.14.1, on the machine of points 1 and 2; 1.7 hours of processor time. (This was native.py of commit
       86383a6. Since then only the way in which it finds Coq and names its version has changed.)
-   Coq 8.20.1, image coqorg/coq:8.20.1-native, on a computer of GitHub (point 7); 16 minutes.
-   Rocq 9.3.1, image rocq/rocq-prover:9.3.1-native, on a computer of GitHub (point 7); 12 minutes.
+   Coq 8.20.1, image coqorg/coq:8.20.1-native, on a computer of GitHub (point 8); 16 minutes.
+   Rocq 9.3.1, image rocq/rocq-prover:9.3.1-native, on a computer of GitHub (point 8); 12 minutes.
 
    The false claim that 21 stones are enough in the list f5-a10 (22 is right) was refused by the first one.
 
-6. Two files were added after the complete checks. Both versions have accepted them.
+6. WITHOUT ANY MACHINE FOR COMPUTING. The kernel of Coq can also go through a computation step by step itself, about 50 times slower.
+   tests/test_kernel.py has taken one small position out of each of the 65 lists (25 to 86 moves of Black) and asked three
+   times: the right list, the same with one stone less, and a list with one changed move. The plain kernels of 8.18 and 9.3.1
+   have proven the answers of vm_compute each time: 65 times yes for the right list, 128 times no, and 2 times yes for a
+   changed list (there the other move wins as well).
+   That of 8.18 has also accepted the whole list f5-a10, 120,372 moves, in 2.3 hours (python3 tests/test_kernel.py --whole a10).
+
+7. Two files were added after the complete checks. Both versions have accepted them.
 
    Larger.v: five_on_larger_boards on s : (forall c, on_board c -> on (fst s + fst c, snd s + snd c)) -> gets_five on 39 empty_board.
    If White only defends, Black makes five in a row on every board that contains an 11 x 11 square, wherever the square lies. The
@@ -126,14 +141,21 @@ Two complete checks of 24 December 2026, Linux x86-64, up to 4 runs in parallel,
    win in tic-tac-toe, he can with three in a row on a 4 x 4 board, and with 11 and 5 the definition is that of Game.v. These
    theorems have no assumptions at all.
 
-7. THE SAME ON OTHER MACHINES. Computers of GitHub (ubuntu-24.04, 4 cores) have run ./verify.sh on the files of commit b631ba3,
+8. THE SAME ON OTHER MACHINES. Computers of GitHub (ubuntu-24.04, 4 cores) have run ./verify.sh on the files of commit b631ba3,
    with Coq 8.18 from the package of Ubuntu (56 minutes) and with Rocq 9.3.1 from the image rocq/rocq-prover:9.3.1 of the Rocq
    team (51 minutes): all 65 lists, Main.v and Larger.v accepted, with the same assumptions. The first one has also refused the
    six spoiled lists of refuse.py. The jobs "Coq 8.18" and "Rocq 9.3.1" of
    https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215
 
-   The workflow "extra" has run ./native.py there with Coq 8.20.1 and with Rocq 9.3.1, on the files of commit e0b4e9c:
+   The workflow "extra" has run ./native.py there with Coq 8.20.1 and with Rocq 9.3.1, on the files of commit e0b4e9c
+   (point 5), and ./recheck.py with Rocq 9.3.1, after a complete ./verify.sh (point 4; 167 minutes together):
    https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621224578
+
+   The workflow "programs" has run tests/test_kernel.py there with Coq 8.18, with the answers of point 6, on commit 8058a82:
+   https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51632471230
+
+   ./verify.sh has succeeded there a second time with both versions, on commit 86383a6:
+   https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51620313444
    (GitHub deletes the logs after about 90 days.)
 
 SHA-256 of the files that were checked:

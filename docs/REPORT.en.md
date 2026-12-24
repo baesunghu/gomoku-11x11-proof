@@ -42,13 +42,13 @@ The rules are freestyle: five **or more** in a row win, there are no forbidden m
 ## What has to be trusted
 
 - [`Game.v`](../formal/Game.v), about one page: the rules and the definition of "Black can force a win".
-- Coq, including its primitive integers and arrays, which do the computing. The same files have been checked completely with two versions, Coq 8.18 and Rocq 9.3.1 (Rocq is the new name of Coq). All lists and the theorem have also been accepted with the second way in which Coq can compute; it runs the checker as machine code instead of bytecode ([`native.py`](../formal/native.py), with Coq 8.18, Coq 8.20.1 and Rocq 9.3.1). We compared the development with the [list of known critical bugs](https://github.com/rocq-prover/rocq/blob/master/dev/doc/critical-bugs.md) that comes with version 9.3.1 (109 entries) and found none that it touches ([details in Korean](../formal/COQ_BUGS.md)).
+- Coq, including its primitive integers and arrays, which do the computing. The same files have been checked completely with two versions, Coq 8.18 and Rocq 9.3.1 (Rocq is the new name of Coq). All lists and the theorem have also been accepted with the second way in which Coq can compute; it runs the checker as machine code instead of bytecode ([`native.py`](../formal/native.py), with Coq 8.18, Coq 8.20.1 and Rocq 9.3.1). And rocqchk, the small separate checker that comes with Rocq, has gone over all compiled files and computed every list once more ([`recheck.py`](../formal/recheck.py)). The plain kernel of Coq, which needs no such machine and is about 50 times slower, gives the same answers on a small position out of each of the 65 lists and has accepted the whole list of 1.f5 a10, 120,372 moves ([`test_kernel.py`](../tests/test_kernel.py)). We compared the development with the [list of known critical bugs](https://github.com/rocq-prover/rocq/blob/master/dev/doc/critical-bugs.md) that comes with version 9.3.1 (109 entries) and found none that it touches ([details in Korean](../formal/COQ_BUGS.md)).
 
 The Lean proof does not rest on Coq at all. The rules ([`Game.lean`](../lean/Gomoku/Game.lean)), the checker and the proof that it is right were written once more for Lean; only the lists of Black's moves are shared, and they need no trust. Its price is that Lean runs the checker as compiled code (`native_decide`), so one has to trust Lean's compiler as well as its kernel ([details in Korean](../lean/README.md)). If the rules are written down correctly, both proofs can be wrong together only if two separately built systems fail in the same place.
 
 The search programs, the neural networks and the certificates do not have to be trusted. The checker is written in Coq and proven sound there, and Coq itself has run it on the lists of all 65 replies, 15,419,450 moves of Black in total. The Lean checker has read the same lists. For each move of Black it tries all replies of White, cell by cell. Two more checkers, in C++ and in Python, share no code with the prover or with each other. The C++ one has verified all 7,610,995 lines, the Python one 200 random lines of each certificate.
 
-The three complete checks (Coq 8.18, Rocq 9.3.1 and Lean 4) have also been run on the computers of GitHub, from nothing but the files of this repository, and all of them succeeded ([log](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215)). The same computers have made the 65 certificates once more from the books and checked them with the C++ and Python checkers ([log](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51607885936)). They have also run `native.py` ([log](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621224578)). All this runs again whenever one of the files concerned changes.
+The three complete checks (Coq 8.18, Rocq 9.3.1 and Lean 4) have also been run on the computers of GitHub, from nothing but the files of this repository, and all of them succeeded ([log](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215)). The same computers have made the 65 certificates once more from the books and checked them with the C++ and Python checkers ([log](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51632471230)). A Windows computer has done the same with programs made by the compiler of Microsoft ([log](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621701303)). Computers of GitHub have also run `native.py` and `recheck.py` ([log](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621224578)). All this runs again whenever one of the files concerned changes.
 
 Two mistakes were found and repaired on the way, and both are worth knowing. The C++ checker once read "all replies except these" too generously (the 65 certificates of this result have no exceptions). And the first definition of "winning strategy" would have counted a strategy that fills the board, which is a draw; the definition by moves was right. No proof assistant can find a mistake of the second kind. That is why `Game.v` should be read by people; [`Examples.v`](../formal/Examples.v) shows on small examples what its definitions say.
 
@@ -75,7 +75,7 @@ sudo apt install coq python3
 formal/verify.sh f5-a1
 ```
 
-All 65 cases and the theorem, about one hour on four cores:
+All 65 cases and the theorem, one to one and a half hours on four cores:
 
 ```bash
 formal/verify.sh
@@ -87,7 +87,7 @@ The same in Lean 4 ([installation](https://lean-lang.org/install/)), about ten t
 cd lean && python3 lists.py && lake build
 ```
 
-Without installing anything: fork the repository, enable the workflows on the Actions tab of the fork and start `proof` with "Run workflow". The computers of GitHub then check everything with Coq 8.18, Rocq 9.3.1 and Lean 4. The slowest of the three takes about one hour.
+Without installing anything: fork the repository, enable the workflows on the Actions tab of the fork and start `proof` with "Run workflow". The computers of GitHub then check everything with Coq 8.18, Rocq 9.3.1 and Lean 4. The slowest of the three takes one to one and a half hours.
 
 ## The longest game
 
