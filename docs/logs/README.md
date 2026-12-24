@@ -6,7 +6,7 @@
 
 | 파일 | 확인한 것 | 실행 | 커밋 |
 |---|---|---|---|
-| `first_coq_8.18.txt`, `first_rocq_9.3.1.txt`, `first_lean_4.txt` | 증명 전체를 Coq 8.18, Rocq 9.3.1, Lean 4로. 망가뜨린 목록을 거절하는지도 보았다 | [51606134215](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215) | `b631ba3` |
+| `first_coq_8.18.txt`, `first_rocq_9.3.1.txt`, `first_lean_4.txt` | 증명 전체를 Coq 8.18, Rocq 9.3.1, Lean 4로. 망가뜨린 목록을 거절하는지도 보았다(Coq 8.18과 Lean) | [51606134215](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215) | `b631ba3` |
 | `second_coq_8.18.txt`, `second_rocq_9.3.1.txt`, `second_lean_4.txt` | 같은 것을 한 번 더 | [51620313444](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51620313444) | `86383a6` |
 | `native_coq_8.20.1.txt`, `native_rocq_9.3.1.txt` | 증명 전체를 Coq의 다른 계산 방법(기계어)으로 | [51621224578](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621224578) | `e0b4e9c` |
 | `rocqchk_9.3.1.txt` | 컴파일된 파일을 Rocq에 딸린 별도의 검사기로 | 위와 같음 | `e0b4e9c` |
