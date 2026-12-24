@@ -1,1 +1,0 @@
-# gomoku-11x11-proof
