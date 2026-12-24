@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564 566" width="564" height="566" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+<rect width="564" height="566" fill="#ffffff"/>
+<rect x="29" y="31" width="522" height="522" rx="6" fill="#f3c766"/>
+<path d="M60 62H520M60 62V522" stroke="#4a3208" stroke-width="1.8" fill="none"/>
+<text x="60" y="24" font-size="14" text-anchor="middle" fill="#15120d">a</text>
+<text x="23" y="67" font-size="14" text-anchor="end" fill="#15120d">1</text>
+<path d="M60 108H520M106 62V522" stroke="#4a3208" stroke-width="1" fill="none"/>
+<text x="106" y="24" font-size="14" text-anchor="middle" fill="#15120d">b</text>
+<text x="23" y="113" font-size="14" text-anchor="end" fill="#15120d">2</text>
+<path d="M60 154H520M152 62V522" stroke="#4a3208" stroke-width="1" fill="none"/>
+<text x="152" y="24" font-size="14" text-anchor="middle" fill="#15120d">c</text>
+<text x="23" y="159" font-size="14" text-anchor="end" fill="#15120d">3</text>
+<path d="M60 200H520M198 62V522" stroke="#4a3208" stroke-width="1" fill="none"/>
+<text x="198" y="24" font-size="14" text-anchor="middle" fill="#15120d">d</text>
+<text x="23" y="205" font-size="14" text-anchor="end" fill="#15120d">4</text>
+<path d="M60 246H520M244 62V522" stroke="#4a3208" stroke-width="1" fill="none"/>
+<text x="244" y="24" font-size="14" text-anchor="middle" fill="#15120d">e</text>
+<text x="23" y="251" font-size="14" text-anchor="end" fill="#15120d">5</text>
+<path d="M60 292H520M290 62V522" stroke="#4a3208" stroke-width="1" fill="none"/>
+<text x="290" y="24" font-size="14" text-anchor="middle" fill="#15120d">f</text>
+<text x="23" y="297" font-size="14" text-anchor="end" fill="#15120d">6</text>
+<path d="M60 338H520M336 62V522" stroke="#4a3208" stroke-width="1" fill="none"/>
+<text x="336" y="24" font-size="14" text-anchor="middle" fill="#15120d">g</text>
+<text x="23" y="343" font-size="14" text-anchor="end" fill="#15120d">7</text>
+<path d="M60 384H520M382 62V522" stroke="#4a3208" stroke-width="1" fill="none"/>
+<text x="382" y="24" font-size="14" text-anchor="middle" fill="#15120d">h</text>
+<text x="23" y="389" font-size="14" text-anchor="end" fill="#15120d">8</text>
+<path d="M60 430H520M428 62V522" stroke="#4a3208" stroke-width="1" fill="none"/>
+<text x="428" y="24" font-size="14" text-anchor="middle" fill="#15120d">i</text>
+<text x="23" y="435" font-size="14" text-anchor="end" fill="#15120d">9</text>
+<path d="M60 476H520M474 62V522" stroke="#4a3208" stroke-width="1" fill="none"/>
+<text x="474" y="24" font-size="14" text-anchor="middle" fill="#15120d">j</text>
+<text x="23" y="481" font-size="14" text-anchor="end" fill="#15120d">10</text>
+<path d="M60 522H520M520 62V522" stroke="#4a3208" stroke-width="1.8" fill="none"/>
+<text x="520" y="24" font-size="14" text-anchor="middle" fill="#15120d">k</text>
+<text x="23" y="527" font-size="14" text-anchor="end" fill="#15120d">11</text>
+<circle cx="290" cy="246" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="290" y="251" font-size="14" text-anchor="middle" fill="#ffffff">1</text>
+<circle cx="290" cy="200" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="290" y="205" font-size="14" text-anchor="middle" fill="#15120d">2</text>
+<circle cx="244" cy="338" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="244" y="343" font-size="14" text-anchor="middle" fill="#ffffff">3</text>
+<circle cx="244" cy="292" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="244" y="297" font-size="14" text-anchor="middle" fill="#15120d">4</text>
+<circle cx="290" cy="384" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="290" y="389" font-size="14" text-anchor="middle" fill="#ffffff">5</text>
+<circle cx="198" cy="292" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="198" y="297" font-size="14" text-anchor="middle" fill="#15120d">6</text>
+<circle cx="336" cy="338" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="336" y="343" font-size="14" text-anchor="middle" fill="#ffffff">7</text>
+<circle cx="244" cy="246" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="244" y="251" font-size="14" text-anchor="middle" fill="#15120d">8</text>
+<circle cx="152" cy="338" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="152" y="343" font-size="14" text-anchor="middle" fill="#ffffff">9</text>
+<circle cx="198" cy="338" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="198" y="343" font-size="14" text-anchor="middle" fill="#15120d">10</text>
+<circle cx="244" cy="430" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="244" y="435" font-size="14" text-anchor="middle" fill="#ffffff">11</text>
+<circle cx="382" cy="292" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="382" y="297" font-size="14" text-anchor="middle" fill="#15120d">12</text>
+<circle cx="198" cy="384" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="198" y="389" font-size="14" text-anchor="middle" fill="#ffffff">13</text>
+<circle cx="290" cy="292" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="290" y="297" font-size="14" text-anchor="middle" fill="#15120d">14</text>
+<circle cx="336" cy="292" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="336" y="297" font-size="14" text-anchor="middle" fill="#ffffff">15</text>
+<circle cx="106" cy="292" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="106" y="297" font-size="14" text-anchor="middle" fill="#15120d">16</text>
+<circle cx="152" cy="292" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="152" y="297" font-size="14" text-anchor="middle" fill="#ffffff">17</text>
+<circle cx="198" cy="154" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="198" y="159" font-size="14" text-anchor="middle" fill="#15120d">18</text>
+<circle cx="244" cy="154" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="244" y="159" font-size="14" text-anchor="middle" fill="#ffffff">19</text>
+<circle cx="152" cy="200" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="152" y="205" font-size="14" text-anchor="middle" fill="#15120d">20</text>
+<circle cx="198" cy="246" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="198" y="251" font-size="14" text-anchor="middle" fill="#ffffff">21</text>
+<circle cx="106" cy="246" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="106" y="251" font-size="14" text-anchor="middle" fill="#15120d">22</text>
+<circle cx="244" cy="108" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="244" y="113" font-size="14" text-anchor="middle" fill="#ffffff">23</text>
+<circle cx="106" cy="200" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="106" y="205" font-size="14" text-anchor="middle" fill="#15120d">24</text>
+<circle cx="106" cy="154" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="106" y="159" font-size="14" text-anchor="middle" fill="#ffffff">25</text>
+<circle cx="382" cy="108" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="382" y="113" font-size="14" text-anchor="middle" fill="#15120d">26</text>
+<circle cx="336" cy="154" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="336" y="159" font-size="14" text-anchor="middle" fill="#ffffff">27</text>
+<circle cx="244" cy="200" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="244" y="205" font-size="14" text-anchor="middle" fill="#15120d">28</text>
+<circle cx="198" cy="200" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="198" y="205" font-size="14" text-anchor="middle" fill="#ffffff">29</text>
+<circle cx="336" cy="384" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="336" y="389" font-size="14" text-anchor="middle" fill="#15120d">30</text>
+<circle cx="152" cy="430" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="152" y="435" font-size="14" text-anchor="middle" fill="#ffffff">31</text>
+<circle cx="152" cy="476" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="152" y="481" font-size="14" text-anchor="middle" fill="#15120d">32</text>
+<circle cx="152" cy="384" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="152" y="389" font-size="14" text-anchor="middle" fill="#ffffff">33</text>
+<circle cx="152" cy="246" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="152" y="251" font-size="14" text-anchor="middle" fill="#15120d">34</text>
+<circle cx="106" cy="384" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="106" y="389" font-size="14" text-anchor="middle" fill="#ffffff">35</text>
+<circle cx="244" cy="384" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="244" y="389" font-size="14" text-anchor="middle" fill="#15120d">36</text>
+<circle cx="198" cy="430" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="198" y="435" font-size="14" text-anchor="middle" fill="#ffffff">37</text>
+<circle cx="106" cy="430" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="106" y="435" font-size="14" text-anchor="middle" fill="#15120d">38</text>
+<circle cx="336" cy="200" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="336" y="205" font-size="14" text-anchor="middle" fill="#ffffff">39</text>
+<circle cx="336" cy="246" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="336" y="251" font-size="14" text-anchor="middle" fill="#15120d">40</text>
+<circle cx="290" cy="476" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="290" y="481" font-size="14" text-anchor="middle" fill="#ffffff">41</text>
+<circle cx="336" cy="522" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="336" y="527" font-size="14" text-anchor="middle" fill="#15120d">42</text>
+<circle cx="106" cy="476" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="106" y="481" font-size="14" text-anchor="middle" fill="#ffffff">43</text>
+<circle cx="60" cy="522" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="60" y="527" font-size="14" text-anchor="middle" fill="#15120d">44</text>
+<circle cx="198" cy="476" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="198" y="481" font-size="14" text-anchor="middle" fill="#ffffff">45</text>
+<circle cx="152" cy="522" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="152" y="527" font-size="14" text-anchor="middle" fill="#15120d">46</text>
+<circle cx="244" cy="522" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="244" y="527" font-size="14" text-anchor="middle" fill="#ffffff">47</text>
+<circle cx="60" cy="338" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="60" y="343" font-size="14" text-anchor="middle" fill="#15120d">48</text>
+<circle cx="336" cy="430" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="336" y="435" font-size="14" text-anchor="middle" fill="#ffffff">49</text>
+<circle cx="290" cy="430" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="290" y="435" font-size="14" text-anchor="middle" fill="#15120d">50</text>
+<circle cx="382" cy="476" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="382" y="481" font-size="14" text-anchor="middle" fill="#ffffff">51</text>
+<circle cx="428" cy="522" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="428" y="527" font-size="14" text-anchor="middle" fill="#15120d">52</text>
+<circle cx="336" cy="476" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="336" y="481" font-size="14" text-anchor="middle" fill="#ffffff">53</text>
+<circle cx="244" cy="476" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="244" y="481" font-size="14" text-anchor="middle" fill="#15120d">54</text>
+<circle cx="428" cy="476" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="428" y="481" font-size="14" text-anchor="middle" fill="#ffffff">55</text>
+<circle cx="474" cy="476" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="474" y="481" font-size="14" text-anchor="middle" fill="#15120d">56</text>
+<circle cx="428" cy="338" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="428" y="343" font-size="14" text-anchor="middle" fill="#ffffff">57</text>
+<circle cx="382" cy="384" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="382" y="389" font-size="14" text-anchor="middle" fill="#15120d">58</text>
+<circle cx="382" cy="338" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="382" y="343" font-size="14" text-anchor="middle" fill="#ffffff">59</text>
+<circle cx="290" cy="338" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="290" y="343" font-size="14" text-anchor="middle" fill="#15120d">60</text>
+<circle cx="428" cy="384" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="428" y="389" font-size="14" text-anchor="middle" fill="#ffffff">61</text>
+<circle cx="474" cy="430" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="474" y="435" font-size="14" text-anchor="middle" fill="#15120d">62</text>
+<circle cx="428" cy="292" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="428" y="297" font-size="14" text-anchor="middle" fill="#ffffff">63</text>
+<circle cx="428" cy="430" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="428" y="435" font-size="14" text-anchor="middle" fill="#15120d">64</text>
+<circle cx="290" cy="154" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="290" y="159" font-size="14" text-anchor="middle" fill="#ffffff">65</text>
+<circle cx="382" cy="246" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="382" y="251" font-size="14" text-anchor="middle" fill="#15120d">66</text>
+<circle cx="382" cy="154" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="382" y="159" font-size="14" text-anchor="middle" fill="#ffffff">67</text>
+<circle cx="428" cy="154" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="428" y="159" font-size="14" text-anchor="middle" fill="#15120d">68</text>
+<circle cx="474" cy="62" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="474" y="67" font-size="14" text-anchor="middle" fill="#ffffff">69</text>
+<circle cx="428" cy="108" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="428" y="113" font-size="14" text-anchor="middle" fill="#15120d">70</text>
+<circle cx="428" cy="200" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="428" y="205" font-size="14" text-anchor="middle" fill="#ffffff">71</text>
+<circle cx="428" cy="246" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="428" y="251" font-size="14" text-anchor="middle" fill="#15120d">72</text>
+<circle cx="474" cy="338" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="474" y="343" font-size="14" text-anchor="middle" fill="#ffffff">73</text>
+<circle cx="520" cy="338" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="520" y="343" font-size="14" text-anchor="middle" fill="#15120d">74</text>
+<circle cx="382" cy="430" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="382" y="435" font-size="14" text-anchor="middle" fill="#ffffff">75</text>
+<circle cx="520" cy="292" r="19" fill="#ffffff" stroke="#15120d" stroke-width="1.2"/>
+<text x="520" y="297" font-size="14" text-anchor="middle" fill="#15120d">76</text>
+<circle cx="290" cy="522" r="19" fill="#15120d" stroke="#15120d" stroke-width="1.2"/>
+<text x="290" y="527" font-size="14" text-anchor="middle" fill="#ffffff">77</text>
+<circle cx="290" cy="522" r="21" fill="none" stroke="#d1341f" stroke-width="3"/>
+<circle cx="336" cy="476" r="21" fill="none" stroke="#d1341f" stroke-width="3"/>
+<circle cx="382" cy="430" r="21" fill="none" stroke="#d1341f" stroke-width="3"/>
+<circle cx="428" cy="384" r="21" fill="none" stroke="#d1341f" stroke-width="3"/>
+<circle cx="474" cy="338" r="21" fill="none" stroke="#d1341f" stroke-width="3"/>
+</svg>
