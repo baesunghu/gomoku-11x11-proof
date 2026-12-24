@@ -1,84 +1,82 @@
-Complete check of 24 December 2026, Linux x86-64, up to 4 runs in parallel:
+Two complete checks of 24 December 2026, Linux x86-64, up to 4 runs in parallel, the same files both times:
 
+   A. The Coq Proof Assistant, version 8.18.0, compiled with OCaml 4.14.1 (package of Ubuntu 24.04)
    B. The Rocq Prover, version 9.3.1, compiled with OCaml 5.5.2 (package of Nixpkgs)
-
-The same check with Coq 8.18 is still running (A). It has accepted the version of these files without the number of stones
-completely: see this file in commit baa83fd.
 
 1. THE LISTS OF 1.f5. Every line: build/Won_f5_<reply>.v was accepted, the theorem that Black can force five in a row after
    1.f5 and this reply with at most this number of further stones. White has 120 replies; those in the columns g to k are
    mirror images of the ones below. The times are processor time.
 
    reply   stones     A        B
-   a1        24    ...       142 s
-   a2        24    ...       166 s
-   a3        22    ...       189 s
-   a4        25    ...       227 s
-   a5        25    ...       179 s
-   a6        29    ...       204 s
-   a7        25    ...       199 s
-   a8        25    ...       197 s
-   a9        30    ...       147 s
-   a10       22    ...       151 s
-   a11       26    ...       170 s
-   b1        23    ...       149 s
-   b2        23    ...       178 s
-   b3        24    ...       163 s
-   b4        25    ...       212 s
-   b5        24    ...       173 s
-   b6        25    ...       174 s
-   b7        27    ...       235 s
-   b8        24    ...       150 s
-   b9        26    ...       192 s
-   b10       26    ...       168 s
-   b11       22    ...       136 s
-   c1        28    ...       161 s
-   c2        24    ...       156 s
-   c3        24    ...       172 s
-   c4        24    ...       215 s
-   c5        28    ...       222 s
-   c6        26    ...       236 s
-   c7        26    ...       184 s
-   c8        23    ...       209 s
-   c9        25    ...       164 s
-   c10       24    ...       160 s
-   c11       25    ...       139 s
-   d1        23    ...       196 s
-   d2        25    ...       187 s
-   d3        27    ...       193 s
-   d4        29    ...       237 s
-   d5        26    ...       262 s
-   d6        26    ...       209 s
-   d7        27    ...       230 s
-   d8        28    ...       235 s
-   d9        29    ...       256 s
-   d10       28    ...       166 s
-   d11       24    ...       191 s
-   e1        26    ...       191 s
-   e2        24    ...       190 s
-   e3        28    ...       226 s
-   e4        32    ...      1007 s
-   e5        31    ...      1063 s
-   e6        30    ...       441 s
-   e7        25    ...       256 s
-   e8        25    ...       228 s
-   e9        28    ...       203 s
-   e10       25    ...       205 s
-   e11       23    ...       199 s
-   f1        24    ...       204 s
-   f2        27    ...       178 s
-   f3        26    ...       237 s
-   f4        38    ...      2227 s
-   f6        32    ...      1244 s
-   f7        28    ...       263 s
-   f8        25    ...       232 s
-   f9        25    ...       202 s
-   f10       22    ...       183 s
-   f11       23    ...       220 s
+   a1        24     171 s    142 s
+   a2        24     181 s    166 s
+   a3        22     185 s    189 s
+   a4        25     204 s    227 s
+   a5        25     196 s    179 s
+   a6        29     201 s    204 s
+   a7        25     205 s    199 s
+   a8        25     183 s    197 s
+   a9        30     181 s    147 s
+   a10       22     159 s    151 s
+   a11       26     191 s    170 s
+   b1        23     176 s    149 s
+   b2        23     175 s    178 s
+   b3        24     158 s    163 s
+   b4        25     262 s    212 s
+   b5        24     203 s    173 s
+   b6        25     203 s    174 s
+   b7        27     234 s    235 s
+   b8        24     190 s    150 s
+   b9        26     196 s    192 s
+   b10       26     174 s    168 s
+   b11       22     184 s    136 s
+   c1        28     176 s    161 s
+   c2        24     176 s    156 s
+   c3        24     180 s    172 s
+   c4        24     206 s    215 s
+   c5        28     214 s    222 s
+   c6        26     245 s    236 s
+   c7        26     176 s    184 s
+   c8        23     233 s    209 s
+   c9        25     180 s    164 s
+   c10       24     190 s    160 s
+   c11       25     157 s    139 s
+   d1        23     189 s    196 s
+   d2        25     182 s    187 s
+   d3        27     247 s    193 s
+   d4        29     297 s    237 s
+   d5        26     267 s    262 s
+   d6        26     229 s    209 s
+   d7        27     253 s    230 s
+   d8        28     234 s    235 s
+   d9        29     252 s    256 s
+   d10       28     190 s    166 s
+   d11       24     205 s    191 s
+   e1        26     182 s    191 s
+   e2        24     242 s    190 s
+   e3        28     235 s    226 s
+   e4        32    1248 s   1007 s
+   e5        31    1266 s   1063 s
+   e6        30     577 s    441 s
+   e7        25     351 s    256 s
+   e8        25     237 s    228 s
+   e9        28     241 s    203 s
+   e10       25     229 s    205 s
+   e11       23     219 s    199 s
+   f1        24     196 s    204 s
+   f2        27     218 s    178 s
+   f3        26     225 s    237 s
+   f4        38    2557 s   2227 s
+   f6        32    1472 s   1244 s
+   f7        28     330 s    263 s
+   f8        25     231 s    232 s
+   f9        25     229 s    202 s
+   f10       22     204 s    183 s
+   f11       23     206 s    220 s
 
-   Together: 65 lists, B 4.9 hours.
+   Together: 65 lists, A 5.5 hours, B 4.9 hours.
 
-2. Main.v: accepted. The theorems:
+2. Main.v: accepted by both. The theorems:
 
    first_player_wins_within : wins_within 39 empty_board
    four_winning_first_moves f r : In f [(4, 5); (5, 4); (5, 6); (6, 5)] -> legal (after [f]) r ->
@@ -87,35 +85,68 @@ completely: see this file in commit baa83fd.
    first_player_has_a_winning_strategy : exists s, winning_strategy s empty_board
    second_player_cannot_hold : ~ holds White empty_board
 
-   They assume only the primitive integers and arrays of the Coq library (Print Assumptions, version B):
-   ArrayAxioms.default_set ArrayAxioms.get_make ArrayAxioms.get_out_of_bounds ArrayAxioms.get_set_other
-   ArrayAxioms.get_set_same ArrayAxioms.length_set PrimArray.array PrimArray.default PrimArray.get PrimArray.length
-   PrimArray.make PrimArray.set PrimInt63.add PrimInt63.eqb PrimInt63.int PrimInt63.land PrimInt63.leb PrimInt63.lor
-   PrimInt63.lsl PrimInt63.lsr PrimInt63.ltb PrimInt63.lxor PrimInt63.mul PrimInt63.sub PrimInt63.tail0
-   Uint63Axioms.add_spec Uint63Axioms.eqb_correct Uint63Axioms.eqb_refl Uint63Axioms.land_spec Uint63Axioms.leb_spec
-   Uint63Axioms.lor_spec Uint63Axioms.lsl_spec Uint63Axioms.lsr_spec Uint63Axioms.ltb_spec Uint63Axioms.lxor_spec
-   Uint63Axioms.of_to_Z Uint63Axioms.sub_spec
+   They assume only the primitive integers and arrays of the Coq library (Print Assumptions, version A):
+   PArray.array PArray.default PArray.default_set PArray.get PArray.get_make PArray.get_out_of_bounds
+   PArray.get_set_other PArray.get_set_same PArray.length PArray.length_set PArray.make PArray.set PrimInt63.add
+   PrimInt63.eqb PrimInt63.int PrimInt63.land PrimInt63.leb PrimInt63.lor PrimInt63.lsl PrimInt63.lsr PrimInt63.ltb
+   PrimInt63.lxor PrimInt63.mul PrimInt63.sub PrimInt63.tail0 Uint63.add_spec Uint63.eqb_correct Uint63.eqb_refl
+   Uint63.land_spec Uint63.leb_spec Uint63.lor_spec Uint63.lsl_spec Uint63.lsr_spec Uint63.ltb_spec Uint63.lxor_spec
+   Uint63.of_to_Z Uint63.sub_spec
 
 3. THE LISTS OF 1.f6 (the centre as first move) are not part of this. Coq 8.18 accepted them earlier on the same
    day with the files of commit d9c0bee of baesunghu/omok-ai, where the theorems that are now in Centre.v stood in Main.v;
    see proof/formal/RESULT.txt in that commit. The check with the present files has not been completed.
 
-4. rocqchk, the separate small checker that comes with version 9.3.1, has checked the compiled files Game, Value,
-   Symmetry, Bits, Checker and Position once more, with everything they use from the library: accepted. It lists no axioms
+4. coqchk and rocqchk, the separate small checkers that come with the two versions, have checked the compiled files Game, Value,
+   Symmetry, Bits, Checker and Position once more, with everything they use from the library: accepted. They list no axioms
    but the properties of the primitive integers and arrays; nothing relies on type-in-type, unsafe (co)fixpoints or
-   assumed positivity. (It has no fast evaluation, so it is not used for the lists of moves.)
+   assumed positivity.
    rocqchk also names four types of the library (eq, eq_dep, eq_true, null) whose indices do not count for their universe level;
    that is the ordinary rule of Coq, not an assumption of this proof.
+
+5. ANOTHER WAY OF COMPUTING. ./native.py has checked the same 65 lists and Main.v with native_compute, which runs the checker as
+   machine code made by the OCaml compiler, where points 1 and 2 use vm_compute, an interpreter for bytecode. All accepted, with
+   the assumptions of point 2, by three versions:
+
+   Coq 8.18.0, built from the source package of Ubuntu 24.04 (coq_8.18.0+dfsg.orig.tar.xz) with ./configure -native-compiler
+      ondemand and OCaml 4.14.1, on the machine of points 1 and 2; 1.7 hours of processor time. (This was native.py of commit
+      86383a6. Since then only the way in which it finds Coq and names its version has changed.)
+   Coq 8.20.1, image coqorg/coq:8.20.1-native, on a computer of GitHub (point 7); 16 minutes.
+   Rocq 9.3.1, image rocq/rocq-prover:9.3.1-native, on a computer of GitHub (point 7); 12 minutes.
+
+   The false claim that 21 stones are enough in the list f5-a10 (22 is right) was refused by the first one.
+
+6. Two files were added after the complete checks. Both versions have accepted them.
+
+   Larger.v: five_on_larger_boards on s : (forall c, on_board c -> on (fst s + fst c, snd s + snd c)) -> gets_five on 39 empty_board.
+   If White only defends, Black makes five in a row on every board that contains an 11 x 11 square, wherever the square lies. The
+   assumptions are those of point 2.
+
+   SmallBoards.v: the definitions of Game.v with the size of the board and the length of a row left open. Black cannot force a
+   win in tic-tac-toe, he can with three in a row on a 4 x 4 board, and with 11 and 5 the definition is that of Game.v. These
+   theorems have no assumptions at all.
+
+7. THE SAME ON OTHER MACHINES. Computers of GitHub (ubuntu-24.04, 4 cores) have run ./verify.sh on the files of commit b631ba3,
+   with Coq 8.18 from the package of Ubuntu (56 minutes) and with Rocq 9.3.1 from the image rocq/rocq-prover:9.3.1 of the Rocq
+   team (51 minutes): all 65 lists, Main.v and Larger.v accepted, with the same assumptions. The first one has also refused the
+   six spoiled lists of refuse.py. The jobs "Coq 8.18" and "Rocq 9.3.1" of
+   https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215
+
+   The workflow "extra" has run ./native.py there with Coq 8.20.1 and with Rocq 9.3.1, on the files of commit e0b4e9c:
+   https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621224578
+   (GitHub deletes the logs after about 90 days.)
 
 SHA-256 of the files that were checked:
 29f0c50a6620f643c6c18f4b65d6350e1b9f5a7ac47f665eb7d6f4f5ab62c3a1  Game.v
 7e1263280a8ba319b336c6eb30e24145c6c83a3163f04573692e52981f061699  Value.v
 f40470e066173af2da2126dbc49b71666dc838b85a650bd69bcc5be8fb65af6a  Examples.v
+d168a6d5d05b287f66f60c595c3127c0b225d0fac8d11816bd752c087256a76a  SmallBoards.v
 83a49b546ae3ebf59e1b4b06a21b4230536e663afc9efbb3ff41a5f939578e15  Bits.v
 2e006ac6ca9f9e9f815442dc844936da8bd1bee05c9d58697d2752d91dd18c65  Symmetry.v
 fd34d303e6d4d22ae89275949143ee94985eeaa58bbe7617cdc96da128b176b8  Checker.v
 bbc4ec6bc83f9160e1430656d253e9452b02fb95b44e347507b87777b75062b3  Position.v
 ff2dfa9c3482a99d4e5d4094c0c9bf9d8c861a4d1d70b9f115a1f5afdaa8a6fa  Main.v
+ebf9410dd7cbb426cafb8c3565247e5629106f43b06bef8a26f70d56d4519e98  Larger.v
 5f8985f23ab47523437777f4612e03c6d6b15fd78b005b051d3f0e6448e3ee82  moves.py
 6579c1d6ef0a2e94a9984f043489b74c9e88d2329bb6519feecaf34dc7ad521d  moves/left_out.txt
 15bd0657ee4554fabbf77096cba094911a4dcf15d49465df180ba137626536c5  moves/stones.txt

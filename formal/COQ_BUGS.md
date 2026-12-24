@@ -11,7 +11,7 @@
 
 - 재귀 함수는 15개다. 모두 자연수나 리스트가 한 단계씩 줄어드는 단순한 꼴이다. 함수 안에 숨은 재귀, 서로를 부르는 재귀, 끝나지 않는 재귀(cofix)는 없다.
 - 직접 만든 모듈, 펑터, 공리가 없다. 우주 다형성, SProp, 원시 레코드도 쓰지 않는다. 검사를 끄는 옵션(`Unset ...`)도 없다.
-- 큰 계산은 모두 변수가 없는 식 하나를 가상 기계(`vm_compute`)로 계산해서 `true`가 나오는지 보는 것이다. `native_compute`와 실수(float)는 쓰지 않는다.
+- 큰 계산은 모두 변수가 없는 식 하나를 가상 기계(`vm_compute`)로 계산해서 `true`가 나오는지 보는 것이다. `native_compute`와 실수(float)는 쓰지 않는다. `native_compute`는 `native.py`로 따로 한 번 더 확인할 때만 쓴다.
 - 기계어 정수 연산은 더하기, 빼기, 곱하기, 비트 연산(and, or, xor, 좌우 밀기), 크기 비교, 끝자리 0 세기만 쓴다. 정리가 의지하는 연산의 목록은 `RESULT.txt`에 있다.
 - 배열은 정수만 담는다. 가장 긴 배열은 233,024칸이다.
 
@@ -25,7 +25,7 @@
 | 기계어 정수와 배열 | 4 | `addmuldiv`와 `asr`은 쓰지 않는다. 배열은 한도(4,194,304칸)보다 훨씬 짧고, 배열 안에 변수가 없다 |
 | 가상 기계 | 4 | 인수가 아주 많은 함수, 서로를 부르는 재귀, 경우가 246가지 이상인 타입에서만 생긴다. 하나도 없다 |
 | 문맥 속의 변환(lazy) | 1 | 쓰는 기능만 보아서는 상관없다고 말할 수 없는 유일한 항목이다. 9.3.1에서 고쳐졌고, 9.3.1도 모든 파일을 통과시켰다 |
-| `native_compute` | 4 | 쓰지 않는다 |
+| `native_compute` | 4 | 증명에는 쓰지 않는다. `native.py`로 따로 확인할 때는 쓰지만, 버그가 생기는 조건(상수 배열을 고치기, 실수, 변수가 남은 계산, OCaml로 옮기면 겹치는 이름)이 없다. 목록 하나(`f5-a10`)에서 생긴 OCaml 코드를 열어 보고 확인했다. 네 개가 모두 고쳐진 9.3.1로도 65개를 모두 확인했다 |
 | 그 밖 | 4 | `Proof using`, 집합 라이브러리의 공리, 일부러 조작한 `.vo` 파일에 관한 것이다. 쓰지 않는다 |
 
 ## 9.3.1에 아직 남아 있는 8개
@@ -39,4 +39,4 @@
 | VM conversion entered a mutual fixpoint with the block's last component | 서로를 부르는 재귀가 없다 |
 | VM conversion of stuck matches shifted the arguments of constructors with extended tags | 경우가 246가지 이상인 타입이 없다 |
 | coqchk checks too little about primitive declarations | 별도의 검사기 `coqchk`에만 해당하고, 조작한 파일이 있어야 한다 |
-| rocqchk trusts the serialized VM bytecode segment | 위와 같다 |
+| rocqchk trusts the serialized VM bytecode segment | 위와 같다. `recheck.py`는 직접 컴파일한 파일에만 쓰면 된다 |

@@ -1,7 +1,7 @@
 # `Game.v` 읽는 법
 
 이 증명에서 사람이 판단해야 하는 것은 하나다. **`Game.v`에 적힌 규칙이 우리가 아는 오목과 같은가?** 나머지는 Coq가 확인한다.
-Coq를 몰라도 읽을 수 있게 앞부분을 차례대로 풀어 썼다. 옆에 [`Game.v`](Game.v)를 열어 두고 비교하며 읽으면 된다.
+Coq를 몰라도 읽을 수 있게 앞부분을 차례대로 풀어 썼다. 옆에 [`Game.v`](Game.v)를 열어 두고 비교하며 읽으면 된다. Lean 쪽의 정의([`Game.lean`](../lean/Gomoku/Game.lean))도 이름만 조금 다르고 한 줄씩 짝이 맞는다.
 
 ## 1. 판과 돌
 
@@ -68,7 +68,11 @@ Inductive black_wins (b : board) : Prop :=
 - **영원히 끌 수 없다.** `Inductive`라는 말이 "이 두 규칙을 유한 번 써서 얻는 것만 참"이라는 뜻이다. "언젠가는 이긴다"고 미루기만 하는 것은 참이 아니다.
 - 흑의 수 c가 바로 다섯을 만드는 경우를 `wins_later`에서 따로 막지는 않았다. 그런 수가 있으면 `wins_now`로 이미 이긴 것이라 결과가 달라지지 않는다.
 
-## 4. 전략
+## 4. 몇 개 안에 이긴다
+
+`wins_within n b`는 위와 똑같은 정의에 "흑이 앞으로 놓는 돌이 많아야 n개"라는 제한을 붙인 것이다. n이 0이면 거짓이고, 흑이 한 번 둘 때마다 n이 하나씩 줄어든다.
+
+## 5. 전략
 
 ```coq
 Definition strategy := list cell -> cell.
@@ -81,7 +85,7 @@ Definition strategy := list cell -> cell.
 "경기가 계속된다"(`goes_on`)에도 앞의 세 조건이 그대로 들어 있다. 흑의 수가 규칙에 맞고, 백이 둘 곳이 남아 있고, 백의 다섯이 생기지 않는다.
 `black_wins`와 필승 전략이 정확히 같은 말이라는 것은 [`Value.v`](Value.v)의 `strategy_iff`가 증명한다. 그래서 둘 가운데 이해하기 쉬운 쪽을 읽으면 된다.
 
-## 5. 정리
+## 6. 정리
 
 [`Main.v`](Main.v)의 정리는 이제 한 줄로 읽힌다.
 
@@ -91,7 +95,7 @@ Theorem first_player_wins : black_wins empty_board.
 
 빈 판에서 흑이 둘 차례일 때, 흑은 반드시 이길 수 있다. `Theorem` 다음의 문장은 Coq가 증명을 끝까지 확인했을 때만 통과한다.
 
-## 6. 스스로 확인해 볼 질문
+## 7. 스스로 확인해 볼 질문
 
 읽은 뒤에 답을 먼저 생각해 보고 펼쳐 보면 좋다.
 
@@ -118,6 +122,13 @@ Theorem first_player_wins : black_wins empty_board.
 <details><summary>흑이 돌을 놓을 칸이 없거나 이미 돌이 있는 칸에 두는 경우는?</summary>
 
 흑의 수에도 `legal b c`가 붙어 있다. 규칙에 맞지 않는 수로는 이길 수 없다.
+</details>
+
+<details><summary>정의가 엉뚱한 뜻은 아닌지 시험해 볼 수 있나?</summary>
+
+답을 아는 게임에 넣어 보면 된다. 판의 크기와 줄의 길이만 3으로 바꾸면 틱택토가 되고, 이때 같은 정의에서 "흑이 반드시 이기지는 못한다"가 증명된다. 4×4에서 세 개를 잇는 게임에서는 "흑이 반드시 이긴다"가 증명된다. 둘 다 알려진 결과와 같다([`SmallBoards.v`](SmallBoards.v)).
+
+"다섯"의 정의는 단순한 파이썬 프로그램과도 비교해 보았다. 판 460개에서 답이 모두 같았고, 엔진과 둔 65판도 이 규칙대로 끝까지 다시 두어졌다(`tests/test_rules.py`).
 </details>
 
 <details><summary>이 정의가 틀렸다면 Coq가 알려 주나?</summary>

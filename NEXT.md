@@ -11,16 +11,18 @@
 | 첫 수 f5, 백의 응수 전부(좌우 대칭을 하나로 세면 65가지) | 흑 필승. 증명이 `books/11x11/f5/f5-*.book`에 있다 |
 | C++ 채점기 `src/check.cpp` | 증명서 65개의 모든 줄이 통과 |
 | Python 채점기 `tools/check.py` | 증명서마다 무작위로 뽑은 200줄이 통과 |
-| Coq `formal/Main.v` | `first_player_wins : black_wins empty_board`. 기록은 `formal/RESULT.txt` |
+| Coq `formal/Main.v` | `first_player_wins_within : wins_within 39 empty_board`. Coq 8.18과 Rocq 9.3.1에서 전부 확인했다. 기록은 `formal/RESULT.txt` |
+| Lean `lean/Main.lean` | `first_player_wins_within : WinsWithin 39 empty`. Lean 4.35에서 전부 확인했다. 기록은 `lean/RESULT.txt` |
 | 첫 수 f6(정중앙) | 백의 응수 20가지 가운데 18가지는 흑 필승. 나머지는 국면 두 개(f6 e5 g5 e7, f6 f7 g5 e7)가 **아직 모름**. `formal/Centre.v` |
 
 ## 2. 먼저 할 일
 
-1. **새로운 것이 무엇인지 확실히 하기.** 11×11에서 흑이 이긴다는 말은 중국 오목 애호가들 사이에 2016년부터 있었다(보고서 7절). 확인할 수 있는 증명이나 전체 수순(地毯谱)까지 이미 공개되어 있는지는 모른다. 작업 환경에서 막혀 있어 못 연 페이지를 직접 열어 본다: [知乎 답변](https://www.zhihu.com/question/52004780), [영상](https://www.bilibili.com/video/BV1xJ41187Mh/), [옮겨 실린 글](https://m.hantongwen.com/info/tiyu/201682/PWCQRNAZPWUY.shtml), [ICGA 위키](https://wiki.icga.org/index.php/Gomoku_Family).
+1. **새로운 것이 무엇인지 확실히 하기.** 11×11에서 흑이 이긴다는 말은 중국 오목 애호가들 사이에 적어도 2016년부터 있었다(보고서 7절). 확인할 수 있는 증명이나 전체 수순(地毯谱)까지 이미 공개되어 있는지는 모른다. 작업 환경에서 막혀 있어 못 연 페이지를 직접 열어 본다: [知乎 답변](https://www.zhihu.com/question/52004780), 11×11도 흑 필승이라는 "연구 결과가 있다"고 적은 [知乎의 다른 질문](https://www.zhihu.com/question/24053236), [영상](https://www.bilibili.com/video/BV1xJ41187Mh/), [옮겨 실린 글](https://m.hantongwen.com/info/tiyu/201682/PWCQRNAZPWUY.shtml), [ICGA 위키](https://wiki.icga.org/index.php/Gomoku_Family).
 2. **연구자의 검토 받기.** 아직 이 분야의 연구자가 보지 않았다. 무엇을 물어볼지는 [보고서](docs/REPORT.md) 9절에 있다.
-3. **다른 컴퓨터에서 다시 확인하기.** `formal/verify.sh`를 돌려 `RESULT.txt`와 비교한다. 같은 컴퓨터, 같은 Coq로 한 번 확인한 것과 다른 환경에서 한 번 더 확인한 것은 무게가 다르다. 다른 버전의 Coq(Rocq 9)로도 해 보면 더 좋다.
-4. **정의 읽어 보기.** `formal/Game.v`의 앞부분 한 쪽이 오목 규칙과 맞는지 사람이 읽어야 한다. 이 증명에서 사람이 판단해야 하는 유일한 부분이다. 실제로 "필승 전략"의 정의에서 구멍을 하나 찾아 고친 적이 있다(보고서 3절). 한국어 해설은 `formal/GAME.md`에 있고, `formal/Examples.v`의 예제를 같이 보면 쉽다.
-5. **논문으로 쓴다면 더 필요한 것.** 방법이 얼마나 도움이 되었는지 보여 주는 비교 실험이다. 안내 신경망이 없을 때, 엔진 추천이 없을 때 계산량이 얼마나 늘어나는지 재면 된다(`tools/compare.py`). 꼭 인용할 것은 Allis(1994), 7×7·8×8 논문, 2026년에 나온 15×15의 Lean 4 증명들, 중국 커뮤니티의 글이다(보고서 7절).
+3. **Zenodo에 올리기.** 바꿀 수 없는 날짜와 DOI가 붙은 기록이 되어서, 저장소가 바뀌거나 없어져도 이 판은 남는다. 저장소 주인이 Zenodo에 GitHub로 로그인해 이 저장소를 켜고, 그다음에 GitHub에서 릴리스를 만들면 된다.
+4. **다른 사람이 다시 확인하기.** `formal/verify.sh`나 `lean/`의 `lake build`를 돌려 `RESULT.txt`와 비교한다. Coq 두 버전과 Lean으로, 작업한 컴퓨터와 [GitHub의 컴퓨터](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215)에서 확인했다. 하지만 모두 우리가 적어 둔 명령을 돌린 것이다. 다른 사람이 직접 확인한 것은 무게가 다르다.
+5. **정의 읽어 보기.** `formal/Game.v`의 앞부분 한 쪽이 오목 규칙과 맞는지 사람이 읽어야 한다. 이 증명에서 사람이 판단해야 하는 유일한 부분이다. 한국어 해설은 `formal/GAME.md`에 있다. 실제로 "필승 전략"의 정의에서 구멍을 하나 찾아 고친 적이 있다(보고서 3절). `formal/Examples.v`의 예제를 같이 보면 쉽다.
+6. **논문으로 쓴다면 더 필요한 것.** 방법이 얼마나 도움이 되었는지 보여 주는 비교 실험이다. 안내 신경망이 없을 때, 엔진 추천이 없을 때 계산량이 얼마나 늘어나는지 재면 된다(`tools/compare.py`). 꼭 인용할 것은 Allis(1994), 7×7·8×8 논문, 2026년에 나온 15×15의 Lean 4 증명들, 중국 커뮤니티의 글이다(보고서 7절).
 
 ## 3. 더 알아볼 만한 것
 
@@ -28,7 +30,8 @@
 - **정중앙은 이기는 첫 수인가?** 엔진에게 깊이 물어보면 백이 버틸 것 같다. 그렇다면 "정중앙은 비기고 한 칸 옆은 이긴다"는 재미있는 결과가 된다. 하지만 비긴다는 증명은 이긴다는 증명보다 훨씬 어렵다.
 - **이기는 첫 수는 몇 개인가?** 대칭을 빼면 첫 수는 21가지다. 지금 아는 것은 f5(와 대칭인 e6, g6, f7)가 이긴다는 것뿐이다.
 - **증명 줄이기.** 외워야 하는 조용한 수를 줄이면 사람이 이해할 수 있는 전략에 가까워진다. 응수마다 다른 셋째 수를 써 보고 가장 짧은 것을 고르는 일부터 하면 된다.
-- **더 큰 판.** 증명을 찾지 못한 것은 12와 14다. 13×13과 15×15는 흑 필승으로 알려져 있으니 다시 할 까닭이 없다. 한 크기에서 이긴다고 다른 크기에서도 이긴다는 보장은 없어서 판마다 따로 증명해야 한다.
+- **더 빨리 이기기.** 지금 증명은 흑이 돌을 많아야 39개 쓴다는 것까지 보장한다. 짧은 승리를 노린 적은 없어서 많이 줄일 수 있을 것이다. 15×15의 Lean 증명은 33수 안이라고 한다.
+- **더 큰 판.** 증명을 찾지 못한 것은 12와 14다. 13×13과 15×15는 흑 필승으로 알려져 있으니 다시 할 까닭이 없다. 한 크기에서 이긴다고 다른 크기에서도 이긴다는 보장은 없어서 판마다 따로 증명해야 한다. 백이 막기만 하는 게임이라면 보장이 있다(`formal/Larger.v`).
 - **규칙 바꾸기.** 정확히 다섯 개일 때만 이기는 규칙(표준 오목)이나 렌주는 따로 풀어야 한다.
 
 ## 4. 이어서 돌리는 법
@@ -79,7 +82,7 @@ g++ -std=c++20 -O3 -march=native -o build/export formal/export.cpp -pthread
 mkdir -p build/moves && build/export build/f5-a1.cert build/moves/f5-a1.moves && (cd formal && python3 moves.py pack ../build/moves && ./verify.sh f5-a1)
 ```
 
-목록의 이름이 곧 국면이다. `f5-a1`은 1.f5 a1 다음이라는 뜻이다. 응수를 빼고 이긴 목록은 `formal/moves/left_out.txt`에 뺀 응수가 적힌다. `build/export`가 있으면 `finish.py`가 이 목록까지 만들어 준다.
+목록의 이름이 곧 국면이다. `f5-a1`은 1.f5 a1 다음이라는 뜻이다. 응수를 빼고 이긴 목록은 `formal/moves/left_out.txt`에 뺀 응수가 적힌다. `build/export`가 있으면 `finish.py`가 이 목록까지 만들어 준다. 첫 수 f5의 목록을 바꾸었다면 Lean으로도 확인한다(`cd lean && python3 lists.py && lake build`).
 
 ## 6. 해 보니 이런 것이 통했다
 

@@ -100,6 +100,12 @@ Lean. 26 minutes, 50 minutes of processor time.
    (Larger.lean, Axioms.lean, Examples.lean, SmallBoards.lean, refuse.py and the lines for the first four in lakefile.toml have
    been added after the run.)
 
+4. THE SAME ON ANOTHER MACHINE
+
+   A computer of GitHub (ubuntu-24.04, 4 cores) has built everything from the files of commit b631ba3 with the official
+   release of Lean 4.35.0 (8 minutes), refused the six spoiled lists and run leanchecker. The job "Lean 4" of
+   https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215
+
 SHA-256 of the files (the lists of moves are ../formal/moves/f5-*.xz; their sums stand in ../formal/RESULT.txt):
 308d80190d303c5d7328097021c77e8adfd8d787c6d3fdfd7637081fa9c64ac0  Gomoku.lean
 e82b0b18502c8e2903fc13057d2728ee7c9a587c8527984eb8643707083ae622  Main.lean
