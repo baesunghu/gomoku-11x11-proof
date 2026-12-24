@@ -2,6 +2,7 @@
 #   certificates   builds the prover and the checkers, runs their tests, makes the 65 certificates of 1.f5 once more from the
 #                  books and lets the C++ checker verify every line and the Python checker 200 lines of each
 #   rules          compares the rules as Coq and Lean know them with a plain Python program and with games of an engine
+#   kernel         compares the answers of Coq's virtual machine, which computes the lists, with those of its plain kernel
 name: programs
 
 on:
@@ -16,6 +17,7 @@ on:
       - 'web/**'
       - 'net/**'
       - 'books/11x11/f5/**'
+      - 'formal/*.v'
       - 'formal/export.cpp'
       - 'build.sh'
       - '.github/workflows/programs.yml'
@@ -50,3 +52,13 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: cd lean && lake build SmallBoards
       - run: python3 tests/test_rules.py lean
+
+  kernel:
+    name: Coq's virtual machine against its plain kernel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update && sudo apt-get install -y coq
+      - run: ./build.sh && g++ -std=c++20 -O3 -march=native -o build/export formal/export.cpp -pthread
+      - run: python3 tests/test_kernel.py
