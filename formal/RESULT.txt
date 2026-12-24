@@ -86,8 +86,8 @@ Coq run of 24 December 2026. The Coq Proof Assistant 8.18.0, OCaml 4.14.1, Linux
   Uint63.of_to_Z Uint63.sub_spec
 
 3. THE LISTS OF 1.f6 (the centre as first move). They were accepted in an earlier run of the same day with the files of commit
-   d9c0bee, where the theorems that are now in Centre.v stood in Main.v; see RESULT.txt in that commit. They are being checked
-   again with the present files.
+   d9c0bee of baesunghu/omok-ai, where the theorems that are now in Centre.v stood in Main.v; see proof/formal/RESULT.txt in
+   that commit. The check with the present files has not been completed yet.
 
 4. coqchk, the separate small checker that comes with Coq, has checked the compiled files Game, Value, Symmetry, Bits,
    Checker and Position once more, together with everything they use from the Coq library: accepted. It lists no axioms but the

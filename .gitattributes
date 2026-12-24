@@ -1,0 +1,6 @@
+# The same line ends everywhere: the shell scripts would not run otherwise, and formal/RESULT.txt lists the hashes of files.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.xz binary
+*.net binary
+*.book binary

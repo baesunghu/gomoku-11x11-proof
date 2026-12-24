@@ -1,0 +1,12 @@
+# programs, certificates and other things that the commands of the README make
+/build/
+/state/
+# Coq products and the move lists that formal/moves.py unpacks
+/formal/build/
+/formal/*.vo
+/formal/*.vok
+/formal/*.vos
+/formal/*.glob
+/formal/.*.aux
+/formal/.*.cache
+__pycache__/

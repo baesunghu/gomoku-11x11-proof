@@ -1,6 +1,6 @@
 # 11×11 오목은 먼저 두는 흑이 반드시 이긴다
 
-2026-12-24 기준. 다음 할 일은 [proof/NEXT.md](../proof/NEXT.md), 프로그램 설명은 [proof/README.md](../proof/README.md), 형식 증명은 [proof/formal/README.md](../proof/formal/README.md)에 있다.
+2026-12-24 기준. 프로그램 설명은 [README](../README.md), 형식 증명은 [formal/README.md](../formal/README.md), 남은 문제는 [NEXT.md](../NEXT.md)에 있다.
 
 ## 한눈에
 
@@ -18,7 +18,7 @@
 
 > **정리.** 11×11 자유룰 오목의 빈 판에서, 먼저 두는 흑에게는 백이 어떻게 두어도 이기는 전략이 있다.
 
-Coq가 확인한 문장을 그대로 옮기면 이렇다(`proof/formal/Main.v`).
+Coq가 확인한 문장을 그대로 옮기면 이렇다(`formal/Main.v`).
 
 ```coq
 Theorem first_player_wins : black_wins empty_board.
@@ -40,7 +40,7 @@ Theorem second_player_cannot_hold : ~ holds White empty_board.
 - 다른 크기의 판, 렌주, 정확히 다섯 개만 이기는 규칙에서는 어떤지
 - 가장 빨리 이기는 방법이 무엇인지
 
-이 정의와 오목 규칙은 `proof/formal/Game.v`에 한 쪽 정도로 적혀 있다. 다섯 개 이상 나란히 놓으면 이기고, 금수는 없으며, 판이 꽉 차면 무승부다.
+이 정의와 오목 규칙은 `formal/Game.v`에 한 쪽 정도로 적혀 있다. 다섯 개 이상 나란히 놓으면 이기고, 금수는 없으며, 판이 꽉 차면 무승부다.
 
 ## 2. 어떻게 찾았나
 
@@ -67,7 +67,7 @@ Theorem second_player_cannot_hold : ~ holds White empty_board.
 2. **채점기를 셋 만들었다.** C++(`src/check.cpp`), Python(`tools/check.py`), Coq(`formal/`)다. 말도 방법도 서로 다르다.
 3. **Coq 채점기는 옳다는 것 자체를 증명했다.** "채점기가 통과시키면 흑이 반드시 이긴다"는 정리(`visit_sound`, `accepts_sound`)가 있다. 그리고 채점기를 Coq 안에서 직접 실행했다.
 
-그래서 이 결과를 믿으려면 두 가지만 믿으면 된다. `Game.v`에 오목 규칙이 맞게 적혀 있다는 것, 그리고 Coq가 옳다는 것이다. `Game.v`는 Coq를 몰라도 읽을 수 있게 [한국어로 풀어 두었다](../proof/formal/GAME.md).
+그래서 이 결과를 믿으려면 두 가지만 믿으면 된다. `Game.v`에 오목 규칙이 맞게 적혀 있다는 것, 그리고 Coq가 옳다는 것이다. `Game.v`는 Coq를 몰라도 읽을 수 있게 [한국어로 풀어 두었다](../formal/GAME.md).
 
 | 채점기 | 확인한 범위 | 결과 |
 |---|---|---|
@@ -105,13 +105,13 @@ Theorem second_player_cannot_hold : ~ holds White empty_board.
 
 ## 5. 정중앙에서 시작하면
 
-첫 수를 정중앙 f6에 두어도 이기는지는 아직 모른다. 알아낸 것은 이만큼이다(`proof/formal/Centre.v`, Coq로 확인).
+첫 수를 정중앙 f6에 두어도 이기는지는 아직 모른다. 알아낸 것은 이만큼이다(`formal/Centre.v`. Coq로 확인한 기록은 [정중앙 문서](CENTRE.md)에 있다).
 
 - 백의 첫 돌이 가운데 돌에 붙어 있지 않으면(주위 8칸이 아니면) 흑이 반드시 이긴다. 120칸 가운데 112칸이다.
 - 백이 붙이면 흑은 g5에 둔다. 그러면 백의 응수는 e7 하나만 빼고 모두 진다.
 - 그래서 돌이 네 개 놓인 국면 두 개가 남았다. 엔진으로 깊이 살펴보면 백이 버틸 것 같다. 중국 애호가들의 글에도 정중앙은 막힌다고 적혀 있다(7절). 증명은 아니고 정황이다.
 
-직관으로는 정중앙이 가장 좋은 첫 수일 것 같다. 11×11에서는 한 칸 옆이 더 쉬웠다. 표와 그림, 정황은 [정중앙 문서](PROOF_11x11_centre.md)에 따로 모았다.
+직관으로는 정중앙이 가장 좋은 첫 수일 것 같다. 11×11에서는 한 칸 옆이 더 쉬웠다. 표와 그림, 정황은 [정중앙 문서](CENTRE.md)에 따로 모았다.
 
 ## 6. 다시 해 보는 법
 
@@ -122,19 +122,19 @@ sudo apt install coq python3
 ```
 
 ```bash
-cd proof/formal && ./verify.sh f5-a1
+formal/verify.sh f5-a1
 ```
 
 65가지 전부와 마지막 정리까지 확인하기(코어 4개로 약 1시간 반):
 
 ```bash
-cd proof/formal && ./verify.sh
+formal/verify.sh
 ```
 
 증명서를 수첩에서 다시 만들어 C++ 채점기로 확인하기:
 
 ```bash
-cd proof && ./build.sh
+./build.sh
 ```
 
 ```bash
@@ -147,7 +147,7 @@ build/check build/f5-a1.cert
 
 65가지를 한꺼번에 하려면 `python3 tools/finish.py build/f5 --known "books/11x11/f5/*.book" f5`를 쓴다.
 
-브라우저로 직접 두어 볼 수도 있다. `proof/web/page/index.html`을 두 번 눌러 열면 증명된 흑과 둔다.
+브라우저로 직접 두어 볼 수도 있다. `web/page/index.html`을 두 번 눌러 열면 증명된 흑과 둔다.
 
 ## 7. 이미 알려진 것과 새로운 것
 
@@ -185,42 +185,23 @@ build/check build/f5-a1.cert
 13×13과 15×15의 Lean 증명은 검색 결과의 설명만 읽었다. 13×13을 누가 어느 논문에서 증명했는지, 여섯 개 이상을 이은 것도 이기는 규칙인지는 아직 확인하지 못했다.
 
 그 밖에 확인한 곳: [m,n,k-game (Wikipedia)](https://en.wikipedia.org/wiki/M,n,k-game), [Gomoku (Wikipedia)](https://en.wikipedia.org/wiki/Gomoku), [풀린 게임 목록](https://solvedgames.brianhliou.com/), [arXiv 2605.20243](https://arxiv.org/pdf/2605.20243).
-"찾지 못했다"는 말은 "없다"는 말과 다르다. 발표하기 전에 이 분야 연구자에게 한 번 더 확인해야 한다.
+"찾지 못했다"는 말은 "없다"는 말과 다르다. 이 분야를 잘 아는 사람의 확인이 필요하다(9절).
 
 ## 8. 누가 무엇을 했나
 
-질문은 이 프로젝트에서 나왔고, 11×11에 집중하고 엄밀하게 재검증하자는 방향도 사용자가 정했다.
-증명기, 채점기, Coq 증명, 이 보고서의 초안은 2026년 12월 24일에 Claude Code(AI)가 썼다. 자리 추천에는 공개 엔진 [Rapfi](https://github.com/dhbloo/rapfi)를 썼다.
-다른 사람에게 보여 줄 때는 이 사실을 함께 밝힌다. 정리가 맞는지는 누가 썼는지와 상관없이 Coq로 확인할 수 있다.
+질문은 저장소 주인의 오목 AI 프로젝트([omok-ai](https://github.com/baesunghu/omok-ai))에서 나왔다. 11×11에 집중하고 엄밀하게 재검증하자는 방향도 저장소 주인이 정했다.
+증명기, 채점기, Coq 증명, 문서는 2026년 12월에 Claude Code(AI)가 썼다. 자리 추천에는 공개 엔진 [Rapfi](https://github.com/dhbloo/rapfi)를 썼다.
+정리가 맞는지는 누가 썼는지와 상관없이 Coq로 확인할 수 있다.
 
-## 9. 누구에게 보여 줄까
+## 9. 검토를 기다린다
 
-분야는 컴퓨터과학의 **게임 풀이(game solving)** 와 휴리스틱 탐색이다. 증명을 확인하는 방법까지 보여 주려면 **정형 검증(Coq/Rocq)** 분야도 맞다.
+이 분야의 연구자가 아직 검토하지 않았다. 특히 이런 것을 알려 주면 큰 도움이 된다.
 
-- **I-Chen Wu 교수 연구실** (대만 국립양명교통대). 7×7과 8×8이 무승부라는 것을 증명한 연구진이다. 가장 가까운 전문가다. [7×7·8×8 논문](https://ir.lib.nycu.edu.tw/handle/11536/148958?locale=en), [관련 논문](https://ir.lib.nycu.edu.tw/handle/11536/154088)
-- **Chu-Hsuan Hsueh 교수** (일본 JAIST). 같은 논문의 저자이고 게임 풀이를 연구한다. 아래 ACG 2027의 공동 프로그램 위원장이기도 하다. [소개](https://jaist.ac.jp/english/laboratory/his/hsuehch.html)
-- **김경중 교수** (GIST). 국내의 게임 인공지능 연구자다. [연구실](https://cilab.gist.ac.kr/hp/people/)
-- **정형 검증 연구실** (서울대 소프트웨어 원리 연구실, KAIST 프로그래밍 언어 연구실). Coq/Rocq 증명이 맞게 쓰였는지 봐 줄 수 있다. [서울대](https://sf.snu.ac.kr/cris/camp-2026/), [KAIST](https://cp.kaist.ac.kr/jeehoon.kang)
+- 11×11 자유룰 오목에서 흑이 이긴다는 증명이 이미 발표되어 있는지
+- [`Game.v`](../formal/Game.v)의 정의가 오목의 규칙과 맞는지([한국어 해설](../formal/GAME.md))
+- 자기 컴퓨터에서 돌려 본 결과가 [`RESULT.txt`](../formal/RESULT.txt)와 다른지
 
-가져갈 것은 네 가지면 된다.
-
-1. 정리의 문장을 적은 한 쪽 요약(이 문서의 "한눈에"와 1절)
-2. `Game.v`(믿어야 하는 정의)와 `Examples.v`(정의를 시험해 본 예제)
-3. 몇 분 안에 되는 재현 명령(`./verify.sh f5-a1`)
-4. AI가 무엇을 했는지 적은 8절
-
-가장 가까운 발표 자리는 **ACG 2027**(Advances in Computer Games, 타이베이, 2027년 5월 14~15일)이다. 논문 마감은 2027년 1월 15일이고, 참고문헌까지 12쪽 이내다. [ICGA 공고](https://icga.org/?page_id=4211), [EasyChair 공고](https://easychair.org/cfp/acg2027)
-
-거꾸로 받을 만한 질문과 답은 [따로 모았다](PROOF_11x11_QA.md).
-
-첫 질문은 이렇게 하면 좋다. "11×11 자유룰 오목에서 흑이 이긴다는 증명이 이미 발표되었나요? 이긴다고 적은 중국 커뮤니티의 글은 찾았지만 확인할 수 있는 증명은 찾지 못했습니다. 그리고 이 정의와 정리가 제대로 쓰인 것으로 보이시나요?"
-
-## 10. 이 프로젝트의 측정에는 어떤 뜻인가
-
-래더의 "색별 성취" 방식은 11×11에서도 흑 필승이라는 추측에 기대어, 백의 무승부를 흑의 승리와 같은 성취로 셌다([NAPS 계보](NAPS_lineage.md), 10월 25일). **빈 판에서 시작하는 오목이라면 이 추측은 이제 정리다.**
-
-다만 래더는 빈 판에서 시작하지 않는다. 흑의 첫 돌을 가운데 5×5의 25칸에 하나씩 놓고 백부터 둔다. 이 25칸 가운데 흑 필승으로 증명된 것은 정중앙에 바로 붙은 네 칸(f5, e6, g6, f7)이다. 나머지 21칸은 모른다. 정중앙은 오히려 백이 버틸 것 같다(5절).
-그러니 "백의 무승부 = 흑의 승리"가 증명으로 뒷받침되는 것은 그 네 칸에서 시작한 판이다. 논문이나 발표에 쓸 때는 이 구별을 같이 적어야 한다.
+[이슈](https://github.com/baesunghu/gomoku-11x11-proof/issues)에 적어 주면 된다. 받을 만한 질문과 답은 [따로 모았다](QA.md).
 
 ## 응수 65가지
 

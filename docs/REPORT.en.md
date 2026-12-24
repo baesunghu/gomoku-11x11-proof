@@ -1,13 +1,13 @@
 # Black wins freestyle Gomoku on the 11×11 board
 
-Status: 24 December 2026. This is the short English version of the [Korean report](PROOF_11x11.md).
-All programs, certificates and Coq files are in [`proof/`](../proof).
+Status: 24 December 2026. This is the short English version of the [Korean report](REPORT.md).
+All programs, books and Coq files are in [this repository](..).
 
 **On the 11×11 board the player who moves first can force a win in freestyle Gomoku.** The winning first move we found is not the centre f6 but a cell next to it, f5. Black chooses the first move, so one winning first move is enough; whether the centre wins as well is a separate question and still open.
 
 **The statement itself is not new.** Chinese Gomoku players have written since at least 2016 that Black wins on 11×11 with a first move one cell off the centre, and that the centre does not win. We found these remarks only after our search had finished. We found no proof that others can check. What we add is a complete proof that anyone can check again, down to Coq.
 
-The proof covers all 120 replies of White, 65 up to the mirror symmetry of the position after f5. It has been checked by three independent programs, the last of which is written and proven correct in Coq. It has not been reviewed by anyone in the field yet, and we would be glad to hear about earlier proofs.
+The proof covers all 120 replies of White, 65 up to the mirror symmetry of the position after f5. It has been checked by three independent programs, the last of which is written and proven correct in Coq. It has not been reviewed by anyone in the field yet. If you know of an earlier proof or find a mistake, please [open an issue](https://github.com/baesunghu/gomoku-11x11-proof/issues).
 
 ![Black's first move f5, and his answer to each reply of White](images/11x11_f5.svg)
 
@@ -15,7 +15,7 @@ The black stone is the first move. The label of every other cell is Black's answ
 
 ## The theorems
 
-They are proven in Coq, in [`proof/formal/Main.v`](../proof/formal/Main.v).
+They are proven in Coq, in [`formal/Main.v`](../formal/Main.v).
 
 ```coq
 Theorem first_player_wins : black_wins empty_board.
@@ -25,18 +25,18 @@ Theorem first_player_has_a_winning_strategy : exists s, winning_strategy s empty
 Theorem second_player_cannot_hold : ~ holds White empty_board.
 ```
 
-The first two say the same in two ways, by moves and by an explicit strategy; [`Value.v`](../proof/formal/Value.v) proves that the two definitions agree. The third says that White cannot even force a draw.
+The first two say the same in two ways, by moves and by an explicit strategy; [`Value.v`](../formal/Value.v) proves that the two definitions agree. The third says that White cannot even force a draw.
 
 The rules are freestyle: five **or more** in a row win, there are no forbidden moves, and a full board is a draw. No opening restriction is used.
 
 ## What has to be trusted
 
-- [`Game.v`](../proof/formal/Game.v), about one page: the rules and the definition of "Black can force a win".
+- [`Game.v`](../formal/Game.v), about one page: the rules and the definition of "Black can force a win".
 - Coq 8.18, including its primitive integers and arrays, which do the computing.
 
 The search programs, the neural networks and the certificates do not have to be trusted. The checker is written in Coq and proven sound there, and Coq itself has run it on all 65 certificates, 15,419,450 moves of Black in total. For each move of Black it tries all replies of White, cell by cell. Two more checkers, in C++ and in Python, share no code with the prover or with each other. The C++ one has verified all 7,610,995 lines, the Python one 200 random lines of each certificate.
 
-Two mistakes were found and repaired on the way, and both are worth knowing. The C++ checker once read "all replies except these" too generously (the 65 certificates of this result have no exceptions). And the first definition of "winning strategy" would have counted a strategy that fills the board, which is a draw; the definition by moves was right. Coq cannot find a mistake of the second kind. That is why `Game.v` should be read by people; [`Examples.v`](../proof/formal/Examples.v) shows on small examples what its definitions say.
+Two mistakes were found and repaired on the way, and both are worth knowing. The C++ checker once read "all replies except these" too generously (the 65 certificates of this result have no exceptions). And the first definition of "winning strategy" would have counted a strategy that fills the board, which is a draw; the definition by moves was right. Coq cannot find a mistake of the second kind. That is why `Game.v` should be read by people; [`Examples.v`](../formal/Examples.v) shows on small examples what its definitions say.
 
 ## How the proof was found
 
@@ -56,18 +56,18 @@ sudo apt install coq python3
 ```
 
 ```bash
-cd proof/formal && ./verify.sh f5-a1
+formal/verify.sh f5-a1
 ```
 
 All 65 cases and the theorem, about one and a half hours on four cores:
 
 ```bash
-cd proof/formal && ./verify.sh
+formal/verify.sh
 ```
 
 ## The centre as first move
 
-This is what we know about 1.f6 ([`Centre.v`](../proof/formal/Centre.v), checked by Coq as well):
+This is what we know about 1.f6 ([`Centre.v`](../formal/Centre.v); Coq accepted it in an earlier run, see section 3 of [`RESULT.txt`](../formal/RESULT.txt)):
 
 - If White's first stone does not touch the centre stone (112 of 120 cells), Black wins.
 - If it does, Black plays g5, and every reply but one, e7, loses.
@@ -95,4 +95,4 @@ Together with the draws on 7×7 and 8×8, the theorem says that the smallest squ
 
 ## Who did what
 
-The question, the decision to concentrate on 11×11 and the demand for a rigorous check come from the owner of this repository. The programs, the Coq proofs and this text were written by an AI, Claude Code, on 24 December 2026.
+The question, the decision to concentrate on 11×11 and the demand for a rigorous check come from the owner of this repository, as part of an earlier [Gomoku AI project](https://github.com/baesunghu/omok-ai). The programs, the Coq proofs and this text were written by an AI, Claude Code, in December 2026.

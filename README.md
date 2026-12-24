@@ -1,31 +1,55 @@
-# 11×11 오목은 흑이 반드시 이긴다: 증명기와 채점기
+# 11×11 오목은 먼저 두는 흑이 반드시 이긴다
 
-황혼에서 유보해 둔 질문에 다시 도전한 폴더다. 규칙은 자유 오목(5개 **이상** 이으면 승, 금수 없음)이고, 기존 코드와는 완전히 따로 돈다.
+[English](docs/REPORT.en.md) · [보고서](docs/REPORT.md) · [정의 읽는 법](formal/GAME.md) · [질문과 답](docs/QA.md) · [남은 문제](NEXT.md)
 
-- **증명기**(`src/prove.cpp`): 흑의 필승 수순을 찾는다. 신경망의 도움을 받아 빠르지만, 틀릴 수 있다고 보고 믿지 않는다.
-- **채점기**(`src/check.cpp`, `tools/check.py`): 증명기와 코드를 전혀 나누지 않는다. 오목 규칙만 알고, 백의 **모든** 응수를 직접 두어 보며 증명서를 확인한다.
+> **정리.** 11×11 자유룰 오목의 빈 판에서, 먼저 두는 흑에게는 백이 어떻게 두어도 이기는 전략이 있다.
 
-> 이 폴더에서 "흑 필승"은 채점기를 통과한 것만 가리킨다. 증명기가 "못 찾음"이라고 한 것은 아무것도 뜻하지 않는다(백이 비긴다는 증거가 아니다).
+자유룰은 다섯 개 **이상** 나란히 놓으면 이기고 금수가 없는 규칙이다. 판이 꽉 차면 무승부다. 이 정리는 증명 검사 프로그램 Coq로 확인했다([`Main.v`](formal/Main.v)).
 
-## 결과
+```coq
+Theorem first_player_wins : black_wins empty_board.
+```
 
-**11×11 자유룰 오목은 먼저 두는 흑이 반드시 이긴다.** 첫 수는 정중앙 바로 옆인 f5다. Coq로 확인했다.
+![첫 수 f5와, 백이 각 칸에 두었을 때 흑의 다음 수](docs/images/11x11_f5.svg)
 
-| 첫 수 | 결과 |
-|---|---|
-| f5 (정중앙 바로 옆) | 백의 응수 120가지(좌우 대칭을 하나로 세면 65가지) 전부에서 **흑 필승**. C++, Python, Coq 채점기를 모두 통과했다 |
-| f6 (정중앙) | 아직 모름. 백의 첫 응수 20가지(대칭 제외) 가운데 18가지는 흑 필승이고, 남은 것은 국면 두 개(f6 e5 g5 e7, f6 f7 g5 e7)다 |
+검은 돌이 흑의 첫 수 f5다. 다른 칸에는 백이 그 칸에 두었을 때 흑이 둘 자리가 적혀 있다. 그다음 수들은 모두 증명서에 있다.
 
-11×11에서 흑이 이긴다는 말 자체는 중국 오목 애호가들 사이에 전부터 있었다. 여기서 보태는 것은 누구나 다시 확인할 수 있는 증명이다([보고서 7절](../docs/PROOF_11x11.md#7-이미-알려진-것과-새로운-것)).
+- **이기는 첫 수는 정중앙이 아니라 바로 옆 칸이다.** 첫 수는 흑이 고르므로 이기는 첫 수가 하나 있으면 충분하다. 정중앙에 두어도 이기는지는 별개의 질문이고 아직 모른다([정중앙에서 시작하면](docs/CENTRE.md)).
+- **백의 응수는 하나도 빼지 않았다.** 첫 응수 120가지와 그 뒤의 모든 응수를 끝까지 따졌다. 채점기 셋(C++, Python, Coq)이 모두 통과시켰다. Coq 채점기는 채점 방법이 옳다는 것까지 증명되어 있다.
+- **새로운 것은 증명이다.** 흑이 이긴다는 말 자체는 중국 오목 애호가들 사이에 2016년부터 있었다. 누구나 다시 확인할 수 있는 증명은 찾지 못했다([보고서 7절](docs/REPORT.md#7-이미-알려진-것과-새로운-것)).
+- **이 분야의 연구자가 아직 검토하지 않았다.** 틀린 곳이나 먼저 나온 증명을 안다면 [이슈](https://github.com/baesunghu/gomoku-11x11-proof/issues)로 알려 주면 고맙겠다.
 
-자세한 표와 방법은 [보고서](../docs/PROOF_11x11.md), 다음 할 일은 [NEXT.md](NEXT.md), 형식 증명은 [formal/](formal/README.md)에 있다.
+## 직접 확인하기
 
-## 1분 확인
+Coq가 필요하다. Ubuntu 24.04의 기본 버전(8.18)이면 된다. Windows라면 WSL의 Ubuntu에서 한다.
+
+```bash
+sudo apt install coq python3
+```
+
+백이 a1에 둔 경우 하나만 확인하기(몇 분):
+
+```bash
+formal/verify.sh f5-a1
+```
+
+65가지 전부와 정리까지 확인하기(코어 4개로 약 1시간 반):
+
+```bash
+formal/verify.sh
+```
+
+마지막에 정리가 의지하는 가정의 목록이 나온다. Coq의 기계어 정수와 배열(`PrimInt63`, `Uint63`, `PArray`)뿐이어야 한다. 지난 실행의 기록은 [`RESULT.txt`](formal/RESULT.txt)에 있고, 무엇을 믿어야 하는지는 [formal/README.md](formal/README.md)에 적혀 있다.
+
+**증명된 흑과 직접 두어 보려면** 저장소를 내려받아 `web/page/index.html`을 두 번 눌러 연다.
+
+## 증명서를 다시 만들어 채점하기
+
+증명기(`src/prove.cpp`)는 흑의 필승 수순을 찾는다. 빠르지만 틀릴 수 있다고 보고 믿지 않는다. 채점기(`src/check.cpp`, `tools/check.py`)는 증명기와 코드를 전혀 나누지 않는다. 오목 규칙만 알고, 백의 **모든** 응수를 직접 두어 보며 증명서를 확인한다.
 
 Windows(VS 2022 Build Tools):
 
 ```bat
-cd proof
 build.bat
 build\prove11 --guide net\guide11.net --known books\11x11\f5\f5-a1.book --cert a1.cert f5 a1
 build\check a1.cert
@@ -34,7 +58,7 @@ build\check a1.cert
 Linux/WSL:
 
 ```bash
-cd proof && ./build.sh
+./build.sh
 build/prove11 --guide net/guide11.net --known books/11x11/f5/f5-a1.book --cert a1.cert f5 a1
 build/check a1.cert
 ```
@@ -84,9 +108,18 @@ build/prove11 --guide net/guide11.net --seconds 600 --threads 4 --book my.book -
 | `tools/check.py` | 읽기 쉽게 쓴 두 번째 채점기 |
 | `formal/` | 세 번째 채점기: 채점기가 옳다는 것 자체를 Coq로 증명했다 |
 | `web/page/index.html` | 증명된 흑과 직접 두어 보는 페이지. 두 번 눌러 열면 된다. `web/`의 나머지는 이 페이지를 만드는 도구다 |
+| `docs/` | [보고서](docs/REPORT.md), [영어판](docs/REPORT.en.md), [질문과 답](docs/QA.md), [정중앙에서 시작하면](docs/CENTRE.md) |
 | `net/` | 학습된 표와 신경망 |
 | `books/11x11/f5/f5-*.book` | **11×11 필승 증명의 수첩.** 첫 수 f5 다음 백의 응수마다 하나씩 65개다 |
 | `books/11x11/f6-*.book` | 첫 수 f6에서 채점기를 통과한 증명의 수첩 |
 | `books/11x11/partial/` | 응수 하나만 빼고 이긴 국면의 수첩. `e5-g5-e7`은 f6 e5 g5 다음 e7을 뺀 모든 응수라는 뜻이다 |
 | `books/11x11/open/` | 아직 안 풀린 국면(첫 수 f6)을 이어서 풀 때 쓰는 자료. 지금까지 증명한 국면을 모두 모았다 |
 | `tests/` | `test_core.cpp`(모양·구역을 단순한 코드와 비교), `test_check.py`(채점기가 틀린 증명서를 거부하는지) |
+
+## 어디서 왔나
+
+이 증명은 오목 AI 프로젝트 [omok-ai](https://github.com/baesunghu/omok-ai)에서 시작해 저장소를 따로 냈다. 그때까지의 커밋도 함께 옮겼고, 커밋마다 원래 커밋이 적혀 있다. 누가 무엇을 했는지는 [보고서 8절](docs/REPORT.md#8-누가-무엇을-했나)에 있다.
+
+## 라이선스
+
+MIT다. 다만 `tools/rapfi_11x11.patch`는 GPL-3.0인 [Rapfi](https://github.com/dhbloo/rapfi)의 코드를 고치는 패치라서 GPL-3.0을 따른다.
