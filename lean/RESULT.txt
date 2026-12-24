@@ -1,0 +1,112 @@
+Lean run of 24 December 2026, 12:09 to 12:35 UTC. Lean 4.35.0 (build of nixpkgs), Linux x86-64, 4 processor cores, 3 of them for
+Lean. 26 minutes, 50 minutes of processor time.
+
+1. THE LISTS OF 1.f5. Every line: Lean accepted Lists/F5_<reply>.lean, the theorem that Black can force a win after 1.f5 and this
+   reply with at most so many more stones. White has 120 replies; those in the columns g to k are mirror images of the ones below.
+
+   1.f5 a1   accepted, 24 more stones at most,   130,236 moves of Black,   32 s
+   1.f5 a2   accepted, 24 more stones at most,   135,735 moves of Black,   38 s
+   1.f5 a3   accepted, 22 more stones at most,   149,849 moves of Black,   42 s
+   1.f5 a4   accepted, 25 more stones at most,   167,027 moves of Black,   50 s
+   1.f5 a5   accepted, 25 more stones at most,   162,160 moves of Black,   47 s
+   1.f5 a6   accepted, 29 more stones at most,   164,981 moves of Black,   53 s
+   1.f5 a7   accepted, 25 more stones at most,   163,545 moves of Black,   50 s
+   1.f5 a8   accepted, 25 more stones at most,   148,048 moves of Black,   45 s
+   1.f5 a9   accepted, 30 more stones at most,   146,226 moves of Black,   46 s
+   1.f5 a10  accepted, 22 more stones at most,   120,372 moves of Black,   38 s
+   1.f5 a11  accepted, 26 more stones at most,   135,487 moves of Black,   44 s
+   1.f5 b1   accepted, 23 more stones at most,   135,633 moves of Black,   44 s
+   1.f5 b2   accepted, 23 more stones at most,   135,870 moves of Black,   39 s
+   1.f5 b3   accepted, 24 more stones at most,   142,365 moves of Black,   44 s
+   1.f5 b4   accepted, 25 more stones at most,   197,801 moves of Black,   61 s
+   1.f5 b5   accepted, 24 more stones at most,   159,086 moves of Black,   49 s
+   1.f5 b6   accepted, 25 more stones at most,   156,971 moves of Black,   46 s
+   1.f5 b7   accepted, 27 more stones at most,   177,089 moves of Black,   53 s
+   1.f5 b8   accepted, 24 more stones at most,   145,615 moves of Black,   42 s
+   1.f5 b9   accepted, 26 more stones at most,   148,048 moves of Black,   43 s
+   1.f5 b10  accepted, 26 more stones at most,   131,252 moves of Black,   38 s
+   1.f5 b11  accepted, 22 more stones at most,   135,642 moves of Black,   40 s
+   1.f5 c1   accepted, 28 more stones at most,   136,681 moves of Black,   33 s
+   1.f5 c2   accepted, 24 more stones at most,   136,774 moves of Black,   34 s
+   1.f5 c3   accepted, 24 more stones at most,   149,592 moves of Black,   39 s
+   1.f5 c4   accepted, 24 more stones at most,   167,795 moves of Black,   47 s
+   1.f5 c5   accepted, 28 more stones at most,   168,715 moves of Black,   46 s
+   1.f5 c6   accepted, 26 more stones at most,   201,766 moves of Black,   54 s
+   1.f5 c7   accepted, 26 more stones at most,   153,435 moves of Black,   44 s
+   1.f5 c8   accepted, 23 more stones at most,   181,072 moves of Black,   54 s
+   1.f5 c9   accepted, 25 more stones at most,   141,445 moves of Black,   46 s
+   1.f5 c10  accepted, 24 more stones at most,   143,033 moves of Black,   45 s
+   1.f5 c11  accepted, 25 more stones at most,   127,223 moves of Black,   38 s
+   1.f5 d1   accepted, 23 more stones at most,   147,206 moves of Black,   46 s
+   1.f5 d2   accepted, 25 more stones at most,   154,760 moves of Black,   42 s
+   1.f5 d3   accepted, 27 more stones at most,   178,863 moves of Black,   49 s
+   1.f5 d4   accepted, 29 more stones at most,   235,483 moves of Black,   67 s
+   1.f5 d5   accepted, 26 more stones at most,   217,000 moves of Black,   69 s
+   1.f5 d6   accepted, 26 more stones at most,   207,138 moves of Black,   58 s
+   1.f5 d7   accepted, 27 more stones at most,   204,021 moves of Black,   63 s
+   1.f5 d8   accepted, 28 more stones at most,   202,381 moves of Black,   53 s
+   1.f5 d9   accepted, 29 more stones at most,   179,967 moves of Black,   52 s
+   1.f5 d10  accepted, 28 more stones at most,   139,498 moves of Black,   43 s
+   1.f5 d11  accepted, 24 more stones at most,   160,539 moves of Black,   50 s
+   1.f5 e1   accepted, 26 more stones at most,   151,642 moves of Black,   48 s
+   1.f5 e2   accepted, 24 more stones at most,   175,154 moves of Black,   44 s
+   1.f5 e3   accepted, 28 more stones at most,   196,555 moves of Black,   49 s
+   1.f5 e4   accepted, 32 more stones at most, 1,016,227 moves of Black,  225 s
+   1.f5 e5   accepted, 31 more stones at most,   982,491 moves of Black,  273 s
+   1.f5 e6   accepted, 30 more stones at most,   445,798 moves of Black,  179 s
+   1.f5 e7   accepted, 25 more stones at most,   269,749 moves of Black,   99 s
+   1.f5 e8   accepted, 25 more stones at most,   191,918 moves of Black,   57 s
+   1.f5 e9   accepted, 28 more stones at most,   176,022 moves of Black,   46 s
+   1.f5 e10  accepted, 25 more stones at most,   175,021 moves of Black,   50 s
+   1.f5 e11  accepted, 23 more stones at most,   164,440 moves of Black,   77 s
+   1.f5 f1   accepted, 24 more stones at most,   153,732 moves of Black,   60 s
+   1.f5 f2   accepted, 27 more stones at most,   157,948 moves of Black,   53 s
+   1.f5 f3   accepted, 26 more stones at most,   205,489 moves of Black,   68 s
+   1.f5 f4   accepted, 38 more stones at most, 1,864,187 moves of Black,  610 s
+   1.f5 f6   accepted, 32 more stones at most, 1,131,888 moves of Black,  378 s
+   1.f5 f7   accepted, 28 more stones at most,   261,499 moves of Black,  104 s
+   1.f5 f8   accepted, 25 more stones at most,   175,822 moves of Black,   52 s
+   1.f5 f9   accepted, 25 more stones at most,   181,121 moves of Black,   50 s
+   1.f5 f10  accepted, 22 more stones at most,   156,086 moves of Black,   51 s
+   1.f5 f11  accepted, 23 more stones at most,   163,236 moves of Black,   48 s
+
+   Together 15,419,450 moves of Black. The seconds were measured while another long computation was running on the same machine.
+
+2. THE THEOREMS (Main.lean). Accepted:
+
+   black_wins_after_f5                  after 1.f5 and any legal reply of White Black wins with at most 38 more stones
+   four_winning_first_moves             the same for e6, g6 and f7 as first move
+   first_player_wins_within             WinsWithin 39 empty
+   first_player_wins                    BlackWins empty
+   first_player_has_a_winning_strategy  ∃ s, Winning s empty
+
+   The last four are followed by #print axioms. Each of them rests on
+     propext, Classical.choice, Quot.sound                the three standard axioms of Lean
+     Gomoku.Lists.<reply>._native.native_decide.ax_1_1    65 times, once for each reply above: "the compiled checker said yes"
+   and on nothing else; there is no sorryAx.
+
+3. MORE CHECKS
+
+   Examples.lean                        accepted: the small examples of what the definitions mean
+   python3 refuse.py a1                 six spoiled copies of the list for a1 refused, the correct one accepted
+   lake env leanchecker Gomoku Lists Main Examples
+                                        accepted: Lean's kernel has gone over all compiled files of this project once more
+
+   (Examples.lean, refuse.py and the three lines for Examples in lakefile.toml have been added after the run.)
+
+SHA-256 of the files (the lists of moves are ../formal/moves/f5-*.xz; their sums stand in ../formal/RESULT.txt):
+308d80190d303c5d7328097021c77e8adfd8d787c6d3fdfd7637081fa9c64ac0  Gomoku.lean
+e82b0b18502c8e2903fc13057d2728ee7c9a587c8527984eb8643707083ae622  Main.lean
+9361956851bce11de6e17ad7354fd77f7cf88617cc374b44bc819d46a1933806  Examples.lean
+d5cc232c772f62d4a401e0e8116e349f2fa9a8177cb0258114451f3d1f436091  lists.py
+4e265deb23dcefc7045ce30787de78ebc3489ceca4598f1cccd89112f796386e  refuse.py
+9225ccb3563a525b431ae9fa0d9b253e61d3e049feab04e17d8fbcb2cee111f2  lakefile.toml
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+a5594f573ae5bf2edbda1398784982ef95bb9a461988fe3adcde269bef875c08  Gomoku/Board.lean
+13f77afd680fc6da7f0dea8239253dcec68918b82f5f303b6099ec1e97d410d4  Gomoku/Cells.lean
+be62e992c88f85905f5cbc309caf142e1b6c1c0dca741927f13e8e5f3a3097bc  Gomoku/Checker.lean
+6699998bb607a234060e718dcc7ab6f26d59c1baac09e92609230b161c71bf28  Gomoku/Game.lean
+8d0a44332893b095c5152f2e52026530f6a775bb47e8d8b7e749bfaeb233ab94  Gomoku/Sound.lean
+1c7945b521123bc3537fd0a233a76e1f2b988c8edb60a0d8d05a4d83e43cea25  Gomoku/Strategy.lean
+c51ee0b4d48b1f2cad2ec0f3598aa3a490f3fd1a57e7c2626aeed17a1bd5ea48  Gomoku/Symmetry.lean
+4631be263486dabb4469cf32b7b11da71c770e81d6e6daf3288f8420477cb47e  Gomoku/Won.lean

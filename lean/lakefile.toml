@@ -1,0 +1,18 @@
+name = "gomoku"
+defaultTargets = ["Examples", "Main"]
+
+# rules, checker and its proof; compiled to machine code, so that Lean can run the checker quickly
+[[lean_lib]]
+name = "Gomoku"
+precompileModules = true
+
+# the 65 lists of moves, one file for each reply of White
+[[lean_lib]]
+name = "Lists"
+
+[[lean_lib]]
+name = "Main"
+
+# small examples that show what the definitions mean
+[[lean_lib]]
+name = "Examples"
