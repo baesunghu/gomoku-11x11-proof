@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: If you refer to this proof, please cite it as below.
+type: software
+title: "Black wins 11×11 freestyle Gomoku: a machine-checked proof in Coq and Lean"
+abstract: >-
+  On the 11×11 board the player who moves first can force a win in freestyle Gomoku (five or more in a row, no forbidden
+  moves). Black opens one cell beside the centre and needs at most 39 stones of his own, whatever White does. This
+  repository contains the complete strategy and two separate machine-checked proofs, one in Coq 8.18 / Rocq 9.3.1 and one in
+  Lean 4: the rules, a checker, the proof that the checker is right, and the lists of Black's moves for all replies of White.
+  It also contains the prover that found the strategy, two more checkers in C++ and Python, and a page on which one can play
+  against the proven strategy. That Black wins on this board has been said by Chinese players since at least 2016; what is new,
+  as far as we know, is a proof that anyone can check. The programs, the proofs and the documents were written by an AI
+  (Claude Code) under the direction of the author. The result has not been peer reviewed yet.
+authors:
+  - family-names: Bae
+    given-names: Sunghun
+repository-code: "https://github.com/baesunghu/gomoku-11x11-proof"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-25"
+keywords:
+  - gomoku
+  - five in a row
+  - solved games
+  - game solving
+  - formal verification
+  - Coq
+  - Rocq
+  - Lean

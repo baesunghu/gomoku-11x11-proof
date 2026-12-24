@@ -1,0 +1,537 @@
+﻿2026-12-24T16:01:06.1829175Z Current runner version: '2.338.2'
+2026-12-24T16:01:06.1857522Z ##[group]Runner Image Provisioner
+2026-12-24T16:01:06.1858611Z Hosted Compute Agent
+2026-12-24T16:01:06.1859735Z Version: 20261111.635
+2026-12-24T16:01:06.1860743Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T16:01:06.1861585Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T16:01:06.1862286Z Worker ID: {02bcf11f-9b42-417b-bb2e-b515cf806d59}
+2026-12-24T16:01:06.1863005Z Region: eastus
+2026-12-24T16:01:06.1863552Z Cloud: Azure
+2026-12-24T16:01:06.1864076Z ##[endgroup]
+2026-12-24T16:01:06.1865912Z ##[group]Operating System
+2026-12-24T16:01:06.1866619Z Ubuntu
+2026-12-24T16:01:06.1867148Z 24.04.5
+2026-12-24T16:01:06.1867657Z LTS
+2026-12-24T16:01:06.1868156Z ##[endgroup]
+2026-12-24T16:01:06.1868867Z ##[group]Runner Image
+2026-12-24T16:01:06.1869627Z Image: ubuntu-24.04
+2026-12-24T16:01:06.1870294Z Version: 20261129.29.1
+2026-12-24T16:01:06.1871585Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T16:01:06.1873041Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T16:01:06.1874007Z ##[endgroup]
+2026-12-24T16:01:06.1875209Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T16:01:06.1877652Z Contents: read
+2026-12-24T16:01:06.1878218Z Metadata: read
+2026-12-24T16:01:06.1879544Z ##[endgroup]
+2026-12-24T16:01:06.1881818Z Secret source: Actions
+2026-12-24T16:01:06.1882695Z Cache mode: write
+2026-12-24T16:01:06.1883596Z Prepare workflow directory
+2026-12-24T16:01:06.2206392Z Prepare all required actions
+2026-12-24T16:01:06.2277851Z Getting action download info
+2026-12-24T16:01:06.5025198Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-24T16:01:06.7146915Z Complete job name: Lean 4
+2026-12-24T16:01:06.7956205Z ##[group]Run actions/checkout@v5
+2026-12-24T16:01:06.7957051Z with:
+2026-12-24T16:01:06.7957605Z   repository: baesunghu/gomoku-11x11-proof
+2026-12-24T16:01:06.7962221Z   token: ***
+2026-12-24T16:01:06.7962790Z   ssh-strict: true
+2026-12-24T16:01:06.7963326Z   ssh-user: git
+2026-12-24T16:01:06.7963868Z   persist-credentials: true
+2026-12-24T16:01:06.7964426Z   clean: true
+2026-12-24T16:01:06.7964975Z   sparse-checkout-cone-mode: true
+2026-12-24T16:01:06.7965575Z   fetch-depth: 1
+2026-12-24T16:01:06.7966147Z   fetch-tags: false
+2026-12-24T16:01:06.7966673Z   show-progress: true
+2026-12-24T16:01:06.7967192Z   lfs: false
+2026-12-24T16:01:06.7967697Z   submodules: false
+2026-12-24T16:01:06.7968238Z   set-safe-directory: true
+2026-12-24T16:01:06.7968923Z   allow-unsafe-pr-checkout: false
+2026-12-24T16:01:06.7969808Z ##[endgroup]
+2026-12-24T16:01:07.0712749Z Syncing repository: baesunghu/gomoku-11x11-proof
+2026-12-24T16:01:07.0715476Z ##[group]Getting Git version info
+2026-12-24T16:01:07.0716969Z Working directory is '/home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof'
+2026-12-24T16:01:07.0718569Z [command]/usr/bin/git version
+2026-12-24T16:01:07.0778605Z git version 2.56.1
+2026-12-24T16:01:07.0801830Z ##[endgroup]
+2026-12-24T16:01:07.0820295Z Temporarily overriding HOME='/home/runner/work/_temp/91af572b-e5c1-423f-a6f9-46cf4eac75b5' before making global git config changes
+2026-12-24T16:01:07.0822921Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T16:01:07.0826804Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T16:01:07.0881937Z Deleting the contents of '/home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof'
+2026-12-24T16:01:07.0888053Z ##[group]Initializing the repository
+2026-12-24T16:01:07.0893177Z [command]/usr/bin/git init /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T16:01:07.1024574Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T16:01:07.1026960Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T16:01:07.1028975Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T16:01:07.1030681Z hint: call:
+2026-12-24T16:01:07.1031637Z hint:
+2026-12-24T16:01:07.1032629Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T16:01:07.1033883Z hint:
+2026-12-24T16:01:07.1034952Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T16:01:07.1036694Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T16:01:07.1038162Z hint:
+2026-12-24T16:01:07.1039291Z hint: 	git branch -m <name>
+2026-12-24T16:01:07.1040293Z hint:
+2026-12-24T16:01:07.1041447Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T16:01:07.1043460Z Initialized empty Git repository in /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof/.git/
+2026-12-24T16:01:07.1049033Z [command]/usr/bin/git remote add origin https://github.com/baesunghu/gomoku-11x11-proof
+2026-12-24T16:01:07.1109130Z ##[endgroup]
+2026-12-24T16:01:07.1111035Z ##[group]Disabling automatic garbage collection
+2026-12-24T16:01:07.1113173Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T16:01:07.1163220Z ##[endgroup]
+2026-12-24T16:01:07.1165130Z ##[group]Setting up auth
+2026-12-24T16:01:07.1171858Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T16:01:07.1213447Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T16:01:07.1638099Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T16:01:07.1676279Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T16:01:07.1923491Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T16:01:07.1964771Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T16:01:07.2174771Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T16:01:07.2226364Z ##[endgroup]
+2026-12-24T16:01:07.2228442Z ##[group]Fetching the repository
+2026-12-24T16:01:07.2240506Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +86383a699458a5ff3c178c3561e58c9fb5f13b1e:refs/remotes/origin/main
+2026-12-24T16:01:07.5921317Z From https://github.com/baesunghu/gomoku-11x11-proof
+2026-12-24T16:01:07.5924664Z  * [new ref]         86383a699458a5ff3c178c3561e58c9fb5f13b1e -> origin/main
+2026-12-24T16:01:07.5931433Z ##[endgroup]
+2026-12-24T16:01:07.5934072Z ##[group]Determining the checkout info
+2026-12-24T16:01:07.5937170Z ##[endgroup]
+2026-12-24T16:01:07.5939140Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T16:01:07.6004170Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T16:01:07.6046516Z ##[group]Checking out the ref
+2026-12-24T16:01:07.6049029Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-24T16:01:07.6435161Z Switched to a new branch 'main'
+2026-12-24T16:01:07.6440922Z branch 'main' set up to track 'origin/main'.
+2026-12-24T16:01:07.6449221Z ##[endgroup]
+2026-12-24T16:01:07.6491361Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T16:01:07.6518455Z 86383a699458a5ff3c178c3561e58c9fb5f13b1e
+2026-12-24T16:01:07.6795197Z ##[group]Run curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
+2026-12-24T16:01:07.6797783Z [36;1mcurl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y[0m
+2026-12-24T16:01:07.6799949Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-24T16:01:07.6834148Z shell: /usr/bin/bash -e {0}
+2026-12-24T16:01:07.6835506Z ##[endgroup]
+2026-12-24T16:01:07.7724163Z info: downloading installer
+2026-12-24T16:01:08.3180176Z info: default toolchain set to 'stable'
+2026-12-24T16:01:08.3337522Z ##[group]Run cd lean && lean --version && python3 lists.py && lake build
+2026-12-24T16:01:08.3339997Z [36;1mcd lean && lean --version && python3 lists.py && lake build[0m
+2026-12-24T16:01:08.3375957Z shell: /usr/bin/bash -e {0}
+2026-12-24T16:01:08.3377265Z ##[endgroup]
+2026-12-24T16:01:08.5735294Z info: downloading https://releases.lean-lang.org/lean4/v4.35.0/lean-4.35.0-linux.tar.zst
+2026-12-24T16:01:14.6705232Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0
+2026-12-24T16:01:22.1018439Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-24T16:01:22.4100579Z 65 lists prepared. Now: lake build
+2026-12-24T16:01:22.8621514Z ✔ [2/104] Built Gomoku.Game (353ms)
+2026-12-24T16:01:23.0640953Z ✔ [3/104] Built Gomoku.Game:c.o (149ms)
+2026-12-24T16:01:23.0670843Z ✔ [4/104] Built Gomoku.Game:dynlib (34ms)
+2026-12-24T16:01:23.7672285Z ✔ [5/104] Built Gomoku.Symmetry (735ms)
+2026-12-24T16:01:23.8663979Z ✔ [6/104] Built Gomoku.Strategy (782ms)
+2026-12-24T16:01:23.8665878Z ✔ [7/104] Built Gomoku.Symmetry:c.o (108ms)
+2026-12-24T16:01:23.8670636Z ✔ [8/104] Built Gomoku.Strategy:c.o (49ms)
+2026-12-24T16:01:23.9665361Z ✔ [9/104] Built Gomoku.Cells (920ms)
+2026-12-24T16:01:23.9666386Z ✔ [10/104] Built Gomoku.Symmetry:dynlib (47ms)
+2026-12-24T16:01:23.9667042Z ✔ [11/104] Built Gomoku.Strategy:dynlib (45ms)
+2026-12-24T16:01:24.0667938Z ✔ [12/104] Built Gomoku.Cells:c.o (90ms)
+2026-12-24T16:01:24.0669416Z ✔ [13/104] Built Gomoku.Cells:dynlib (33ms)
+2026-12-24T16:01:24.6676195Z ✔ [14/104] Built Gomoku.Checker (579ms)
+2026-12-24T16:01:25.3676987Z ✔ [15/104] Built Gomoku.Checker:c.o (729ms)
+2026-12-24T16:01:25.4678378Z ✔ [16/104] Built Gomoku.Checker:dynlib (35ms)
+2026-12-24T16:01:26.0686041Z ✔ [17/104] Built Gomoku.Board (592ms)
+2026-12-24T16:01:26.0686890Z ✔ [18/104] Built Gomoku.Board:c.o (60ms)
+2026-12-24T16:01:26.1688157Z ✔ [19/104] Built Gomoku.Board:dynlib (33ms)
+2026-12-24T16:01:27.0707783Z ✔ [20/104] Built Gomoku.Sound (912ms)
+2026-12-24T16:01:27.1709210Z ✔ [21/104] Built Gomoku.Sound:c.o (122ms)
+2026-12-24T16:01:27.1710435Z ✔ [22/104] Built Gomoku.Sound:dynlib (34ms)
+2026-12-24T16:01:27.5713171Z ✔ [23/104] Built Gomoku.Won (359ms)
+2026-12-24T16:01:27.5714231Z ✔ [24/104] Built Gomoku.Won:c.o (51ms)
+2026-12-24T16:01:27.6715189Z ✔ [25/104] Built Gomoku.Won:dynlib (34ms)
+2026-12-24T16:01:27.8718121Z ✔ [26/104] Built Gomoku (244ms)
+2026-12-24T16:01:27.9761467Z ✔ [27/104] Built Gomoku:c.o (48ms)
+2026-12-24T16:01:27.9830657Z ✔ [28/104] Built Gomoku:shared (35ms)
+2026-12-24T16:01:32.0840975Z ✔ [29/104] Built SmallBoards (4.1s)
+2026-12-24T16:01:36.8910419Z ✔ [31/104] Built Examples (8.9s)
+2026-12-24T16:01:56.2140672Z ✔ [33/104] Built Lists.F5_f11 (28s)
+2026-12-24T16:01:57.0170423Z ✔ [34/104] Built Lists.F5_f8 (29s)
+2026-12-24T16:01:57.8170343Z ✔ [35/104] Built Lists.F5_f10 (25s)
+2026-12-24T16:02:06.6240501Z ✔ [36/104] Built Lists.F5_f9 (29s)
+2026-12-24T16:02:40.3647301Z ✔ [37/104] Built Lists.F5_f7 (44s)
+2026-12-24T16:02:40.5627976Z ✔ [38/104] Built Lists.F5_f3 (33s)
+2026-12-24T16:03:06.8000105Z ✔ [39/104] Built Lists.F5_f2 (26s)
+2026-12-24T16:03:07.7010789Z ✔ [40/104] Built Lists.F5_f1 (27s)
+2026-12-24T16:03:34.7350432Z ✔ [41/104] Built Lists.F5_e11 (27s)
+2026-12-24T16:03:37.4400168Z ✔ [42/104] Built Lists.F5_e10 (29s)
+2026-12-24T16:04:03.5600836Z ✔ [43/104] Built Lists.F5_e9 (28s)
+2026-12-24T16:04:08.8690266Z ✔ [44/104] Built Lists.F5_e8 (31s)
+2026-12-24T16:04:40.7009951Z ✔ [45/104] Built Lists.F5_f6 (163s)
+2026-12-24T16:04:47.4041449Z ✔ [46/104] Built Lists.F5_e7 (43s)
+2026-12-24T16:05:21.2380417Z ✔ [47/104] Built Lists.F5_e6 (72s)
+2026-12-24T16:05:52.6730415Z ✔ [48/104] Built Lists.F5_e3 (31s)
+2026-12-24T16:06:12.8920515Z ✔ [49/104] Built Lists.F5_f4 (255s)
+2026-12-24T16:06:23.4002931Z ✔ [50/104] Built Lists.F5_e2 (30s)
+2026-12-24T16:06:39.7233225Z ✔ [51/104] Built Lists.F5_e1 (26s)
+2026-12-24T16:06:51.2362149Z ✔ [52/104] Built Lists.F5_d11 (27s)
+2026-12-24T16:07:02.8440466Z ✔ [53/104] Built Lists.F5_d10 (23s)
+2026-12-24T16:07:05.4476401Z ✔ [54/104] Built Lists.F5_e5 (144s)
+2026-12-24T16:07:07.7520635Z ✔ [55/104] Built Lists.F5_e4 (140s)
+2026-12-24T16:07:21.8650451Z ✔ [56/104] Built Lists.F5_d9 (30s)
+2026-12-24T16:07:35.4850383Z ✔ [57/104] Built Lists.F5_d8 (32s)
+2026-12-24T16:07:39.8870704Z ✔ [58/104] Built Lists.F5_d6 (32s)
+2026-12-24T16:07:40.1890759Z ✔ [59/104] Built Lists.F5_d7 (34s)
+2026-12-24T16:07:58.6100626Z ✔ [60/104] Built Lists.F5_d5 (36s)
+2026-12-24T16:08:05.8170514Z ✔ [61/104] Built Lists.F5_d2 (25s)
+2026-12-24T16:08:09.8210401Z ✔ [62/104] Built Lists.F5_d3 (29s)
+2026-12-24T16:08:13.8202613Z ✔ [63/104] Built Lists.F5_d4 (38s)
+2026-12-24T16:08:24.1370474Z ✔ [64/104] Built Lists.F5_d1 (25s)
+2026-12-24T16:08:26.6410316Z ✔ [65/104] Built Lists.F5_c11 (20s)
+2026-12-24T16:08:33.3500274Z ✔ [66/104] Built Lists.F5_c10 (23s)
+2026-12-24T16:08:37.2557819Z ✔ [67/104] Built Lists.F5_c9 (23s)
+2026-12-24T16:08:50.0722799Z ✔ [68/104] Built Lists.F5_c7 (23s)
+2026-12-24T16:08:53.8760367Z ✔ [69/104] Built Lists.F5_c8 (29s)
+2026-12-24T16:09:04.7850301Z ✔ [70/104] Built Lists.F5_c5 (27s)
+2026-12-24T16:09:05.3900335Z ✔ [71/104] Built Lists.F5_c6 (32s)
+2026-12-24T16:09:17.4000535Z ✔ [72/104] Built Lists.F5_c4 (27s)
+2026-12-24T16:09:18.1010527Z ✔ [73/104] Built Lists.F5_c3 (24s)
+2026-12-24T16:09:26.0100451Z ✔ [74/104] Built Lists.F5_c2 (21s)
+2026-12-24T16:09:26.5110342Z ✔ [75/104] Built Lists.F5_c1 (21s)
+2026-12-24T16:09:39.7300334Z ✔ [76/104] Built Lists.F5_b10 (21s)
+2026-12-24T16:09:40.9330117Z ✔ [77/104] Built Lists.F5_b11 (23s)
+2026-12-24T16:09:49.9410332Z ✔ [78/104] Built Lists.F5_b9 (23s)
+2026-12-24T16:09:50.4420123Z ✔ [79/104] Built Lists.F5_b8 (23s)
+2026-12-24T16:10:05.7610296Z ✔ [80/104] Built Lists.F5_b6 (24s)
+2026-12-24T16:10:10.3620377Z ✔ [81/104] Built Lists.F5_b7 (30s)
+2026-12-24T16:10:16.0710765Z ✔ [82/104] Built Lists.F5_b5 (26s)
+2026-12-24T16:10:22.3771499Z ✔ [83/104] Built Lists.F5_b4 (31s)
+2026-12-24T16:10:29.0880127Z ✔ [84/104] Built Lists.F5_b3 (23s)
+2026-12-24T16:10:31.5880372Z ✔ [85/104] Built Lists.F5_b2 (21s)
+2026-12-24T16:10:39.1997065Z ✔ [86/104] Built Lists.F5_b1 (23s)
+2026-12-24T16:10:45.2036541Z ✔ [87/104] Built Lists.F5_a11 (22s)
+2026-12-24T16:10:49.0112243Z ✔ [88/104] Built Lists.F5_a10 (19s)
+2026-12-24T16:10:56.2170359Z ✔ [89/104] Built Lists.F5_a9 (24s)
+2026-12-24T16:11:04.3250764Z ✔ [90/104] Built Lists.F5_a8 (25s)
+2026-12-24T16:11:12.7400390Z ✔ [91/104] Built Lists.F5_a7 (27s)
+2026-12-24T16:11:16.3395690Z ✔ [92/104] Built Lists.F5_a6 (27s)
+2026-12-24T16:11:23.2481591Z ✔ [93/104] Built Lists.F5_a5 (27s)
+2026-12-24T16:11:32.1570921Z ✔ [94/104] Built Lists.F5_a4 (27s)
+2026-12-24T16:11:36.6615650Z ✔ [95/104] Built Lists.F5_a3 (23s)
+2026-12-24T16:11:37.8625234Z ✔ [96/104] Built Lists.F5_a2 (21s)
+2026-12-24T16:11:41.6668969Z ✔ [97/104] Built Lists.F5_a1 (18s)
+2026-12-24T16:11:42.0664922Z ✔ [98/104] Built Lists (350ms)
+2026-12-24T16:11:42.4674542Z ℹ [99/104] Built Main (476ms)
+2026-12-24T16:11:42.4680023Z info: Main.lean:40:0: 'Gomoku.first_player_wins_within' depends on axioms: [propext,
+2026-12-24T16:11:42.4682092Z  Classical.choice,
+2026-12-24T16:11:42.4682985Z  Quot.sound,
+2026-12-24T16:11:42.4691683Z  Gomoku.Lists.a1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4692767Z  Gomoku.Lists.a10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4694158Z  Gomoku.Lists.a11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4695050Z  Gomoku.Lists.a2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4695762Z  Gomoku.Lists.a3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4696932Z  Gomoku.Lists.a4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4697720Z  Gomoku.Lists.a5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4698515Z  Gomoku.Lists.a6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4699393Z  Gomoku.Lists.a7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4700073Z  Gomoku.Lists.a8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4700848Z  Gomoku.Lists.a9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4701612Z  Gomoku.Lists.b1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4703128Z  Gomoku.Lists.b10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4703791Z  Gomoku.Lists.b11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4704437Z  Gomoku.Lists.b2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4705263Z  Gomoku.Lists.b3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4705942Z  Gomoku.Lists.b4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4706656Z  Gomoku.Lists.b5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4707331Z  Gomoku.Lists.b6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4707941Z  Gomoku.Lists.b7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4708853Z  Gomoku.Lists.b8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4709627Z  Gomoku.Lists.b9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4710345Z  Gomoku.Lists.c1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4711037Z  Gomoku.Lists.c10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4711745Z  Gomoku.Lists.c11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4712509Z  Gomoku.Lists.c2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4713159Z  Gomoku.Lists.c3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4713749Z  Gomoku.Lists.c4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4714374Z  Gomoku.Lists.c5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4714960Z  Gomoku.Lists.c6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4715649Z  Gomoku.Lists.c7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4716249Z  Gomoku.Lists.c8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4716824Z  Gomoku.Lists.c9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4717779Z  Gomoku.Lists.d1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4718392Z  Gomoku.Lists.d10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4719213Z  Gomoku.Lists.d11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4719880Z  Gomoku.Lists.d2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4720473Z  Gomoku.Lists.d3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4721143Z  Gomoku.Lists.d4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4721745Z  Gomoku.Lists.d5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4722404Z  Gomoku.Lists.d6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4723014Z  Gomoku.Lists.d7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4723610Z  Gomoku.Lists.d8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4724224Z  Gomoku.Lists.d9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4724811Z  Gomoku.Lists.e1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4725374Z  Gomoku.Lists.e10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4726066Z  Gomoku.Lists.e11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4726706Z  Gomoku.Lists.e2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4727314Z  Gomoku.Lists.e3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4727896Z  Gomoku.Lists.e4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4728503Z  Gomoku.Lists.e5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4729252Z  Gomoku.Lists.e6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4729853Z  Gomoku.Lists.e7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4730444Z  Gomoku.Lists.e8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4731048Z  Gomoku.Lists.e9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4731683Z  Gomoku.Lists.f1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4732339Z  Gomoku.Lists.f10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4732939Z  Gomoku.Lists.f11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4733538Z  Gomoku.Lists.f2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4734137Z  Gomoku.Lists.f3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4734749Z  Gomoku.Lists.f4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4735397Z  Gomoku.Lists.f6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4736172Z  Gomoku.Lists.f7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4736771Z  Gomoku.Lists.f8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4737371Z  Gomoku.Lists.f9._native.native_decide.ax_1_1]
+2026-12-24T16:11:42.4738313Z info: Main.lean:41:0: 'Gomoku.first_player_wins' depends on axioms: [propext,
+2026-12-24T16:11:42.4739296Z  Classical.choice,
+2026-12-24T16:11:42.4739732Z  Quot.sound,
+2026-12-24T16:11:42.4740156Z  Gomoku.Lists.a1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4740780Z  Gomoku.Lists.a10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4741392Z  Gomoku.Lists.a11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4742043Z  Gomoku.Lists.a2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4742618Z  Gomoku.Lists.a3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4743163Z  Gomoku.Lists.a4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4743810Z  Gomoku.Lists.a5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4744372Z  Gomoku.Lists.a6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4744970Z  Gomoku.Lists.a7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4745549Z  Gomoku.Lists.a8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4746112Z  Gomoku.Lists.a9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4746805Z  Gomoku.Lists.b1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4747382Z  Gomoku.Lists.b10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4747960Z  Gomoku.Lists.b11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4748548Z  Gomoku.Lists.b2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4749245Z  Gomoku.Lists.b3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4749870Z  Gomoku.Lists.b4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4750438Z  Gomoku.Lists.b5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4750983Z  Gomoku.Lists.b6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4751594Z  Gomoku.Lists.b7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4752206Z  Gomoku.Lists.b8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4753376Z  Gomoku.Lists.b9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4753954Z  Gomoku.Lists.c1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4754502Z  Gomoku.Lists.c10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4755103Z  Gomoku.Lists.c11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4755671Z  Gomoku.Lists.c2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4756258Z  Gomoku.Lists.c3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4756824Z  Gomoku.Lists.c4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4757376Z  Gomoku.Lists.c5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4757990Z  Gomoku.Lists.c6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4758537Z  Gomoku.Lists.c7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4759247Z  Gomoku.Lists.c8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4759824Z  Gomoku.Lists.c9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4760381Z  Gomoku.Lists.d1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4760961Z  Gomoku.Lists.d10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4761530Z  Gomoku.Lists.d11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4762096Z  Gomoku.Lists.d2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4762729Z  Gomoku.Lists.d3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4763289Z  Gomoku.Lists.d4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4763875Z  Gomoku.Lists.d5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4764424Z  Gomoku.Lists.d6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4764981Z  Gomoku.Lists.d7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4765576Z  Gomoku.Lists.d8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4766130Z  Gomoku.Lists.d9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4766691Z  Gomoku.Lists.e1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4767265Z  Gomoku.Lists.e10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4767892Z  Gomoku.Lists.e11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4768515Z  Gomoku.Lists.e2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4769271Z  Gomoku.Lists.e3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4769854Z  Gomoku.Lists.e4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4770448Z  Gomoku.Lists.e5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4771053Z  Gomoku.Lists.e6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4771901Z  Gomoku.Lists.e7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4772471Z  Gomoku.Lists.e8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4773100Z  Gomoku.Lists.e9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4773728Z  Gomoku.Lists.f1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4774321Z  Gomoku.Lists.f10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4774938Z  Gomoku.Lists.f11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4775523Z  Gomoku.Lists.f2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4776090Z  Gomoku.Lists.f3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4776750Z  Gomoku.Lists.f4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4777330Z  Gomoku.Lists.f6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4777923Z  Gomoku.Lists.f7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4778567Z  Gomoku.Lists.f8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4779304Z  Gomoku.Lists.f9._native.native_decide.ax_1_1]
+2026-12-24T16:11:42.4780234Z info: Main.lean:42:0: 'Gomoku.first_player_has_a_winning_strategy' depends on axioms: [propext,
+2026-12-24T16:11:42.4781023Z  Classical.choice,
+2026-12-24T16:11:42.4781441Z  Quot.sound,
+2026-12-24T16:11:42.4781922Z  Gomoku.Lists.a1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4782518Z  Gomoku.Lists.a10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4783177Z  Gomoku.Lists.a11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4783774Z  Gomoku.Lists.a2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4784414Z  Gomoku.Lists.a3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4785011Z  Gomoku.Lists.a4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4785597Z  Gomoku.Lists.a5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4786231Z  Gomoku.Lists.a6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4786788Z  Gomoku.Lists.a7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4787329Z  Gomoku.Lists.a8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4787938Z  Gomoku.Lists.a9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4788517Z  Gomoku.Lists.b1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4789358Z  Gomoku.Lists.b10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4789941Z  Gomoku.Lists.b11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4790493Z  Gomoku.Lists.b2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4791101Z  Gomoku.Lists.b3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4791665Z  Gomoku.Lists.b4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4792262Z  Gomoku.Lists.b5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4792842Z  Gomoku.Lists.b6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4793404Z  Gomoku.Lists.b7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4793997Z  Gomoku.Lists.b8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4794720Z  Gomoku.Lists.b9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4795544Z  Gomoku.Lists.c1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4796231Z  Gomoku.Lists.c10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4796907Z  Gomoku.Lists.c11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4797656Z  Gomoku.Lists.c2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4798309Z  Gomoku.Lists.c3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4799143Z  Gomoku.Lists.c4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4799845Z  Gomoku.Lists.c5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4800463Z  Gomoku.Lists.c6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4801546Z  Gomoku.Lists.c7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4802621Z  Gomoku.Lists.c8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4803375Z  Gomoku.Lists.c9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4804075Z  Gomoku.Lists.d1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4804694Z  Gomoku.Lists.d10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4805339Z  Gomoku.Lists.d11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4805966Z  Gomoku.Lists.d2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4806626Z  Gomoku.Lists.d3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4807605Z  Gomoku.Lists.d4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4808298Z  Gomoku.Lists.d5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4809073Z  Gomoku.Lists.d6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4809732Z  Gomoku.Lists.d7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4810382Z  Gomoku.Lists.d8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4811050Z  Gomoku.Lists.d9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4811684Z  Gomoku.Lists.e1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4812320Z  Gomoku.Lists.e10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4813040Z  Gomoku.Lists.e11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4813778Z  Gomoku.Lists.e2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4814466Z  Gomoku.Lists.e3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4815073Z  Gomoku.Lists.e4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4815650Z  Gomoku.Lists.e5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4816369Z  Gomoku.Lists.e6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4816977Z  Gomoku.Lists.e7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4817961Z  Gomoku.Lists.e8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4818586Z  Gomoku.Lists.e9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4819312Z  Gomoku.Lists.f1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4820012Z  Gomoku.Lists.f10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4820631Z  Gomoku.Lists.f11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4821264Z  Gomoku.Lists.f2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4821876Z  Gomoku.Lists.f3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4822477Z  Gomoku.Lists.f4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4823134Z  Gomoku.Lists.f6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4823710Z  Gomoku.Lists.f7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4824296Z  Gomoku.Lists.f8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4824886Z  Gomoku.Lists.f9._native.native_decide.ax_1_1]
+2026-12-24T16:11:42.4825634Z info: Main.lean:43:0: 'Gomoku.four_winning_first_moves' depends on axioms: [propext,
+2026-12-24T16:11:42.4826417Z  Classical.choice,
+2026-12-24T16:11:42.4826828Z  Quot.sound,
+2026-12-24T16:11:42.4827254Z  Gomoku.Lists.a1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4827924Z  Gomoku.Lists.a10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4828502Z  Gomoku.Lists.a11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4829292Z  Gomoku.Lists.a2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4829861Z  Gomoku.Lists.a3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4830407Z  Gomoku.Lists.a4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4831019Z  Gomoku.Lists.a5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4831588Z  Gomoku.Lists.a6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4832195Z  Gomoku.Lists.a7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4832827Z  Gomoku.Lists.a8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4833378Z  Gomoku.Lists.a9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4833987Z  Gomoku.Lists.b1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4834559Z  Gomoku.Lists.b10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4835169Z  Gomoku.Lists.b11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4835754Z  Gomoku.Lists.b2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4836323Z  Gomoku.Lists.b3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4836893Z  Gomoku.Lists.b4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4837439Z  Gomoku.Lists.b5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4838084Z  Gomoku.Lists.b6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4838880Z  Gomoku.Lists.b7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4839937Z  Gomoku.Lists.b8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4840852Z  Gomoku.Lists.b9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4841455Z  Gomoku.Lists.c1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4842088Z  Gomoku.Lists.c10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4843100Z  Gomoku.Lists.c11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4843707Z  Gomoku.Lists.c2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4844349Z  Gomoku.Lists.c3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4845064Z  Gomoku.Lists.c4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4845641Z  Gomoku.Lists.c5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4846275Z  Gomoku.Lists.c6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4846875Z  Gomoku.Lists.c7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4847480Z  Gomoku.Lists.c8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4848114Z  Gomoku.Lists.c9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4848902Z  Gomoku.Lists.d1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4849557Z  Gomoku.Lists.d10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4850234Z  Gomoku.Lists.d11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4850857Z  Gomoku.Lists.d2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4851521Z  Gomoku.Lists.d3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4852135Z  Gomoku.Lists.d4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4852742Z  Gomoku.Lists.d5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4853346Z  Gomoku.Lists.d6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4853931Z  Gomoku.Lists.d7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4854616Z  Gomoku.Lists.d8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4855235Z  Gomoku.Lists.d9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4855915Z  Gomoku.Lists.e1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4856537Z  Gomoku.Lists.e10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4857141Z  Gomoku.Lists.e11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4857844Z  Gomoku.Lists.e2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4858443Z  Gomoku.Lists.e3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4859347Z  Gomoku.Lists.e4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4859987Z  Gomoku.Lists.e5._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4860634Z  Gomoku.Lists.e6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4861367Z  Gomoku.Lists.e7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4861974Z  Gomoku.Lists.e8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4862597Z  Gomoku.Lists.e9._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4863231Z  Gomoku.Lists.f1._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4863835Z  Gomoku.Lists.f10._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4864511Z  Gomoku.Lists.f11._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4865109Z  Gomoku.Lists.f2._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4865694Z  Gomoku.Lists.f3._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4866336Z  Gomoku.Lists.f4._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4866976Z  Gomoku.Lists.f6._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4867643Z  Gomoku.Lists.f7._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4868250Z  Gomoku.Lists.f8._native.native_decide.ax_1_1,
+2026-12-24T16:11:42.4868986Z  Gomoku.Lists.f9._native.native_decide.ax_1_1]
+2026-12-24T16:11:42.8668949Z ✔ [101/104] Built Larger (349ms)
+2026-12-24T16:11:43.2675592Z ℹ [103/104] Built Axioms (378ms)
+2026-12-24T16:11:43.2676498Z info: Axioms.lean:17:0: Gomoku.first_player_wins_within rests on [propext,
+2026-12-24T16:11:43.2677102Z  Classical.choice,
+2026-12-24T16:11:43.2677635Z  Quot.sound] and on the checker's answers for the 65 lists, nothing else
+2026-12-24T16:11:43.2678301Z info: Axioms.lean:17:0: Gomoku.first_player_wins rests on [propext,
+2026-12-24T16:11:43.2679086Z  Classical.choice,
+2026-12-24T16:11:43.2679608Z  Quot.sound] and on the checker's answers for the 65 lists, nothing else
+2026-12-24T16:11:43.2680512Z info: Axioms.lean:17:0: Gomoku.first_player_has_a_winning_strategy rests on [propext,
+2026-12-24T16:11:43.2681294Z  Classical.choice,
+2026-12-24T16:11:43.2681845Z  Quot.sound] and on the checker's answers for the 65 lists, nothing else
+2026-12-24T16:11:43.2682595Z info: Axioms.lean:17:0: Gomoku.four_winning_first_moves rests on [propext,
+2026-12-24T16:11:43.2683629Z  Classical.choice,
+2026-12-24T16:11:43.2684048Z  Quot.sound] and on the checker's answers for the 65 lists, nothing else
+2026-12-24T16:11:43.2684587Z info: Axioms.lean:17:0: Gomoku.Larger.five_on_larger_boards rests on [propext,
+2026-12-24T16:11:43.2685028Z  Classical.choice,
+2026-12-24T16:11:43.2685382Z  Quot.sound] and on the checker's answers for the 65 lists, nothing else
+2026-12-24T16:11:43.2688974Z Build completed successfully (104 jobs).
+2026-12-24T16:11:43.2757328Z ##[group]Run cd lean && python3 refuse.py a1
+2026-12-24T16:11:43.2757763Z [36;1mcd lean && python3 refuse.py a1[0m
+2026-12-24T16:11:43.2788265Z shell: /usr/bin/bash -e {0}
+2026-12-24T16:11:43.2788638Z ##[endgroup]
+2026-12-24T16:11:44.8657031Z move 10205 of 130236 changed: refused
+2026-12-24T16:11:53.1958628Z move 77271 of 130236 changed: refused
+2026-12-24T16:11:57.5251424Z the correct list: accepted
+2026-12-24T16:12:07.2209371Z move 128525 of 130236 changed: refused
+2026-12-24T16:12:08.2291101Z move 96979 of 130236 left out: refused
+2026-12-24T16:12:17.5206697Z the correct list, but 23 stones instead of 24: refused
+2026-12-24T16:12:21.3484188Z the last 1000 of 130236 moves left out: refused
+2026-12-24T16:12:21.3486780Z all as it should be
+2026-12-24T16:12:21.3589107Z ##[group]Run cd lean && lake env leanchecker Gomoku Lists Main Larger Examples SmallBoards
+2026-12-24T16:12:21.3589783Z [36;1mcd lean && lake env leanchecker Gomoku Lists Main Larger Examples SmallBoards[0m
+2026-12-24T16:12:21.3617129Z shell: /usr/bin/bash -e {0}
+2026-12-24T16:12:21.3617592Z ##[endgroup]
+2026-12-24T16:12:31.9953107Z Post job cleanup.
+2026-12-24T16:12:32.0827583Z [command]/usr/bin/git version
+2026-12-24T16:12:32.0871068Z git version 2.56.1
+2026-12-24T16:12:32.0906338Z Temporarily overriding HOME='/home/runner/work/_temp/1285089f-d0b2-4ba0-a76d-597ba92d328b' before making global git config changes
+2026-12-24T16:12:32.0907747Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T16:12:32.0913436Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T16:12:32.0956507Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T16:12:32.0991888Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T16:12:32.1210741Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T16:12:32.1249468Z http.https://github.com/.extraheader
+2026-12-24T16:12:32.1253569Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T16:12:32.1302427Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T16:12:32.1541523Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T16:12:32.1576300Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T16:12:32.1965142Z Cleaning up orphan processes

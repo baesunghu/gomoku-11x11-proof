@@ -156,7 +156,7 @@ Two complete checks of 24 December 2026, Linux x86-64, up to 4 runs in parallel,
 
    ./verify.sh has succeeded there a second time with both versions, on commit 86383a6:
    https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51620313444
-   (GitHub deletes the logs after about 90 days.)
+   (GitHub deletes the logs after about 90 days. Copies are in docs/logs.)
 
 SHA-256 of the files that were checked:
 29f0c50a6620f643c6c18f4b65d6350e1b9f5a7ac47f665eb7d6f4f5ab62c3a1  Game.v

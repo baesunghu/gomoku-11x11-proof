@@ -109,7 +109,7 @@ Coq 하나에만 기대지 않으려고 **Lean 4로 처음부터 한 번 더 했
 | C++ | 증명서 65개의 모든 줄(7,610,995줄) | 모두 통과, 틀린 줄 0 |
 | Python | 증명서마다 무작위로 200줄씩, 모두 13,000줄 | 모두 통과, 틀린 줄 0 |
 
-위의 Coq, Rocq, Lean 검사는 GitHub의 컴퓨터에서도 이 저장소의 파일만 가지고 처음부터 다시 돌렸고, 모두 통과했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215)). 수첩에서 증명서 65개를 다시 만들어 C++ 채점기로 모든 줄을 확인하고 Python 채점기로 일부를 확인하는 것도 거기서 되풀이했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51632471230)). Windows 컴퓨터에서 다른 컴파일러(MSVC)로 만든 증명기와 채점기로도 똑같이 했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621701303)). Coq의 다른 계산 방법과 별도의 검사기로 보는 것도 거기서 했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621224578)). 검사하는 파일이 바뀔 때마다 자동으로 다시 돈다.
+위의 Coq, Rocq, Lean 검사는 GitHub의 컴퓨터에서도 이 저장소의 파일만 가지고 처음부터 다시 돌렸고, 모두 통과했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215)). 수첩에서 증명서 65개를 다시 만들어 C++ 채점기로 모든 줄을 확인하고 Python 채점기로 일부를 확인하는 것도 거기서 되풀이했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51632471230)). Windows 컴퓨터에서 다른 컴파일러(MSVC)로 만든 증명기와 채점기로도 똑같이 했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621701303)). Coq의 다른 계산 방법과 별도의 검사기로 보는 것도 거기서 했다([실행 기록](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51621224578)). 검사하는 파일이 바뀔 때마다 자동으로 다시 돈다. GitHub은 실행 기록을 약 90일 뒤에 지우므로, [원본을 저장소에도 넣어 두었다](logs/README.md).
 
 **Coq의 빠른 계산 장치도 시험했다.** Coq는 큰 계산을 가상 기계라는 빠른 장치로 한다. 이 장치 없이 Coq의 핵심부가 한 단계씩 직접 계산하게 하면 50배쯤 느리지만, 그만큼 믿어야 할 것이 줄어든다. 65가지 목록에서 작은 국면을 하나씩 뽑아 맞는 목록과 틀린 목록을 넣어 보았더니 두 방법의 답이 모두 같았다(`tests/test_kernel.py`). 백이 a10에 둔 경우는 목록 전체(흑의 수 120,372개)를 이렇게 확인했다.
 

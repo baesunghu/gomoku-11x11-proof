@@ -4,3 +4,5 @@
 *.xz binary
 *.net binary
 *.book binary
+# logs of GitHub, unchanged
+docs/logs/*.txt -text

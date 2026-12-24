@@ -139,7 +139,7 @@ build/prove11 --guide net/guide11.net --seconds 600 --threads 4 --book my.book -
 | `formal/` | 세 번째 채점기: 채점기가 옳다는 것 자체를 Coq로 증명했다 |
 | `lean/` | 네 번째 채점기: 규칙의 정의부터 증명까지 Lean으로 처음부터 다시 썼다 |
 | `web/page/index.html` | 증명된 흑과 직접 두어 보는 페이지. 두 번 눌러 열면 된다. `web/`의 나머지는 이 페이지를 만드는 도구다 |
-| `docs/` | [보고서](docs/REPORT.md), [영어판](docs/REPORT.en.md), [질문과 답](docs/QA.md), [정중앙에서 시작하면](docs/CENTRE.md) |
+| `docs/` | [보고서](docs/REPORT.md), [영어판](docs/REPORT.en.md), [질문과 답](docs/QA.md), [정중앙에서 시작하면](docs/CENTRE.md), [실행 기록의 원본](docs/logs/README.md) |
 | `net/` | 학습된 표와 신경망 |
 | `books/11x11/f5/f5-*.book` | **11×11 필승 증명의 수첩.** 첫 수 f5 다음 백의 응수마다 하나씩 65개다 |
 | `books/11x11/f6-*.book` | 첫 수 f6에서 채점기를 통과한 증명의 수첩 |

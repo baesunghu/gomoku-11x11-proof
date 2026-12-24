@@ -1,0 +1,358 @@
+﻿2026-12-24T17:15:27.5334293Z Current runner version: '2.338.2'
+2026-12-24T17:15:27.5356425Z ##[group]Runner Image Provisioner
+2026-12-24T17:15:27.5357320Z Hosted Compute Agent
+2026-12-24T17:15:27.5357832Z Version: 20261111.635
+2026-12-24T17:15:27.5358441Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T17:15:27.5359163Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T17:15:27.5359832Z Worker ID: {1c8be616-0cf6-4c65-9e5f-d8488b017279}
+2026-12-24T17:15:27.5360534Z Region: southcentralus
+2026-12-24T17:15:27.5361052Z Cloud: Azure
+2026-12-24T17:15:27.5361609Z ##[endgroup]
+2026-12-24T17:15:27.5362899Z ##[group]Operating System
+2026-12-24T17:15:27.5363448Z Ubuntu
+2026-12-24T17:15:27.5364024Z 24.04.5
+2026-12-24T17:15:27.5364481Z LTS
+2026-12-24T17:15:27.5365108Z ##[endgroup]
+2026-12-24T17:15:27.5365622Z ##[group]Runner Image
+2026-12-24T17:15:27.5366139Z Image: ubuntu-24.04
+2026-12-24T17:15:27.5366664Z Version: 20261129.29.1
+2026-12-24T17:15:27.5367721Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T17:15:27.5369030Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T17:15:27.5369820Z ##[endgroup]
+2026-12-24T17:15:27.5370809Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T17:15:27.5372749Z Contents: read
+2026-12-24T17:15:27.5373286Z Metadata: read
+2026-12-24T17:15:27.5373756Z ##[endgroup]
+2026-12-24T17:15:27.5376121Z Secret source: Actions
+2026-12-24T17:15:27.5376946Z Cache mode: write
+2026-12-24T17:15:27.5377524Z Prepare workflow directory
+2026-12-24T17:15:27.5702002Z Prepare all required actions
+2026-12-24T17:15:27.5764453Z Getting action download info
+2026-12-24T17:15:27.9048623Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-24T17:15:28.1046039Z Complete job name: Coq's virtual machine against its plain kernel
+2026-12-24T17:15:28.1814197Z ##[group]Run actions/checkout@v5
+2026-12-24T17:15:28.1815709Z with:
+2026-12-24T17:15:28.1816526Z   repository: baesunghu/gomoku-11x11-proof
+2026-12-24T17:15:28.1823225Z   token: ***
+2026-12-24T17:15:28.1824091Z   ssh-strict: true
+2026-12-24T17:15:28.1824799Z   ssh-user: git
+2026-12-24T17:15:28.1825663Z   persist-credentials: true
+2026-12-24T17:15:28.1826457Z   clean: true
+2026-12-24T17:15:28.1827156Z   sparse-checkout-cone-mode: true
+2026-12-24T17:15:28.1827975Z   fetch-depth: 1
+2026-12-24T17:15:28.1828618Z   fetch-tags: false
+2026-12-24T17:15:28.1829261Z   show-progress: true
+2026-12-24T17:15:28.1830023Z   lfs: false
+2026-12-24T17:15:28.1830623Z   submodules: false
+2026-12-24T17:15:28.1831388Z   set-safe-directory: true
+2026-12-24T17:15:28.1832163Z   allow-unsafe-pr-checkout: false
+2026-12-24T17:15:28.1833711Z ##[endgroup]
+2026-12-24T17:15:28.4732888Z Syncing repository: baesunghu/gomoku-11x11-proof
+2026-12-24T17:15:28.4735775Z ##[group]Getting Git version info
+2026-12-24T17:15:28.4737394Z Working directory is '/home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof'
+2026-12-24T17:15:28.4739403Z [command]/usr/bin/git version
+2026-12-24T17:15:28.4815344Z git version 2.56.1
+2026-12-24T17:15:28.4835473Z ##[endgroup]
+2026-12-24T17:15:28.4852820Z Temporarily overriding HOME='/home/runner/work/_temp/bc6f44d4-6b6a-4b0c-a541-903c4ceaeedf' before making global git config changes
+2026-12-24T17:15:28.4856885Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T17:15:28.4860385Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T17:15:28.4905193Z Deleting the contents of '/home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof'
+2026-12-24T17:15:28.4913914Z ##[group]Initializing the repository
+2026-12-24T17:15:28.4917388Z [command]/usr/bin/git init /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T17:15:28.5031313Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T17:15:28.5034673Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T17:15:28.5038123Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T17:15:28.5040464Z hint: call:
+2026-12-24T17:15:28.5042085Z hint:
+2026-12-24T17:15:28.5044551Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T17:15:28.5046924Z hint:
+2026-12-24T17:15:28.5049127Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T17:15:28.5053594Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T17:15:28.5058712Z hint:
+2026-12-24T17:15:28.5063224Z hint: 	git branch -m <name>
+2026-12-24T17:15:28.5065307Z hint:
+2026-12-24T17:15:28.5067662Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T17:15:28.5097443Z Initialized empty Git repository in /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof/.git/
+2026-12-24T17:15:28.5103883Z [command]/usr/bin/git remote add origin https://github.com/baesunghu/gomoku-11x11-proof
+2026-12-24T17:15:28.5158754Z ##[endgroup]
+2026-12-24T17:15:28.5160973Z ##[group]Disabling automatic garbage collection
+2026-12-24T17:15:28.5168474Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T17:15:28.5209129Z ##[endgroup]
+2026-12-24T17:15:28.5211552Z ##[group]Setting up auth
+2026-12-24T17:15:28.5216499Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T17:15:28.5259790Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T17:15:28.5599419Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T17:15:28.5630587Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T17:15:28.5840183Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T17:15:28.5878299Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T17:15:28.6057465Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T17:15:28.6098131Z ##[endgroup]
+2026-12-24T17:15:28.6099900Z ##[group]Fetching the repository
+2026-12-24T17:15:28.6112511Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8058a82ca07b76a02828fb01ce22cb2167289c36:refs/remotes/origin/main
+2026-12-24T17:15:29.2674216Z From https://github.com/baesunghu/gomoku-11x11-proof
+2026-12-24T17:15:29.2677332Z  * [new ref]         8058a82ca07b76a02828fb01ce22cb2167289c36 -> origin/main
+2026-12-24T17:15:29.2682476Z ##[endgroup]
+2026-12-24T17:15:29.2685037Z ##[group]Determining the checkout info
+2026-12-24T17:15:29.2688555Z ##[endgroup]
+2026-12-24T17:15:29.2689811Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T17:15:29.2743398Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T17:15:29.2771371Z ##[group]Checking out the ref
+2026-12-24T17:15:29.2782464Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-24T17:15:29.3113850Z Switched to a new branch 'main'
+2026-12-24T17:15:29.3118695Z branch 'main' set up to track 'origin/main'.
+2026-12-24T17:15:29.3124293Z ##[endgroup]
+2026-12-24T17:15:29.3158133Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T17:15:29.3178915Z 8058a82ca07b76a02828fb01ce22cb2167289c36
+2026-12-24T17:15:29.3424685Z ##[group]Run sudo apt-get update && sudo apt-get install -y coq
+2026-12-24T17:15:29.3426783Z [36;1msudo apt-get update && sudo apt-get install -y coq[0m
+2026-12-24T17:15:29.3461005Z shell: /usr/bin/bash -e {0}
+2026-12-24T17:15:29.3462000Z ##[endgroup]
+2026-12-24T17:15:29.4096327Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-24T17:15:29.4522504Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-24T17:15:29.4538314Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-24T17:15:29.4571812Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-24T17:15:29.4582844Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-24T17:15:29.4613971Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-24T17:15:29.5509764Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1597 kB]
+2026-12-24T17:15:29.5631527Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [336 kB]
+2026-12-24T17:15:29.5648887Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1760 kB]
+2026-12-24T17:15:29.5718516Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+2026-12-24T17:15:29.5733860Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2151 kB]
+2026-12-24T17:15:29.5813829Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [488 kB]
+2026-12-24T17:15:29.5837784Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-24T17:15:29.5850478Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.2 kB]
+2026-12-24T17:15:29.5978820Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [64.9 kB]
+2026-12-24T17:15:29.5988672Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [34.8 kB]
+2026-12-24T17:15:29.6750834Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [1023 kB]
+2026-12-24T17:15:29.6784731Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1318 kB]
+2026-12-24T17:15:29.6843788Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+2026-12-24T17:15:29.6876078Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+2026-12-24T17:15:29.6935781Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+2026-12-24T17:15:29.6967652Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1983 kB]
+2026-12-24T17:15:29.6972758Z Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-24T17:15:29.7039036Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [453 kB]
+2026-12-24T17:15:29.7092110Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-24T17:15:29.7103262Z Get:27 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [945 kB]
+2026-12-24T17:15:29.7137875Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-24T17:15:34.2995631Z Fetched 14.9 MB in 1s (10.6 MB/s)
+2026-12-24T17:15:35.7278422Z Reading package lists...
+2026-12-24T17:15:35.7621018Z Reading package lists...
+2026-12-24T17:15:36.0741940Z Building dependency tree...
+2026-12-24T17:15:36.0749576Z Reading state information...
+2026-12-24T17:15:36.2274882Z The following additional packages will be installed:
+2026-12-24T17:15:36.2276535Z   ledit libcompiler-libs-ocaml-dev libcoq-core-ocaml libcoq-stdlib
+2026-12-24T17:15:36.2279194Z   libfindlib-ocaml libfindlib-ocaml-dev libstdlib-ocaml libstdlib-ocaml-dev
+2026-12-24T17:15:36.2282445Z   libzarith-ocaml ocaml ocaml-base ocaml-findlib ocaml-interp ocaml-man
+2026-12-24T17:15:36.2288479Z Suggested packages:
+2026-12-24T17:15:36.2289062Z   coqide | proofgeneral libcoq-core-ocaml-dev why coq-doc ocaml-doc
+2026-12-24T17:15:36.2289784Z   elpa-tuareg camlp4
+2026-12-24T17:15:36.2452569Z The following NEW packages will be installed:
+2026-12-24T17:15:36.2453964Z   coq ledit libcompiler-libs-ocaml-dev libcoq-core-ocaml libcoq-stdlib
+2026-12-24T17:15:36.2456841Z   libfindlib-ocaml libfindlib-ocaml-dev libstdlib-ocaml libstdlib-ocaml-dev
+2026-12-24T17:15:36.2460018Z   libzarith-ocaml ocaml ocaml-base ocaml-findlib ocaml-interp ocaml-man
+2026-12-24T17:15:36.2634780Z 0 upgraded, 15 newly installed, 0 to remove and 253 not upgraded.
+2026-12-24T17:15:36.2635556Z Need to get 288 MB of archives.
+2026-12-24T17:15:36.2636301Z After this operation, 1023 MB of additional disk space will be used.
+2026-12-24T17:15:36.2636946Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-24T17:15:36.2894075Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libcoq-stdlib amd64 8.18.0+dfsg-1build2 [26.5 MB]
+2026-12-24T17:15:36.8852002Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libstdlib-ocaml amd64 4.14.1-1ubuntu1 [378 kB]
+2026-12-24T17:15:36.8877438Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ocaml-base amd64 4.14.1-1ubuntu1 [256 kB]
+2026-12-24T17:15:36.8901040Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libfindlib-ocaml amd64 1.9.6-1build4 [198 kB]
+2026-12-24T17:15:36.8916555Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libzarith-ocaml amd64 1.13-2build4 [120 kB]
+2026-12-24T17:15:36.8933431Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libcoq-core-ocaml amd64 8.18.0+dfsg-1build2 [27.7 MB]
+2026-12-24T17:15:37.4437512Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libstdlib-ocaml-dev amd64 4.14.1-1ubuntu1 [8453 kB]
+2026-12-24T17:15:37.5636411Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libcompiler-libs-ocaml-dev amd64 4.14.1-1ubuntu1 [38.4 MB]
+2026-12-24T17:15:38.4043856Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ocaml-interp amd64 4.14.1-1ubuntu1 [7825 kB]
+2026-12-24T17:15:38.4629697Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ocaml amd64 4.14.1-1ubuntu1 [81.4 MB]
+2026-12-24T17:15:39.9854624Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ocaml-findlib amd64 1.9.6-1build4 [557 kB]
+2026-12-24T17:15:39.9889492Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 coq amd64 8.18.0+dfsg-1build2 [95.9 MB]
+2026-12-24T17:15:42.2445597Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ledit amd64 2.04-7build5 [60.4 kB]
+2026-12-24T17:15:42.2453993Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libfindlib-ocaml-dev amd64 1.9.6-1build4 [178 kB]
+2026-12-24T17:15:42.2470128Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ocaml-man all 4.14.1-1ubuntu1 [555 kB]
+2026-12-24T17:15:42.6071817Z Fetched 288 MB in 6s (47.2 MB/s)
+2026-12-24T17:15:42.6282076Z Selecting previously unselected package libcoq-stdlib.
+2026-12-24T17:15:42.6502607Z (Reading database ... 
+2026-12-24T17:15:42.6503043Z (Reading database ... 5%
+2026-12-24T17:15:42.6503427Z (Reading database ... 10%
+2026-12-24T17:15:42.6503910Z (Reading database ... 15%
+2026-12-24T17:15:42.6504355Z (Reading database ... 20%
+2026-12-24T17:15:42.6504815Z (Reading database ... 25%
+2026-12-24T17:15:42.6505418Z (Reading database ... 30%
+2026-12-24T17:15:42.6505785Z (Reading database ... 35%
+2026-12-24T17:15:42.6506122Z (Reading database ... 40%
+2026-12-24T17:15:42.6506432Z (Reading database ... 45%
+2026-12-24T17:15:42.6506743Z (Reading database ... 50%
+2026-12-24T17:15:42.6541026Z (Reading database ... 55%
+2026-12-24T17:15:42.7887885Z (Reading database ... 60%
+2026-12-24T17:15:42.9271141Z (Reading database ... 65%
+2026-12-24T17:15:43.0853083Z (Reading database ... 70%
+2026-12-24T17:15:43.2759778Z (Reading database ... 75%
+2026-12-24T17:15:43.4751719Z (Reading database ... 80%
+2026-12-24T17:15:43.6428609Z (Reading database ... 85%
+2026-12-24T17:15:43.8350237Z (Reading database ... 90%
+2026-12-24T17:15:43.9960639Z (Reading database ... 95%
+2026-12-24T17:15:43.9961257Z (Reading database ... 100%
+2026-12-24T17:15:43.9961719Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-24T17:15:44.0003481Z Preparing to unpack .../00-libcoq-stdlib_8.18.0+dfsg-1build2_amd64.deb ...
+2026-12-24T17:15:44.0025605Z Unpacking libcoq-stdlib (8.18.0+dfsg-1build2) ...
+2026-12-24T17:15:45.3740975Z Selecting previously unselected package libstdlib-ocaml.
+2026-12-24T17:15:45.3880190Z Preparing to unpack .../01-libstdlib-ocaml_4.14.1-1ubuntu1_amd64.deb ...
+2026-12-24T17:15:45.3890714Z Unpacking libstdlib-ocaml (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:45.4126185Z Selecting previously unselected package ocaml-base.
+2026-12-24T17:15:45.4257949Z Preparing to unpack .../02-ocaml-base_4.14.1-1ubuntu1_amd64.deb ...
+2026-12-24T17:15:45.4270390Z Unpacking ocaml-base (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:45.4488848Z Selecting previously unselected package libfindlib-ocaml.
+2026-12-24T17:15:45.4606088Z Preparing to unpack .../03-libfindlib-ocaml_1.9.6-1build4_amd64.deb ...
+2026-12-24T17:15:45.4617082Z Unpacking libfindlib-ocaml (1.9.6-1build4) ...
+2026-12-24T17:15:45.4799442Z Selecting previously unselected package libzarith-ocaml.
+2026-12-24T17:15:45.4919174Z Preparing to unpack .../04-libzarith-ocaml_1.13-2build4_amd64.deb ...
+2026-12-24T17:15:45.4928702Z Unpacking libzarith-ocaml (1.13-2build4) ...
+2026-12-24T17:15:45.5093451Z Selecting previously unselected package libcoq-core-ocaml.
+2026-12-24T17:15:45.5211233Z Preparing to unpack .../05-libcoq-core-ocaml_8.18.0+dfsg-1build2_amd64.deb ...
+2026-12-24T17:15:45.5220305Z Unpacking libcoq-core-ocaml (8.18.0+dfsg-1build2) ...
+2026-12-24T17:15:45.9598608Z Selecting previously unselected package libstdlib-ocaml-dev.
+2026-12-24T17:15:45.9722686Z Preparing to unpack .../06-libstdlib-ocaml-dev_4.14.1-1ubuntu1_amd64.deb ...
+2026-12-24T17:15:45.9732432Z Unpacking libstdlib-ocaml-dev (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:46.2495559Z Selecting previously unselected package libcompiler-libs-ocaml-dev.
+2026-12-24T17:15:46.2615324Z Preparing to unpack .../07-libcompiler-libs-ocaml-dev_4.14.1-1ubuntu1_amd64.deb ...
+2026-12-24T17:15:46.2626347Z Unpacking libcompiler-libs-ocaml-dev (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:47.2736362Z Selecting previously unselected package ocaml-interp.
+2026-12-24T17:15:47.2865043Z Preparing to unpack .../08-ocaml-interp_4.14.1-1ubuntu1_amd64.deb ...
+2026-12-24T17:15:47.2874856Z Unpacking ocaml-interp (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:47.4791660Z Selecting previously unselected package ocaml.
+2026-12-24T17:15:47.4913594Z Preparing to unpack .../09-ocaml_4.14.1-1ubuntu1_amd64.deb ...
+2026-12-24T17:15:47.4922661Z Unpacking ocaml (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:49.1327522Z Selecting previously unselected package ocaml-findlib.
+2026-12-24T17:15:49.1457013Z Preparing to unpack .../10-ocaml-findlib_1.9.6-1build4_amd64.deb ...
+2026-12-24T17:15:49.1467173Z Unpacking ocaml-findlib (1.9.6-1build4) ...
+2026-12-24T17:15:49.1725875Z Selecting previously unselected package coq.
+2026-12-24T17:15:49.1844354Z Preparing to unpack .../11-coq_8.18.0+dfsg-1build2_amd64.deb ...
+2026-12-24T17:15:49.1855551Z Unpacking coq (8.18.0+dfsg-1build2) ...
+2026-12-24T17:15:51.1260459Z Selecting previously unselected package ledit.
+2026-12-24T17:15:51.1382497Z Preparing to unpack .../12-ledit_2.04-7build5_amd64.deb ...
+2026-12-24T17:15:51.1393612Z Unpacking ledit (2.04-7build5) ...
+2026-12-24T17:15:51.1572010Z Selecting previously unselected package libfindlib-ocaml-dev.
+2026-12-24T17:15:51.1703410Z Preparing to unpack .../13-libfindlib-ocaml-dev_1.9.6-1build4_amd64.deb ...
+2026-12-24T17:15:51.1715736Z Unpacking libfindlib-ocaml-dev (1.9.6-1build4) ...
+2026-12-24T17:15:51.1947825Z Selecting previously unselected package ocaml-man.
+2026-12-24T17:15:51.2067844Z Preparing to unpack .../14-ocaml-man_4.14.1-1ubuntu1_all.deb ...
+2026-12-24T17:15:51.2075786Z Unpacking ocaml-man (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:51.2766551Z Setting up libcoq-stdlib (8.18.0+dfsg-1build2) ...
+2026-12-24T17:15:51.2793946Z Setting up libstdlib-ocaml (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:51.2817406Z Setting up ocaml-base (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:51.2904556Z Setting up ocaml-man (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:51.2926592Z Setting up libstdlib-ocaml-dev (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:51.2949116Z Setting up libfindlib-ocaml (1.9.6-1build4) ...
+2026-12-24T17:15:51.2979462Z Setting up libzarith-ocaml (1.13-2build4) ...
+2026-12-24T17:15:51.3001398Z Setting up ledit (2.04-7build5) ...
+2026-12-24T17:15:51.3052104Z update-alternatives: using /usr/bin/ledit to provide /usr/bin/readline-editor (readline-editor) in auto mode
+2026-12-24T17:15:51.3070696Z Setting up libcompiler-libs-ocaml-dev (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:51.3093426Z Setting up ocaml-interp (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:51.3116743Z Setting up ocaml-findlib (1.9.6-1build4) ...
+2026-12-24T17:15:51.3140170Z Setting up libcoq-core-ocaml (8.18.0+dfsg-1build2) ...
+2026-12-24T17:15:51.3163265Z Setting up ocaml (4.14.1-1ubuntu1) ...
+2026-12-24T17:15:51.3185956Z Setting up libfindlib-ocaml-dev (1.9.6-1build4) ...
+2026-12-24T17:15:51.3206800Z Setting up coq (8.18.0+dfsg-1build2) ...
+2026-12-24T17:15:51.3231384Z Processing triggers for tex-common (6.18) ...
+2026-12-24T17:15:51.4057468Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-24T17:15:51.4079138Z Not building database; man-db/auto-update is not 'true'.
+2026-12-24T17:15:52.3436949Z 
+2026-12-24T17:15:52.3437945Z Running kernel seems to be up-to-date.
+2026-12-24T17:15:52.3438909Z 
+2026-12-24T17:15:52.3439110Z No services need to be restarted.
+2026-12-24T17:15:52.3439308Z 
+2026-12-24T17:15:52.3439531Z No containers need to be restarted.
+2026-12-24T17:15:52.3439740Z 
+2026-12-24T17:15:52.3439906Z No user sessions are running outdated binaries.
+2026-12-24T17:15:52.3440176Z 
+2026-12-24T17:15:52.3440420Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-24T17:15:53.4615902Z ##[group]Run ./build.sh && g++ -std=c++20 -O3 -march=native -o build/export formal/export.cpp -pthread
+2026-12-24T17:15:53.4616536Z [36;1m./build.sh && g++ -std=c++20 -O3 -march=native -o build/export formal/export.cpp -pthread[0m
+2026-12-24T17:15:53.4641582Z shell: /usr/bin/bash -e {0}
+2026-12-24T17:15:53.4641984Z ##[endgroup]
+2026-12-24T17:16:08.4895227Z built build/prove11, build/check
+2026-12-24T17:16:11.6732726Z ##[group]Run python3 tests/test_kernel.py
+2026-12-24T17:16:11.6733134Z [36;1mpython3 tests/test_kernel.py[0m
+2026-12-24T17:16:11.6757469Z shell: /usr/bin/bash -e {0}
+2026-12-24T17:16:11.6757892Z ##[endgroup]
+2026-12-24T17:16:45.4176373Z f5 a1 e6 k9 g6 g5: 32 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:16:45.4177307Z f5 a2 e6 k3 f7 d6: 26 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:16:49.2586470Z f5 a3 g6 c9 e6 e7: 26 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:16:51.2179426Z f5 a4 g6 i4 e6 f7: 27 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:17:13.2168993Z f5 a5 g6 e4 f7 i4: 33 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:17:13.2187211Z f5 a6 g6 i6 f7 h5: 26 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:17:30.0996817Z f5 a7 g6 g5 e6 h6: 41 moves; virtual machine: true false false; plain kernel: the same (6 s)
+2026-12-24T17:17:30.1036254Z f5 a8 e6 d6 f7 e8: 25 moves; virtual machine: true false false; plain kernel: the same (2 s)
+2026-12-24T17:17:32.8346319Z f5 a9 e6 d7 g6 f7: 29 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:17:32.8375939Z f5 a10 f7 f8 e6 e5: 38 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:17:44.9986244Z f5 a11 e6 h7 e4 g7: 35 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:17:52.4166048Z f5 b1 e6 i9 d5 e4: 26 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:18:06.4406276Z f5 b2 e5 g6 e6 h5: 26 moves; virtual machine: true false false; plain kernel: the same (2 s)
+2026-12-24T17:18:06.4407269Z f5 b3 e6 e5 g6 h3: 25 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:18:43.8986626Z f5 b4 f6 f4 g6 d8: 34 moves; virtual machine: true false false; plain kernel: the same (5 s)
+2026-12-24T17:18:43.9016096Z f5 b5 g4 e5 g6 c5: 86 moves; virtual machine: true false false; plain kernel: the same (7 s)
+2026-12-24T17:18:43.9032331Z f5 b6 e4 d4 e6 i6: 44 moves; virtual machine: true false false; plain kernel: the same (5 s)
+2026-12-24T17:18:43.9033554Z f5 b7 e6 f7 e4 i7: 29 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:18:45.8186288Z f5 b8 g4 h3 g6 f4: 43 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:19:12.7196444Z f5 b9 g5 i5 f4 d6: 26 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:19:12.7215996Z f5 b10 e4 c7 g4 f6: 26 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:19:24.5556379Z f5 b11 g6 e1 e6 e7: 25 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:19:24.5586163Z f5 c1 f3 f4 e4 g5: 71 moves; virtual machine: true false false; plain kernel: the same (6 s)
+2026-12-24T17:19:26.4389577Z f5 c2 g5 e4 g4 f6: 26 moves; virtual machine: true false false; plain kernel: the same (2 s)
+2026-12-24T17:19:37.6932135Z f5 c3 g6 f6 h5 i9: 32 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:19:50.0999946Z f5 c4 g6 h5 e6 h9: 25 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:19:56.7656500Z f5 c5 g6 g5 e6 e7: 69 moves; virtual machine: true false false; plain kernel: the same (7 s)
+2026-12-24T17:20:05.6836366Z f5 c6 f6 d8 g6 i6: 26 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:20:05.6866260Z f5 c7 e4 d8 e6 h5: 30 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:20:23.9256470Z f5 c8 g6 g7 h5 h4: 25 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:20:27.3626689Z f5 c9 f6 f9 g6 d5: 29 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:20:27.3636669Z f5 c10 g4 f4 g6 g8: 27 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:20:29.3256365Z f5 c11 f7 f3 g6 i4: 30 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:20:54.1589231Z f5 d1 g6 g5 f7 h6: 50 moves; virtual machine: true false false; plain kernel: the same (6 s)
+2026-12-24T17:20:54.1607620Z f5 d2 g6 d4 f7 e8: 31 moves; virtual machine: true false false; plain kernel: the same (2 s)
+2026-12-24T17:20:54.7246312Z f5 d3 e6 c6 f7 g2: 27 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:21:01.9056668Z f5 d4 e6 e7 g6 g7: 29 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:21:28.4286619Z f5 d5 g6 k11 h5 g4: 38 moves; virtual machine: true false false; plain kernel: the same (5 s)
+2026-12-24T17:21:28.4287666Z f5 d6 g6 e5 f4 d4: 29 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:21:29.6325021Z f5 d7 g6 e5 g4 k3: 31 moves; virtual machine: true false false; plain kernel: the same (2 s)
+2026-12-24T17:21:34.4381233Z f5 d8 g6 e4 f6 g4: 75 moves; virtual machine: true false false; plain kernel: the same (7 s)
+2026-12-24T17:22:04.6458985Z f5 d9 g6 f9 e6 e4: 28 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:22:04.6486219Z f5 d10 g4 k3 g6 h7: 26 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:22:10.1726365Z f5 d11 g6 h5 e6 g4: 27 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:22:10.1756675Z f5 e1 e6 e2 g6 e4: 31 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:22:34.0526410Z f5 e2 g6 f4 e6 d6: 27 moves; virtual machine: true false false; plain kernel: the same (2 s)
+2026-12-24T17:22:34.0556022Z f5 e3 e6 g3 g6 h4: 27 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:24:13.1231546Z f5 e4 h6 g10 g5 d3: 30 moves; virtual machine: true false false; plain kernel: the same (2 s)
+2026-12-24T17:24:13.1236371Z f5 e5 e6 c1 g6 f3: 30 moves; virtual machine: true false false; plain kernel: the same (5 s)
+2026-12-24T17:24:13.1285947Z f5 e6 g6 i5 f7 k5: 27 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:24:13.1296335Z f5 e7 g6 g11 g4 h7: 29 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:24:13.1299410Z f5 e8 g6 c10 h5 e4: 27 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:24:13.1300436Z f5 e9 e6 e3 g6 d3: 33 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:24:15.2174754Z f5 e10 e6 e4 d5 j6: 34 moves; virtual machine: true false false; plain kernel: the same (4 s)
+2026-12-24T17:24:37.0787585Z f5 e11 g6 g4 f7 i4: 32 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:24:37.0789012Z f5 f1 e6 d7 g6 f7: 29 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:24:45.3506506Z f5 f2 f7 f6 g6 g5: 50 moves; virtual machine: true false true; plain kernel: the same (8 s)
+2026-12-24T17:24:45.3546762Z f5 f3 f7 f9 e6 g5: 27 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:28:07.6656347Z f5 f4 e7 g4 e4 c4: 42 moves; virtual machine: true false false; plain kernel: the same (2 s)
+2026-12-24T17:28:07.6657277Z f5 f6 e6 e8 e4 d7: 40 moves; virtual machine: true false false; plain kernel: the same (2 s)
+2026-12-24T17:28:07.6658569Z f5 f7 e4 h2 g4 i7: 27 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:28:07.6661099Z f5 f8 e4 g5 e6 e3: 27 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:28:07.6662716Z f5 f9 e4 d3 g4 f3: 26 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:28:07.6663585Z f5 f10 e4 f2 g4 d7: 28 moves; virtual machine: true false false; plain kernel: the same (3 s)
+2026-12-24T17:28:07.6664411Z f5 f11 g6 f4 e6 e3: 28 moves; virtual machine: true false true; plain kernel: the same (4 s)
+2026-12-24T17:28:07.6665428Z 65 of 65 the same
+2026-12-24T17:28:07.6824072Z Post job cleanup.
+2026-12-24T17:28:07.7601903Z [command]/usr/bin/git version
+2026-12-24T17:28:07.7636620Z git version 2.56.1
+2026-12-24T17:28:07.7668247Z Temporarily overriding HOME='/home/runner/work/_temp/5598fd83-016f-4305-a0bf-9d2802da1ef6' before making global git config changes
+2026-12-24T17:28:07.7669322Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T17:28:07.7673271Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T17:28:07.7703720Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T17:28:07.7731959Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T17:28:07.7918706Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T17:28:07.7950221Z http.https://github.com/.extraheader
+2026-12-24T17:28:07.7952814Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T17:28:07.7992123Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T17:28:07.8190123Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T17:28:07.8232143Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T17:28:07.8532639Z Cleaning up orphan processes

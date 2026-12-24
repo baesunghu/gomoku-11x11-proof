@@ -1,0 +1,602 @@
+﻿2026-12-24T16:06:32.3957060Z Current runner version: '2.338.2'
+2026-12-24T16:06:32.3981593Z ##[group]Runner Image Provisioner
+2026-12-24T16:06:32.3982725Z Hosted Compute Agent
+2026-12-24T16:06:32.3983292Z Version: 20261111.635
+2026-12-24T16:06:32.3983830Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T16:06:32.3984533Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T16:06:32.3985116Z Worker ID: {e4d4cee0-455e-4cc1-9967-435ec520a7a8}
+2026-12-24T16:06:32.3985702Z Region: centralus
+2026-12-24T16:06:32.3986207Z Cloud: Azure
+2026-12-24T16:06:32.3986675Z ##[endgroup]
+2026-12-24T16:06:32.3987985Z ##[group]Operating System
+2026-12-24T16:06:32.3988815Z Ubuntu
+2026-12-24T16:06:32.3989423Z 24.04.5
+2026-12-24T16:06:32.3990064Z LTS
+2026-12-24T16:06:32.3990699Z ##[endgroup]
+2026-12-24T16:06:32.3991421Z ##[group]Runner Image
+2026-12-24T16:06:32.3992456Z Image: ubuntu-24.04
+2026-12-24T16:06:32.3993144Z Version: 20261129.29.1
+2026-12-24T16:06:32.3994881Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T16:06:32.3996951Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T16:06:32.3998207Z ##[endgroup]
+2026-12-24T16:06:32.3999476Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T16:06:32.4001622Z Contents: read
+2026-12-24T16:06:32.4002422Z Metadata: read
+2026-12-24T16:06:32.4003539Z ##[endgroup]
+2026-12-24T16:06:32.4005908Z Secret source: Actions
+2026-12-24T16:06:32.4006807Z Cache mode: write
+2026-12-24T16:06:32.4007434Z Prepare workflow directory
+2026-12-24T16:06:32.4290173Z Prepare all required actions
+2026-12-24T16:06:32.4353966Z Getting action download info
+2026-12-24T16:06:32.7314249Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-24T16:06:33.0290437Z Complete job name: Coq 8.20.1 with native_compute
+2026-12-24T16:06:33.1023198Z ##[group]Run actions/checkout@v5
+2026-12-24T16:06:33.1023911Z with:
+2026-12-24T16:06:33.1024300Z   repository: baesunghu/gomoku-11x11-proof
+2026-12-24T16:06:33.1027375Z   token: ***
+2026-12-24T16:06:33.1027730Z   ssh-strict: true
+2026-12-24T16:06:33.1028104Z   ssh-user: git
+2026-12-24T16:06:33.1028476Z   persist-credentials: true
+2026-12-24T16:06:33.1028875Z   clean: true
+2026-12-24T16:06:33.1029239Z   sparse-checkout-cone-mode: true
+2026-12-24T16:06:33.1029664Z   fetch-depth: 1
+2026-12-24T16:06:33.1030012Z   fetch-tags: false
+2026-12-24T16:06:33.1030373Z   show-progress: true
+2026-12-24T16:06:33.1030733Z   lfs: false
+2026-12-24T16:06:33.1031067Z   submodules: false
+2026-12-24T16:06:33.1031426Z   set-safe-directory: true
+2026-12-24T16:06:33.1031831Z   allow-unsafe-pr-checkout: false
+2026-12-24T16:06:33.1032529Z ##[endgroup]
+2026-12-24T16:06:33.5875450Z Syncing repository: baesunghu/gomoku-11x11-proof
+2026-12-24T16:06:33.5877879Z ##[group]Getting Git version info
+2026-12-24T16:06:33.5878770Z Working directory is '/home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof'
+2026-12-24T16:06:33.5879759Z [command]/usr/bin/git version
+2026-12-24T16:06:33.5993700Z git version 2.56.1
+2026-12-24T16:06:33.6013261Z ##[endgroup]
+2026-12-24T16:06:33.6029497Z Temporarily overriding HOME='/home/runner/work/_temp/3635f252-0a43-4f18-8bec-8cd3a1922b3b' before making global git config changes
+2026-12-24T16:06:33.6030842Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T16:06:33.6034760Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T16:06:33.6110303Z Deleting the contents of '/home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof'
+2026-12-24T16:06:33.6119174Z ##[group]Initializing the repository
+2026-12-24T16:06:33.6120409Z [command]/usr/bin/git init /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T16:06:33.6237401Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T16:06:33.6238972Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T16:06:33.6240566Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T16:06:33.6241630Z hint: call:
+2026-12-24T16:06:33.6242327Z hint:
+2026-12-24T16:06:33.6243020Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T16:06:33.6243873Z hint:
+2026-12-24T16:06:33.6244675Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T16:06:33.6245961Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T16:06:33.6247019Z hint:
+2026-12-24T16:06:33.6247595Z hint: 	git branch -m <name>
+2026-12-24T16:06:33.6248278Z hint:
+2026-12-24T16:06:33.6249156Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T16:06:33.6267459Z Initialized empty Git repository in /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof/.git/
+2026-12-24T16:06:33.6284475Z [command]/usr/bin/git remote add origin https://github.com/baesunghu/gomoku-11x11-proof
+2026-12-24T16:06:33.6349015Z ##[endgroup]
+2026-12-24T16:06:33.6350232Z ##[group]Disabling automatic garbage collection
+2026-12-24T16:06:33.6351234Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T16:06:33.6395002Z ##[endgroup]
+2026-12-24T16:06:33.6395730Z ##[group]Setting up auth
+2026-12-24T16:06:33.6402944Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T16:06:33.6445836Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T16:06:33.6831292Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T16:06:33.6872266Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T16:06:33.7086797Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T16:06:33.7128494Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T16:06:33.7348223Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T16:06:33.7395741Z ##[endgroup]
+2026-12-24T16:06:33.7396514Z ##[group]Fetching the repository
+2026-12-24T16:06:33.7406771Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e0b4e9cfd8bff6f15f7ab9fd25b99021d04231a8:refs/remotes/origin/main
+2026-12-24T16:06:34.1166980Z From https://github.com/baesunghu/gomoku-11x11-proof
+2026-12-24T16:06:34.1168580Z  * [new ref]         e0b4e9cfd8bff6f15f7ab9fd25b99021d04231a8 -> origin/main
+2026-12-24T16:06:34.1172253Z ##[endgroup]
+2026-12-24T16:06:34.1173725Z ##[group]Determining the checkout info
+2026-12-24T16:06:34.1175272Z ##[endgroup]
+2026-12-24T16:06:34.1178793Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T16:06:34.1241345Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T16:06:34.1279089Z ##[group]Checking out the ref
+2026-12-24T16:06:34.1282731Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-24T16:06:34.1636406Z Switched to a new branch 'main'
+2026-12-24T16:06:34.1639522Z branch 'main' set up to track 'origin/main'.
+2026-12-24T16:06:34.1648440Z ##[endgroup]
+2026-12-24T16:06:34.1696559Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T16:06:34.1729389Z e0b4e9cfd8bff6f15f7ab9fd25b99021d04231a8
+2026-12-24T16:06:34.1988598Z ##[group]Run docker run --rm -v "$PWD/formal:/formal:ro" coqorg/coq:8.20.1-native bash -c 'sudo apt-get update -qq && sudo apt-get install -y -qq python3 && cp -r /formal ~/formal && cd ~/formal && JOBS=4 python3 native.py'
+2026-12-24T16:06:34.1993549Z [36;1mdocker run --rm -v "$PWD/formal:/formal:ro" coqorg/coq:8.20.1-native bash -c 'sudo apt-get update -qq && sudo apt-get install -y -qq python3 && cp -r /formal ~/formal && cd ~/formal && JOBS=4 python3 native.py'[0m
+2026-12-24T16:06:34.2040933Z shell: /usr/bin/bash -e {0}
+2026-12-24T16:06:34.2042159Z ##[endgroup]
+2026-12-24T16:06:34.3033682Z Unable to find image 'coqorg/coq:8.20.1-native' locally
+2026-12-24T16:06:34.9135672Z 8.20.1-native: Pulling from coqorg/coq
+2026-12-24T16:06:34.9141052Z dd051e1b8c92: Pulling fs layer
+2026-12-24T16:06:34.9142367Z fd11f39329f6: Pulling fs layer
+2026-12-24T16:06:34.9143404Z 1a4e8e8d5358: Pulling fs layer
+2026-12-24T16:06:34.9144518Z 0dc2ef87812f: Pulling fs layer
+2026-12-24T16:06:34.9146009Z 4f4fb700ef54: Pulling fs layer
+2026-12-24T16:06:34.9147125Z 6a4a06ddf9c6: Pulling fs layer
+2026-12-24T16:06:34.9148157Z d31d6607ec5a: Pulling fs layer
+2026-12-24T16:06:34.9149317Z 0dc2ef87812f: Waiting
+2026-12-24T16:06:34.9150223Z 4f4fb700ef54: Waiting
+2026-12-24T16:06:34.9151119Z 6a4a06ddf9c6: Waiting
+2026-12-24T16:06:34.9152081Z d31d6607ec5a: Waiting
+2026-12-24T16:06:35.1260691Z 1a4e8e8d5358: Verifying Checksum
+2026-12-24T16:06:35.1261017Z 1a4e8e8d5358: Download complete
+2026-12-24T16:06:35.2132562Z dd051e1b8c92: Download complete
+2026-12-24T16:06:35.3022894Z 0dc2ef87812f: Verifying Checksum
+2026-12-24T16:06:35.3023409Z 0dc2ef87812f: Download complete
+2026-12-24T16:06:35.3304081Z 4f4fb700ef54: Download complete
+2026-12-24T16:06:36.2119881Z dd051e1b8c92: Pull complete
+2026-12-24T16:06:36.8755602Z fd11f39329f6: Verifying Checksum
+2026-12-24T16:06:36.8758034Z fd11f39329f6: Download complete
+2026-12-24T16:06:38.5569951Z 6a4a06ddf9c6: Verifying Checksum
+2026-12-24T16:06:38.5572472Z 6a4a06ddf9c6: Download complete
+2026-12-24T16:06:44.7091012Z d31d6607ec5a: Verifying Checksum
+2026-12-24T16:06:44.7091431Z d31d6607ec5a: Download complete
+2026-12-24T16:06:47.3636528Z fd11f39329f6: Pull complete
+2026-12-24T16:06:47.5803733Z 1a4e8e8d5358: Pull complete
+2026-12-24T16:06:47.5893171Z 0dc2ef87812f: Pull complete
+2026-12-24T16:06:47.5974880Z 4f4fb700ef54: Pull complete
+2026-12-24T16:07:13.7128674Z 6a4a06ddf9c6: Pull complete
+2026-12-24T16:07:55.6465194Z d31d6607ec5a: Pull complete
+2026-12-24T16:07:55.6490435Z Digest: sha256:89d0f19002641db9a9a090a2f22bc7e19288e24827be5d2c8bc2a0be39d5e5dd
+2026-12-24T16:07:55.6500876Z Status: Downloaded newer image for coqorg/coq:8.20.1-native
+2026-12-24T16:07:57.9994833Z The Coq Proof Assistant, version 8.20.1
+2026-12-24T16:07:57.9995525Z compiled with OCaml 4.13.1
+2026-12-24T16:11:39.4085745Z f5-e5: accepted with native_compute in 215 s
+2026-12-24T16:11:44.1527249Z f5-e4: accepted with native_compute in 220 s
+2026-12-24T16:12:21.7878856Z f5-f6: accepted with native_compute in 257 s
+2026-12-24T16:12:38.1693349Z f5-e7: accepted with native_compute in 54 s
+2026-12-24T16:13:12.0673374Z f5-e6: accepted with native_compute in 93 s
+2026-12-24T16:13:16.5543907Z f5-f7: accepted with native_compute in 55 s
+2026-12-24T16:13:25.1063174Z f5-d4: accepted with native_compute in 47 s
+2026-12-24T16:13:56.8569443Z f5-d6: accepted with native_compute in 40 s
+2026-12-24T16:13:57.2569472Z f5-d5: accepted with native_compute in 45 s
+2026-12-24T16:14:07.6893316Z f5-d7: accepted with native_compute in 43 s
+2026-12-24T16:14:36.5294448Z f5-e3: accepted with native_compute in 40 s
+2026-12-24T16:14:39.3253735Z f5-f3: accepted with native_compute in 42 s
+2026-12-24T16:14:47.8494183Z f5-d8: accepted with native_compute in 40 s
+2026-12-24T16:15:16.4803450Z f5-c6: accepted with native_compute in 40 s
+2026-12-24T16:15:18.4285893Z f5-e8: accepted with native_compute in 39 s
+2026-12-24T16:15:24.7013011Z f5-f9: accepted with native_compute in 37 s
+2026-12-24T16:15:53.5882770Z f5-e9: accepted with native_compute in 35 s
+2026-12-24T16:15:53.7440532Z f5-d3: accepted with native_compute in 37 s
+2026-12-24T16:16:01.9928587Z f5-d9: accepted with native_compute in 37 s
+2026-12-24T16:16:29.5168923Z f5-f8: accepted with native_compute in 36 s
+2026-12-24T16:16:34.9967622Z f5-b4: accepted with native_compute in 41 s
+2026-12-24T16:16:35.6478298Z f5-f4: accepted with native_compute in 511 s
+2026-12-24T16:16:38.1614921Z f5-e2: accepted with native_compute in 36 s
+2026-12-24T16:17:07.3723186Z f5-c8: accepted with native_compute in 38 s
+2026-12-24T16:17:13.1663279Z f5-e10: accepted with native_compute in 38 s
+2026-12-24T16:17:13.6314938Z f5-c5: accepted with native_compute in 35 s
+2026-12-24T16:17:13.8625886Z f5-b7: accepted with native_compute in 38 s
+2026-12-24T16:17:43.0765252Z f5-c4: accepted with native_compute in 36 s
+2026-12-24T16:17:48.4693366Z f5-f11: accepted with native_compute in 35 s
+2026-12-24T16:17:49.1728565Z f5-a6: accepted with native_compute in 36 s
+2026-12-24T16:17:50.2653624Z f5-a4: accepted with native_compute in 36 s
+2026-12-24T16:18:14.1553374Z f5-c7: accepted with native_compute in 31 s
+2026-12-24T16:18:21.6983305Z f5-f10: accepted with native_compute in 33 s
+2026-12-24T16:18:22.3489761Z f5-f1: accepted with native_compute in 34 s
+2026-12-24T16:18:23.0765851Z f5-b6: accepted with native_compute in 33 s
+2026-12-24T16:18:50.3319123Z f5-e11: accepted with native_compute in 36 s
+2026-12-24T16:18:54.9068578Z f5-f2: accepted with native_compute in 33 s
+2026-12-24T16:18:56.2547954Z f5-b5: accepted with native_compute in 34 s
+2026-12-24T16:18:58.0835915Z f5-d11: accepted with native_compute in 35 s
+2026-12-24T16:19:21.6758562Z f5-c3: accepted with native_compute in 31 s
+2026-12-24T16:19:30.5573191Z f5-e1: accepted with native_compute in 34 s
+2026-12-24T16:19:30.7513333Z f5-a7: accepted with native_compute in 36 s
+2026-12-24T16:19:33.1263272Z f5-a5: accepted with native_compute in 35 s
+2026-12-24T16:19:53.8948277Z f5-a9: accepted with native_compute in 32 s
+2026-12-24T16:20:00.9058889Z f5-b3: accepted with native_compute in 30 s
+2026-12-24T16:20:03.6222035Z f5-d2: accepted with native_compute in 33 s
+2026-12-24T16:20:06.0068136Z f5-a3: accepted with native_compute in 33 s
+2026-12-24T16:20:26.5983232Z f5-a8: accepted with native_compute in 33 s
+2026-12-24T16:20:33.0198983Z f5-d1: accepted with native_compute in 32 s
+2026-12-24T16:20:33.3783023Z f5-a11: accepted with native_compute in 30 s
+2026-12-24T16:20:34.7620768Z f5-a1: accepted with native_compute in 29 s
+2026-12-24T16:20:57.9974590Z f5-b8: accepted with native_compute in 31 s
+2026-12-24T16:21:03.4215406Z f5-d10: accepted with native_compute in 30 s
+2026-12-24T16:21:04.6385556Z f5-a2: accepted with native_compute in 30 s
+2026-12-24T16:21:05.3033690Z f5-b9: accepted with native_compute in 32 s
+2026-12-24T16:21:28.6478862Z f5-c10: accepted with native_compute in 31 s
+2026-12-24T16:21:33.5648069Z f5-b11: accepted with native_compute in 30 s
+2026-12-24T16:21:34.7444184Z f5-b1: accepted with native_compute in 30 s
+2026-12-24T16:21:35.5298473Z f5-c9: accepted with native_compute in 30 s
+2026-12-24T16:21:56.9393419Z f5-b10: accepted with native_compute in 28 s
+2026-12-24T16:22:02.5810369Z f5-b2: accepted with native_compute in 29 s
+2026-12-24T16:22:02.8533454Z f5-c1: accepted with native_compute in 28 s
+2026-12-24T16:22:03.9390055Z f5-c2: accepted with native_compute in 28 s
+2026-12-24T16:22:17.3907560Z f5-c11: accepted with native_compute in 20 s
+2026-12-24T16:22:20.6159525Z f5-a10: accepted with native_compute in 18 s
+2026-12-24T16:22:22.8616328Z Axioms:
+2026-12-24T16:22:22.8617046Z PrimInt63.tail0 : PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8619195Z Uint63.sub_spec :
+2026-12-24T16:22:22.8619725Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8620371Z   Uint63.to_Z (PrimInt63.sub x y) =
+2026-12-24T16:22:22.8620820Z   (Uint63.to_Z x - Uint63.to_Z y) mod Uint63.wB
+2026-12-24T16:22:22.8621478Z PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8622085Z PArray.set :
+2026-12-24T16:22:22.8622823Z   forall A : Type, PArray.array A -> PrimInt63.int -> A -> PArray.array A
+2026-12-24T16:22:22.8623415Z Uint63.of_to_Z : forall x : PrimInt63.int, Uint63.of_Z (Uint63.to_Z x) = x
+2026-12-24T16:22:22.8623954Z PrimInt63.mul : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8624315Z PArray.make : forall A : Type, PrimInt63.int -> A -> PArray.array A
+2026-12-24T16:22:22.8624686Z Uint63.lxor_spec :
+2026-12-24T16:22:22.8624951Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8625580Z   Uint63.bit (PrimInt63.lxor x y) i = xorb (Uint63.bit x i) (Uint63.bit y i)
+2026-12-24T16:22:22.8625935Z PrimInt63.lxor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8626204Z Uint63.ltb_spec :
+2026-12-24T16:22:22.8626384Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8626633Z   PrimInt63.ltb x y = true <-> Uint63.to_Z x < Uint63.to_Z y
+2026-12-24T16:22:22.8627036Z PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8627285Z Uint63.lsr_spec :
+2026-12-24T16:22:22.8627460Z   forall x p : PrimInt63.int,
+2026-12-24T16:22:22.8627890Z   Uint63.to_Z (PrimInt63.lsr x p) = Uint63.to_Z x / 2 ^ Uint63.to_Z p
+2026-12-24T16:22:22.8628420Z PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8628819Z Uint63.lsl_spec :
+2026-12-24T16:22:22.8629106Z   forall x p : PrimInt63.int,
+2026-12-24T16:22:22.8629412Z   Uint63.to_Z (PrimInt63.lsl x p) =
+2026-12-24T16:22:22.8629768Z   (Uint63.to_Z x * 2 ^ Uint63.to_Z p) mod Uint63.wB
+2026-12-24T16:22:22.8630236Z PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8630523Z Uint63.lor_spec :
+2026-12-24T16:22:22.8630697Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8630951Z   Uint63.bit (PrimInt63.lor x y) i = Uint63.bit x i || Uint63.bit y i
+2026-12-24T16:22:22.8631277Z PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8631554Z PArray.length_set :
+2026-12-24T16:22:22.8632060Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8632372Z   PArray.length (PArray.set t i a) = PArray.length t
+2026-12-24T16:22:22.8632677Z PArray.length : forall A : Type, PArray.array A -> PrimInt63.int
+2026-12-24T16:22:22.8632977Z Uint63.leb_spec :
+2026-12-24T16:22:22.8633162Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8633407Z   PrimInt63.leb x y = true <-> Uint63.to_Z x <= Uint63.to_Z y
+2026-12-24T16:22:22.8633707Z PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8633956Z Uint63.land_spec :
+2026-12-24T16:22:22.8634128Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8634401Z   Uint63.bit (PrimInt63.land x y) i = Uint63.bit x i && Uint63.bit y i
+2026-12-24T16:22:22.8634737Z PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8635001Z PrimInt63.int : Set
+2026-12-24T16:22:22.8635168Z PArray.get_set_same :
+2026-12-24T16:22:22.8635401Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8635695Z   PrimInt63.ltb i (PArray.length t) = true ->
+2026-12-24T16:22:22.8635933Z   PArray.get (PArray.set t i a) i = a
+2026-12-24T16:22:22.8636151Z PArray.get_set_other :
+2026-12-24T16:22:22.8636383Z   forall (A : Type) (t : PArray.array A) (i j : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8636701Z   i <> j -> PArray.get (PArray.set t i a) j = PArray.get t j
+2026-12-24T16:22:22.8636948Z PArray.get_out_of_bounds :
+2026-12-24T16:22:22.8637175Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int),
+2026-12-24T16:22:22.8637448Z   PrimInt63.ltb i (PArray.length t) = false ->
+2026-12-24T16:22:22.8637684Z   PArray.get t i = PArray.default t
+2026-12-24T16:22:22.8637881Z PArray.get_make :
+2026-12-24T16:22:22.8638076Z   forall (A : Type) (a : A) (size i : PrimInt63.int),
+2026-12-24T16:22:22.8638315Z   PArray.get (PArray.make size a) i = a
+2026-12-24T16:22:22.8638606Z PArray.get : forall A : Type, PArray.array A -> PrimInt63.int -> A
+2026-12-24T16:22:22.8638948Z Uint63.eqb_refl : forall x : PrimInt63.int, PrimInt63.eqb x x = true
+2026-12-24T16:22:22.8639211Z Uint63.eqb_correct :
+2026-12-24T16:22:22.8639630Z   forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+2026-12-24T16:22:22.8639937Z PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8640177Z PArray.default_set :
+2026-12-24T16:22:22.8640400Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8640689Z   PArray.default (PArray.set t i a) = PArray.default t
+2026-12-24T16:22:22.8640972Z PArray.default : forall A : Type, PArray.array A -> A
+2026-12-24T16:22:22.8641341Z PArray.array : Type -> Type
+2026-12-24T16:22:22.8641528Z Uint63.add_spec :
+2026-12-24T16:22:22.8641700Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8642041Z   Uint63.to_Z (PrimInt63.add x y) =
+2026-12-24T16:22:22.8642267Z   (Uint63.to_Z x + Uint63.to_Z y) mod Uint63.wB
+2026-12-24T16:22:22.8642560Z PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8642814Z Axioms:
+2026-12-24T16:22:22.8642991Z PrimInt63.tail0 : PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8643214Z Uint63.sub_spec :
+2026-12-24T16:22:22.8643395Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8643592Z   Uint63.to_Z (PrimInt63.sub x y) =
+2026-12-24T16:22:22.8643814Z   (Uint63.to_Z x - Uint63.to_Z y) mod Uint63.wB
+2026-12-24T16:22:22.8644084Z PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8644345Z PArray.set :
+2026-12-24T16:22:22.8644587Z   forall A : Type, PArray.array A -> PrimInt63.int -> A -> PArray.array A
+2026-12-24T16:22:22.8644951Z Uint63.of_to_Z : forall x : PrimInt63.int, Uint63.of_Z (Uint63.to_Z x) = x
+2026-12-24T16:22:22.8645284Z PrimInt63.mul : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8645598Z PArray.make : forall A : Type, PrimInt63.int -> A -> PArray.array A
+2026-12-24T16:22:22.8645859Z Uint63.lxor_spec :
+2026-12-24T16:22:22.8646030Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8646298Z   Uint63.bit (PrimInt63.lxor x y) i = xorb (Uint63.bit x i) (Uint63.bit y i)
+2026-12-24T16:22:22.8646646Z PrimInt63.lxor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8646903Z Uint63.ltb_spec :
+2026-12-24T16:22:22.8647070Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8647300Z   PrimInt63.ltb x y = true <-> Uint63.to_Z x < Uint63.to_Z y
+2026-12-24T16:22:22.8647593Z PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8647837Z Uint63.lsr_spec :
+2026-12-24T16:22:22.8647999Z   forall x p : PrimInt63.int,
+2026-12-24T16:22:22.8648266Z   Uint63.to_Z (PrimInt63.lsr x p) = Uint63.to_Z x / 2 ^ Uint63.to_Z p
+2026-12-24T16:22:22.8648595Z PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8648851Z Uint63.lsl_spec :
+2026-12-24T16:22:22.8649021Z   forall x p : PrimInt63.int,
+2026-12-24T16:22:22.8649221Z   Uint63.to_Z (PrimInt63.lsl x p) =
+2026-12-24T16:22:22.8649442Z   (Uint63.to_Z x * 2 ^ Uint63.to_Z p) mod Uint63.wB
+2026-12-24T16:22:22.8649725Z PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8649976Z Uint63.lor_spec :
+2026-12-24T16:22:22.8650143Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8650387Z   Uint63.bit (PrimInt63.lor x y) i = Uint63.bit x i || Uint63.bit y i
+2026-12-24T16:22:22.8650698Z PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8650952Z PArray.length_set :
+2026-12-24T16:22:22.8651176Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8651467Z   PArray.length (PArray.set t i a) = PArray.length t
+2026-12-24T16:22:22.8651770Z PArray.length : forall A : Type, PArray.array A -> PrimInt63.int
+2026-12-24T16:22:22.8652267Z Uint63.leb_spec :
+2026-12-24T16:22:22.8652492Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8652819Z   PrimInt63.leb x y = true <-> Uint63.to_Z x <= Uint63.to_Z y
+2026-12-24T16:22:22.8653222Z PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8653458Z Uint63.land_spec :
+2026-12-24T16:22:22.8653624Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8653873Z   Uint63.bit (PrimInt63.land x y) i = Uint63.bit x i && Uint63.bit y i
+2026-12-24T16:22:22.8654345Z PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8654609Z PrimInt63.int : Set
+2026-12-24T16:22:22.8654804Z PArray.get_set_same :
+2026-12-24T16:22:22.8655034Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8655307Z   PrimInt63.ltb i (PArray.length t) = true ->
+2026-12-24T16:22:22.8655542Z   PArray.get (PArray.set t i a) i = a
+2026-12-24T16:22:22.8655857Z PArray.get_set_other :
+2026-12-24T16:22:22.8656093Z   forall (A : Type) (t : PArray.array A) (i j : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8656394Z   i <> j -> PArray.get (PArray.set t i a) j = PArray.get t j
+2026-12-24T16:22:22.8656641Z PArray.get_out_of_bounds :
+2026-12-24T16:22:22.8656879Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int),
+2026-12-24T16:22:22.8657139Z   PrimInt63.ltb i (PArray.length t) = false ->
+2026-12-24T16:22:22.8657368Z   PArray.get t i = PArray.default t
+2026-12-24T16:22:22.8657563Z PArray.get_make :
+2026-12-24T16:22:22.8657756Z   forall (A : Type) (a : A) (size i : PrimInt63.int),
+2026-12-24T16:22:22.8657994Z   PArray.get (PArray.make size a) i = a
+2026-12-24T16:22:22.8658256Z PArray.get : forall A : Type, PArray.array A -> PrimInt63.int -> A
+2026-12-24T16:22:22.8658582Z Uint63.eqb_refl : forall x : PrimInt63.int, PrimInt63.eqb x x = true
+2026-12-24T16:22:22.8658860Z Uint63.eqb_correct :
+2026-12-24T16:22:22.8659082Z   forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+2026-12-24T16:22:22.8659379Z PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8659673Z PArray.default_set :
+2026-12-24T16:22:22.8659911Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8660203Z   PArray.default (PArray.set t i a) = PArray.default t
+2026-12-24T16:22:22.8660520Z PArray.default : forall A : Type, PArray.array A -> A
+2026-12-24T16:22:22.8660763Z PArray.array : Type -> Type
+2026-12-24T16:22:22.8660948Z Uint63.add_spec :
+2026-12-24T16:22:22.8661121Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8661312Z   Uint63.to_Z (PrimInt63.add x y) =
+2026-12-24T16:22:22.8661530Z   (Uint63.to_Z x + Uint63.to_Z y) mod Uint63.wB
+2026-12-24T16:22:22.8662000Z PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8662276Z Axioms:
+2026-12-24T16:22:22.8662454Z PrimInt63.tail0 : PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8662678Z Uint63.sub_spec :
+2026-12-24T16:22:22.8662849Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8663039Z   Uint63.to_Z (PrimInt63.sub x y) =
+2026-12-24T16:22:22.8663246Z   (Uint63.to_Z x - Uint63.to_Z y) mod Uint63.wB
+2026-12-24T16:22:22.8663513Z PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8663768Z PArray.set :
+2026-12-24T16:22:22.8664026Z   forall A : Type, PArray.array A -> PrimInt63.int -> A -> PArray.array A
+2026-12-24T16:22:22.8664378Z Uint63.of_to_Z : forall x : PrimInt63.int, Uint63.of_Z (Uint63.to_Z x) = x
+2026-12-24T16:22:22.8664736Z PrimInt63.mul : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8665055Z PArray.make : forall A : Type, PrimInt63.int -> A -> PArray.array A
+2026-12-24T16:22:22.8665313Z Uint63.lxor_spec :
+2026-12-24T16:22:22.8665482Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8665750Z   Uint63.bit (PrimInt63.lxor x y) i = xorb (Uint63.bit x i) (Uint63.bit y i)
+2026-12-24T16:22:22.8666114Z PrimInt63.lxor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8666379Z Uint63.ltb_spec :
+2026-12-24T16:22:22.8666546Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8666793Z   PrimInt63.ltb x y = true <-> Uint63.to_Z x < Uint63.to_Z y
+2026-12-24T16:22:22.8667084Z PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8667316Z Uint63.lsr_spec :
+2026-12-24T16:22:22.8667479Z   forall x p : PrimInt63.int,
+2026-12-24T16:22:22.8667724Z   Uint63.to_Z (PrimInt63.lsr x p) = Uint63.to_Z x / 2 ^ Uint63.to_Z p
+2026-12-24T16:22:22.8668042Z PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8668449Z Uint63.lsl_spec :
+2026-12-24T16:22:22.8668612Z   forall x p : PrimInt63.int,
+2026-12-24T16:22:22.8668803Z   Uint63.to_Z (PrimInt63.lsl x p) =
+2026-12-24T16:22:22.8669022Z   (Uint63.to_Z x * 2 ^ Uint63.to_Z p) mod Uint63.wB
+2026-12-24T16:22:22.8669300Z PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8669557Z Uint63.lor_spec :
+2026-12-24T16:22:22.8669719Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8670078Z   Uint63.bit (PrimInt63.lor x y) i = Uint63.bit x i || Uint63.bit y i
+2026-12-24T16:22:22.8670399Z PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8670658Z PArray.length_set :
+2026-12-24T16:22:22.8670879Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8671168Z   PArray.length (PArray.set t i a) = PArray.length t
+2026-12-24T16:22:22.8671456Z PArray.length : forall A : Type, PArray.array A -> PrimInt63.int
+2026-12-24T16:22:22.8671709Z Uint63.leb_spec :
+2026-12-24T16:22:22.8672017Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8672310Z   PrimInt63.leb x y = true <-> Uint63.to_Z x <= Uint63.to_Z y
+2026-12-24T16:22:22.8672597Z PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8672830Z Uint63.land_spec :
+2026-12-24T16:22:22.8672994Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8673242Z   Uint63.bit (PrimInt63.land x y) i = Uint63.bit x i && Uint63.bit y i
+2026-12-24T16:22:22.8673570Z PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8673824Z PrimInt63.int : Set
+2026-12-24T16:22:22.8673989Z PArray.get_set_same :
+2026-12-24T16:22:22.8674211Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8674497Z   PrimInt63.ltb i (PArray.length t) = true ->
+2026-12-24T16:22:22.8674725Z   PArray.get (PArray.set t i a) i = a
+2026-12-24T16:22:22.8674921Z PArray.get_set_other :
+2026-12-24T16:22:22.8675147Z   forall (A : Type) (t : PArray.array A) (i j : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8675448Z   i <> j -> PArray.get (PArray.set t i a) j = PArray.get t j
+2026-12-24T16:22:22.8675693Z PArray.get_out_of_bounds :
+2026-12-24T16:22:22.8675917Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int),
+2026-12-24T16:22:22.8676179Z   PrimInt63.ltb i (PArray.length t) = false ->
+2026-12-24T16:22:22.8676409Z   PArray.get t i = PArray.default t
+2026-12-24T16:22:22.8676606Z PArray.get_make :
+2026-12-24T16:22:22.8676809Z   forall (A : Type) (a : A) (size i : PrimInt63.int),
+2026-12-24T16:22:22.8677043Z   PArray.get (PArray.make size a) i = a
+2026-12-24T16:22:22.8677314Z PArray.get : forall A : Type, PArray.array A -> PrimInt63.int -> A
+2026-12-24T16:22:22.8677637Z Uint63.eqb_refl : forall x : PrimInt63.int, PrimInt63.eqb x x = true
+2026-12-24T16:22:22.8677899Z Uint63.eqb_correct :
+2026-12-24T16:22:22.8678112Z   forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+2026-12-24T16:22:22.8678397Z PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8678633Z PArray.default_set :
+2026-12-24T16:22:22.8678851Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8679182Z   PArray.default (PArray.set t i a) = PArray.default t
+2026-12-24T16:22:22.8679464Z PArray.default : forall A : Type, PArray.array A -> A
+2026-12-24T16:22:22.8679711Z PArray.array : Type -> Type
+2026-12-24T16:22:22.8679893Z Uint63.add_spec :
+2026-12-24T16:22:22.8680061Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8680255Z   Uint63.to_Z (PrimInt63.add x y) =
+2026-12-24T16:22:22.8680469Z   (Uint63.to_Z x + Uint63.to_Z y) mod Uint63.wB
+2026-12-24T16:22:22.8680738Z PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8681013Z Axioms:
+2026-12-24T16:22:22.8681194Z PrimInt63.tail0 : PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8681423Z Uint63.sub_spec :
+2026-12-24T16:22:22.8681587Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8681775Z   Uint63.to_Z (PrimInt63.sub x y) =
+2026-12-24T16:22:22.8682315Z   (Uint63.to_Z x - Uint63.to_Z y) mod Uint63.wB
+2026-12-24T16:22:22.8682590Z PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8682844Z PArray.set :
+2026-12-24T16:22:22.8683079Z   forall A : Type, PArray.array A -> PrimInt63.int -> A -> PArray.array A
+2026-12-24T16:22:22.8683424Z Uint63.of_to_Z : forall x : PrimInt63.int, Uint63.of_Z (Uint63.to_Z x) = x
+2026-12-24T16:22:22.8683749Z PrimInt63.mul : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8684172Z PArray.make : forall A : Type, PrimInt63.int -> A -> PArray.array A
+2026-12-24T16:22:22.8684434Z Uint63.lxor_spec :
+2026-12-24T16:22:22.8684598Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8684881Z   Uint63.bit (PrimInt63.lxor x y) i = xorb (Uint63.bit x i) (Uint63.bit y i)
+2026-12-24T16:22:22.8685221Z PrimInt63.lxor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8685481Z Uint63.ltb_spec :
+2026-12-24T16:22:22.8685644Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8685880Z   PrimInt63.ltb x y = true <-> Uint63.to_Z x < Uint63.to_Z y
+2026-12-24T16:22:22.8686163Z PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8686390Z Uint63.lsr_spec :
+2026-12-24T16:22:22.8686554Z   forall x p : PrimInt63.int,
+2026-12-24T16:22:22.8686801Z   Uint63.to_Z (PrimInt63.lsr x p) = Uint63.to_Z x / 2 ^ Uint63.to_Z p
+2026-12-24T16:22:22.8687114Z PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8687367Z Uint63.lsl_spec :
+2026-12-24T16:22:22.8687529Z   forall x p : PrimInt63.int,
+2026-12-24T16:22:22.8687724Z   Uint63.to_Z (PrimInt63.lsl x p) =
+2026-12-24T16:22:22.8687941Z   (Uint63.to_Z x * 2 ^ Uint63.to_Z p) mod Uint63.wB
+2026-12-24T16:22:22.8688232Z PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8688483Z Uint63.lor_spec :
+2026-12-24T16:22:22.8688644Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8688883Z   Uint63.bit (PrimInt63.lor x y) i = Uint63.bit x i || Uint63.bit y i
+2026-12-24T16:22:22.8689196Z PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8689447Z PArray.length_set :
+2026-12-24T16:22:22.8689664Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8689948Z   PArray.length (PArray.set t i a) = PArray.length t
+2026-12-24T16:22:22.8690239Z PArray.length : forall A : Type, PArray.array A -> PrimInt63.int
+2026-12-24T16:22:22.8690496Z Uint63.leb_spec :
+2026-12-24T16:22:22.8690658Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8690885Z   PrimInt63.leb x y = true <-> Uint63.to_Z x <= Uint63.to_Z y
+2026-12-24T16:22:22.8691163Z PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8691391Z Uint63.land_spec :
+2026-12-24T16:22:22.8691554Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8691799Z   Uint63.bit (PrimInt63.land x y) i = Uint63.bit x i && Uint63.bit y i
+2026-12-24T16:22:22.8692328Z PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8692590Z PrimInt63.int : Set
+2026-12-24T16:22:22.8692761Z PArray.get_set_same :
+2026-12-24T16:22:22.8692986Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8693258Z   PrimInt63.ltb i (PArray.length t) = true ->
+2026-12-24T16:22:22.8693484Z   PArray.get (PArray.set t i a) i = a
+2026-12-24T16:22:22.8693679Z PArray.get_set_other :
+2026-12-24T16:22:22.8693907Z   forall (A : Type) (t : PArray.array A) (i j : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8694318Z   i <> j -> PArray.get (PArray.set t i a) j = PArray.get t j
+2026-12-24T16:22:22.8694663Z PArray.get_out_of_bounds :
+2026-12-24T16:22:22.8694988Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int),
+2026-12-24T16:22:22.8695374Z   PrimInt63.ltb i (PArray.length t) = false ->
+2026-12-24T16:22:22.8695698Z   PArray.get t i = PArray.default t
+2026-12-24T16:22:22.8695986Z PArray.get_make :
+2026-12-24T16:22:22.8696245Z   forall (A : Type) (a : A) (size i : PrimInt63.int),
+2026-12-24T16:22:22.8696590Z   PArray.get (PArray.make size a) i = a
+2026-12-24T16:22:22.8697200Z PArray.get : forall A : Type, PArray.array A -> PrimInt63.int -> A
+2026-12-24T16:22:22.8697648Z Uint63.eqb_refl : forall x : PrimInt63.int, PrimInt63.eqb x x = true
+2026-12-24T16:22:22.8698004Z Uint63.eqb_correct :
+2026-12-24T16:22:22.8698312Z   forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+2026-12-24T16:22:22.8698747Z PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8699077Z PArray.default_set :
+2026-12-24T16:22:22.8699560Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8700016Z   PArray.default (PArray.set t i a) = PArray.default t
+2026-12-24T16:22:22.8700433Z PArray.default : forall A : Type, PArray.array A -> A
+2026-12-24T16:22:22.8700832Z PArray.array : Type -> Type
+2026-12-24T16:22:22.8701102Z Uint63.add_spec :
+2026-12-24T16:22:22.8701333Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8701614Z   Uint63.to_Z (PrimInt63.add x y) =
+2026-12-24T16:22:22.8702103Z   (Uint63.to_Z x + Uint63.to_Z y) mod Uint63.wB
+2026-12-24T16:22:22.8702530Z PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8702897Z Axioms:
+2026-12-24T16:22:22.8703139Z PrimInt63.tail0 : PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8703460Z Uint63.sub_spec :
+2026-12-24T16:22:22.8703690Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8703974Z   Uint63.to_Z (PrimInt63.sub x y) =
+2026-12-24T16:22:22.8704286Z   (Uint63.to_Z x - Uint63.to_Z y) mod Uint63.wB
+2026-12-24T16:22:22.8704698Z PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8705051Z PArray.set :
+2026-12-24T16:22:22.8705372Z   forall A : Type, PArray.array A -> PrimInt63.int -> A -> PArray.array A
+2026-12-24T16:22:22.8705911Z Uint63.of_to_Z : forall x : PrimInt63.int, Uint63.of_Z (Uint63.to_Z x) = x
+2026-12-24T16:22:22.8706428Z PrimInt63.mul : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8706919Z PArray.make : forall A : Type, PrimInt63.int -> A -> PArray.array A
+2026-12-24T16:22:22.8707303Z Uint63.lxor_spec :
+2026-12-24T16:22:22.8707539Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8707917Z   Uint63.bit (PrimInt63.lxor x y) i = xorb (Uint63.bit x i) (Uint63.bit y i)
+2026-12-24T16:22:22.8708410Z PrimInt63.lxor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8708780Z Uint63.ltb_spec :
+2026-12-24T16:22:22.8709008Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8709398Z   PrimInt63.ltb x y = true <-> Uint63.to_Z x < Uint63.to_Z y
+2026-12-24T16:22:22.8709835Z PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8710177Z Uint63.lsr_spec :
+2026-12-24T16:22:22.8710442Z   forall x p : PrimInt63.int,
+2026-12-24T16:22:22.8710843Z   Uint63.to_Z (PrimInt63.lsr x p) = Uint63.to_Z x / 2 ^ Uint63.to_Z p
+2026-12-24T16:22:22.8711365Z PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8711767Z Uint63.lsl_spec :
+2026-12-24T16:22:22.8712327Z   forall x p : PrimInt63.int,
+2026-12-24T16:22:22.8712532Z   Uint63.to_Z (PrimInt63.lsl x p) =
+2026-12-24T16:22:22.8712765Z   (Uint63.to_Z x * 2 ^ Uint63.to_Z p) mod Uint63.wB
+2026-12-24T16:22:22.8713134Z PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8713389Z Uint63.lor_spec :
+2026-12-24T16:22:22.8713559Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8713885Z   Uint63.bit (PrimInt63.lor x y) i = Uint63.bit x i || Uint63.bit y i
+2026-12-24T16:22:22.8714211Z PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8714531Z PArray.length_set :
+2026-12-24T16:22:22.8714795Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8715091Z   PArray.length (PArray.set t i a) = PArray.length t
+2026-12-24T16:22:22.8715469Z PArray.length : forall A : Type, PArray.array A -> PrimInt63.int
+2026-12-24T16:22:22.8715732Z Uint63.leb_spec :
+2026-12-24T16:22:22.8715897Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8716190Z   PrimInt63.leb x y = true <-> Uint63.to_Z x <= Uint63.to_Z y
+2026-12-24T16:22:22.8716682Z PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8716990Z Uint63.land_spec :
+2026-12-24T16:22:22.8717177Z   forall x y i : PrimInt63.int,
+2026-12-24T16:22:22.8717427Z   Uint63.bit (PrimInt63.land x y) i = Uint63.bit x i && Uint63.bit y i
+2026-12-24T16:22:22.8717830Z PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8718107Z PrimInt63.int : Set
+2026-12-24T16:22:22.8718276Z PArray.get_set_same :
+2026-12-24T16:22:22.8718751Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8719032Z   PrimInt63.ltb i (PArray.length t) = true ->
+2026-12-24T16:22:22.8719269Z   PArray.get (PArray.set t i a) i = a
+2026-12-24T16:22:22.8719565Z PArray.get_set_other :
+2026-12-24T16:22:22.8719800Z   forall (A : Type) (t : PArray.array A) (i j : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8720143Z   i <> j -> PArray.get (PArray.set t i a) j = PArray.get t j
+2026-12-24T16:22:22.8720505Z PArray.get_out_of_bounds :
+2026-12-24T16:22:22.8720770Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int),
+2026-12-24T16:22:22.8721109Z   PrimInt63.ltb i (PArray.length t) = false ->
+2026-12-24T16:22:22.8721341Z   PArray.get t i = PArray.default t
+2026-12-24T16:22:22.8721547Z PArray.get_make :
+2026-12-24T16:22:22.8721738Z   forall (A : Type) (a : A) (size i : PrimInt63.int),
+2026-12-24T16:22:22.8722183Z   PArray.get (PArray.make size a) i = a
+2026-12-24T16:22:22.8722557Z PArray.get : forall A : Type, PArray.array A -> PrimInt63.int -> A
+2026-12-24T16:22:22.8723031Z Uint63.eqb_refl : forall x : PrimInt63.int, PrimInt63.eqb x x = true
+2026-12-24T16:22:22.8723419Z Uint63.eqb_correct :
+2026-12-24T16:22:22.8723741Z   forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+2026-12-24T16:22:22.8724219Z PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+2026-12-24T16:22:22.8724623Z PArray.default_set :
+2026-12-24T16:22:22.8724922Z   forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+2026-12-24T16:22:22.8725257Z   PArray.default (PArray.set t i a) = PArray.default t
+2026-12-24T16:22:22.8725537Z PArray.default : forall A : Type, PArray.array A -> A
+2026-12-24T16:22:22.8725870Z PArray.array : Type -> Type
+2026-12-24T16:22:22.8726053Z Uint63.add_spec :
+2026-12-24T16:22:22.8726238Z   forall x y : PrimInt63.int,
+2026-12-24T16:22:22.8726430Z   Uint63.to_Z (PrimInt63.add x y) =
+2026-12-24T16:22:22.8726719Z   (Uint63.to_Z x + Uint63.to_Z y) mod Uint63.wB
+2026-12-24T16:22:22.8727002Z PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+2026-12-24T16:22:22.8727234Z 
+2026-12-24T16:22:22.8727488Z Main.v: accepted, and every list has been computed with native_compute.
+2026-12-24T16:22:23.2768405Z Post job cleanup.
+2026-12-24T16:22:23.3640394Z [command]/usr/bin/git version
+2026-12-24T16:22:23.3686101Z git version 2.56.1
+2026-12-24T16:22:23.3732792Z Temporarily overriding HOME='/home/runner/work/_temp/acf73413-ad48-4de5-b7d9-408c1a76e686' before making global git config changes
+2026-12-24T16:22:23.3734203Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T16:22:23.3738264Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T16:22:23.3793419Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T16:22:23.3847677Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T16:22:23.4163705Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T16:22:23.4198781Z http.https://github.com/.extraheader
+2026-12-24T16:22:23.4209527Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T16:22:23.4254503Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T16:22:23.4618799Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T16:22:23.4699183Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T16:22:23.5127873Z Cleaning up orphan processes

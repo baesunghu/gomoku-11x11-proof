@@ -1,0 +1,214 @@
+﻿2026-12-24T17:15:27.6770613Z Current runner version: '2.338.2'
+2026-12-24T17:15:27.6793897Z ##[group]Runner Image Provisioner
+2026-12-24T17:15:27.6794658Z Hosted Compute Agent
+2026-12-24T17:15:27.6795224Z Version: 20261111.635
+2026-12-24T17:15:27.6795768Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T17:15:27.6796381Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T17:15:27.6797009Z Worker ID: {1dc96446-0ae9-40c3-8643-d21d85deaa65}
+2026-12-24T17:15:27.6797638Z Region: westcentralus
+2026-12-24T17:15:27.6798329Z Cloud: Azure
+2026-12-24T17:15:27.6798860Z ##[endgroup]
+2026-12-24T17:15:27.6799995Z ##[group]Operating System
+2026-12-24T17:15:27.6800617Z Ubuntu
+2026-12-24T17:15:27.6801100Z 24.04.5
+2026-12-24T17:15:27.6801564Z LTS
+2026-12-24T17:15:27.6802027Z ##[endgroup]
+2026-12-24T17:15:27.6802498Z ##[group]Runner Image
+2026-12-24T17:15:27.6803059Z Image: ubuntu-24.04
+2026-12-24T17:15:27.6803576Z Version: 20261129.29.1
+2026-12-24T17:15:27.6804687Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T17:15:27.6805920Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T17:15:27.6806731Z ##[endgroup]
+2026-12-24T17:15:27.6807701Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T17:15:27.6809575Z Contents: read
+2026-12-24T17:15:27.6810135Z Metadata: read
+2026-12-24T17:15:27.6810655Z ##[endgroup]
+2026-12-24T17:15:27.6812370Z Secret source: Actions
+2026-12-24T17:15:27.6813458Z Cache mode: write
+2026-12-24T17:15:27.6814101Z Prepare workflow directory
+2026-12-24T17:15:27.7121845Z Prepare all required actions
+2026-12-24T17:15:27.7177273Z Getting action download info
+2026-12-24T17:15:28.0378643Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-24T17:15:28.2280467Z Complete job name: Certificates from the books (C++ and Python)
+2026-12-24T17:15:28.3054083Z ##[group]Run actions/checkout@v5
+2026-12-24T17:15:28.3054766Z with:
+2026-12-24T17:15:28.3055160Z   repository: baesunghu/gomoku-11x11-proof
+2026-12-24T17:15:28.3058396Z   token: ***
+2026-12-24T17:15:28.3058761Z   ssh-strict: true
+2026-12-24T17:15:28.3059129Z   ssh-user: git
+2026-12-24T17:15:28.3059496Z   persist-credentials: true
+2026-12-24T17:15:28.3059896Z   clean: true
+2026-12-24T17:15:28.3060264Z   sparse-checkout-cone-mode: true
+2026-12-24T17:15:28.3060686Z   fetch-depth: 1
+2026-12-24T17:15:28.3061046Z   fetch-tags: false
+2026-12-24T17:15:28.3061409Z   show-progress: true
+2026-12-24T17:15:28.3061775Z   lfs: false
+2026-12-24T17:15:28.3062114Z   submodules: false
+2026-12-24T17:15:28.3062485Z   set-safe-directory: true
+2026-12-24T17:15:28.3062891Z   allow-unsafe-pr-checkout: false
+2026-12-24T17:15:28.3063472Z ##[endgroup]
+2026-12-24T17:15:28.5323917Z Syncing repository: baesunghu/gomoku-11x11-proof
+2026-12-24T17:15:28.5325842Z ##[group]Getting Git version info
+2026-12-24T17:15:28.5326587Z Working directory is '/home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof'
+2026-12-24T17:15:28.5327710Z [command]/usr/bin/git version
+2026-12-24T17:15:28.5405390Z git version 2.56.1
+2026-12-24T17:15:28.5420961Z ##[endgroup]
+2026-12-24T17:15:28.5433352Z Temporarily overriding HOME='/home/runner/work/_temp/231de74b-9a0b-4420-ada0-9bad575ac714' before making global git config changes
+2026-12-24T17:15:28.5435080Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T17:15:28.5438342Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T17:15:28.5497940Z Deleting the contents of '/home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof'
+2026-12-24T17:15:28.5505201Z ##[group]Initializing the repository
+2026-12-24T17:15:28.5509228Z [command]/usr/bin/git init /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T17:15:28.5607295Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T17:15:28.5608882Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T17:15:28.5610047Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T17:15:28.5610760Z hint: call:
+2026-12-24T17:15:28.5611186Z hint:
+2026-12-24T17:15:28.5611669Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T17:15:28.5612157Z hint:
+2026-12-24T17:15:28.5612616Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T17:15:28.5613342Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T17:15:28.5613918Z hint:
+2026-12-24T17:15:28.5614254Z hint: 	git branch -m <name>
+2026-12-24T17:15:28.5614630Z hint:
+2026-12-24T17:15:28.5615128Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T17:15:28.5628220Z Initialized empty Git repository in /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof/.git/
+2026-12-24T17:15:28.5637764Z [command]/usr/bin/git remote add origin https://github.com/baesunghu/gomoku-11x11-proof
+2026-12-24T17:15:28.5689522Z ##[endgroup]
+2026-12-24T17:15:28.5690714Z ##[group]Disabling automatic garbage collection
+2026-12-24T17:15:28.5693408Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T17:15:28.5724862Z ##[endgroup]
+2026-12-24T17:15:28.5725764Z ##[group]Setting up auth
+2026-12-24T17:15:28.5731101Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T17:15:28.5767053Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T17:15:28.6129137Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T17:15:28.6169573Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T17:15:28.6373238Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T17:15:28.6411690Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T17:15:28.6627517Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T17:15:28.6672373Z ##[endgroup]
+2026-12-24T17:15:28.6673081Z ##[group]Fetching the repository
+2026-12-24T17:15:28.6682859Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8058a82ca07b76a02828fb01ce22cb2167289c36:refs/remotes/origin/main
+2026-12-24T17:15:29.3536377Z From https://github.com/baesunghu/gomoku-11x11-proof
+2026-12-24T17:15:29.3537884Z  * [new ref]         8058a82ca07b76a02828fb01ce22cb2167289c36 -> origin/main
+2026-12-24T17:15:29.3541488Z ##[endgroup]
+2026-12-24T17:15:29.3542997Z ##[group]Determining the checkout info
+2026-12-24T17:15:29.3544457Z ##[endgroup]
+2026-12-24T17:15:29.3549023Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T17:15:29.3617194Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T17:15:29.3655878Z ##[group]Checking out the ref
+2026-12-24T17:15:29.3659797Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-24T17:15:29.4011965Z Switched to a new branch 'main'
+2026-12-24T17:15:29.4019060Z branch 'main' set up to track 'origin/main'.
+2026-12-24T17:15:29.4024998Z ##[endgroup]
+2026-12-24T17:15:29.4071130Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T17:15:29.4100195Z 8058a82ca07b76a02828fb01ce22cb2167289c36
+2026-12-24T17:15:29.4329408Z ##[group]Run ./build.sh && g++ -std=c++20 -O3 -march=native -o build/export formal/export.cpp -pthread
+2026-12-24T17:15:29.4331530Z [36;1m./build.sh && g++ -std=c++20 -O3 -march=native -o build/export formal/export.cpp -pthread[0m
+2026-12-24T17:15:29.4375692Z shell: /usr/bin/bash -e {0}
+2026-12-24T17:15:29.4376646Z ##[endgroup]
+2026-12-24T17:15:42.5873582Z built build/prove11, build/check
+2026-12-24T17:15:45.6050010Z ##[group]Run build/test_core11
+2026-12-24T17:15:45.6050312Z [36;1mbuild/test_core11[0m
+2026-12-24T17:15:45.6089809Z shell: /usr/bin/bash -e {0}
+2026-12-24T17:15:45.6090085Z ##[endgroup]
+2026-12-24T17:15:46.6082455Z patterns   439560 line cells agree, evaluation updates and symmetry too
+2026-12-24T17:15:46.6083269Z fours      1114 wins and 869 non-wins agree (0 skipped); lines survive 98088 single and 11391 multiple stones outside the zone
+2026-12-24T17:15:46.6083694Z board 11: all good in 1.0s
+2026-12-24T17:15:46.6115942Z ##[group]Run node web/test_player.mjs 1000
+2026-12-24T17:15:46.6116232Z [36;1mnode web/test_player.mjs 1000[0m
+2026-12-24T17:15:46.6153465Z shell: /usr/bin/bash -e {0}
+2026-12-24T17:15:46.6153699Z ##[endgroup]
+2026-12-24T17:15:51.9057344Z 1000 games, 0 not won by black; longest 49 moves; slowest answer 14 ms; 19801 quiet moves in the book, at most 20 in a game (promised: 20); black moves: five 1000, fours 1093, threats 888, quiet 5072
+2026-12-24T17:15:51.9246009Z ##[group]Run python3 tools/finish.py build/f5 --known "books/11x11/f5/*.book" f5
+2026-12-24T17:15:51.9246494Z [36;1mpython3 tools/finish.py build/f5 --known "books/11x11/f5/*.book" f5[0m
+2026-12-24T17:15:51.9286858Z shell: /usr/bin/bash -e {0}
+2026-12-24T17:15:51.9287139Z ##[endgroup]
+2026-12-24T17:16:44.2300932Z f5 a11     132 quiet moves    77436 lines, all correct (check.cpp), 200 of them seen by check.py, 135487 moves for Coq
+2026-12-24T17:16:50.9324616Z f5 b11     130 quiet moves    80103 lines, all correct (check.cpp), 200 of them seen by check.py, 135642 moves for Coq
+2026-12-24T17:16:50.9339558Z f5 c11     372 quiet moves    64984 lines, all correct (check.cpp), 200 of them seen by check.py, 127223 moves for Coq
+2026-12-24T17:16:50.9378842Z f5 d11     143 quiet moves    91090 lines, all correct (check.cpp), 200 of them seen by check.py, 160539 moves for Coq
+2026-12-24T17:17:55.2039597Z f5 e11     148 quiet moves    92427 lines, all correct (check.cpp), 200 of them seen by check.py, 164440 moves for Coq
+2026-12-24T17:17:55.2068872Z f5 f11     144 quiet moves    79917 lines, all correct (check.cpp), 200 of them seen by check.py, 163236 moves for Coq
+2026-12-24T17:17:55.2098759Z f5 a1       70 quiet moves    41500 lines, all correct (check.cpp), 200 of them seen by check.py, 130236 moves for Coq
+2026-12-24T17:17:55.2139207Z f5 a2      128 quiet moves    79157 lines, all correct (check.cpp), 200 of them seen by check.py, 135735 moves for Coq
+2026-12-24T17:18:30.5059544Z f5 a3      141 quiet moves    86784 lines, all correct (check.cpp), 200 of them seen by check.py, 149849 moves for Coq
+2026-12-24T17:18:47.3980128Z f5 a4      148 quiet moves    94073 lines, all correct (check.cpp), 200 of them seen by check.py, 167027 moves for Coq
+2026-12-24T17:18:47.3995530Z f5 a5      143 quiet moves    91172 lines, all correct (check.cpp), 200 of them seen by check.py, 162160 moves for Coq
+2026-12-24T17:18:56.2739498Z f5 a6      144 quiet moves    78040 lines, all correct (check.cpp), 200 of them seen by check.py, 164981 moves for Coq
+2026-12-24T17:19:27.7469408Z f5 a7      148 quiet moves    92256 lines, all correct (check.cpp), 200 of them seen by check.py, 163545 moves for Coq
+2026-12-24T17:20:01.4449685Z f5 a8      137 quiet moves    86628 lines, all correct (check.cpp), 200 of them seen by check.py, 148048 moves for Coq
+2026-12-24T17:20:01.4480356Z f5 a9      142 quiet moves    83102 lines, all correct (check.cpp), 200 of them seen by check.py, 146226 moves for Coq
+2026-12-24T17:20:01.4499030Z f5 a10     353 quiet moves    61316 lines, all correct (check.cpp), 200 of them seen by check.py, 120372 moves for Coq
+2026-12-24T17:20:20.3729461Z f5 b10     137 quiet moves    76010 lines, all correct (check.cpp), 200 of them seen by check.py, 131252 moves for Coq
+2026-12-24T17:20:54.4109571Z f5 c10     136 quiet moves    79399 lines, all correct (check.cpp), 200 of them seen by check.py, 143033 moves for Coq
+2026-12-24T17:20:54.4111074Z f5 d10     140 quiet moves    83759 lines, all correct (check.cpp), 200 of them seen by check.py, 139498 moves for Coq
+2026-12-24T17:21:08.8289532Z f5 e10     150 quiet moves    98902 lines, all correct (check.cpp), 200 of them seen by check.py, 175021 moves for Coq
+2026-12-24T17:21:49.1559713Z f5 f10     149 quiet moves    65703 lines, all correct (check.cpp), 200 of them seen by check.py, 156086 moves for Coq
+2026-12-24T17:21:49.1589568Z f5 b1      128 quiet moves    78349 lines, all correct (check.cpp), 200 of them seen by check.py, 135633 moves for Coq
+2026-12-24T17:22:05.1899517Z f5 b2      338 quiet moves    65997 lines, all correct (check.cpp), 200 of them seen by check.py, 135870 moves for Coq
+2026-12-24T17:22:05.4319626Z f5 b3      158 quiet moves    89204 lines, all correct (check.cpp), 200 of them seen by check.py, 142365 moves for Coq
+2026-12-24T17:22:50.2459828Z f5 b4      388 quiet moves    98594 lines, all correct (check.cpp), 200 of them seen by check.py, 197801 moves for Coq
+2026-12-24T17:22:52.3485674Z f5 b5      145 quiet moves    93962 lines, all correct (check.cpp), 200 of them seen by check.py, 159086 moves for Coq
+2026-12-24T17:23:08.8819250Z f5 b6      176 quiet moves    91174 lines, all correct (check.cpp), 200 of them seen by check.py, 156971 moves for Coq
+2026-12-24T17:23:52.5709567Z f5 b7      193 quiet moves   102207 lines, all correct (check.cpp), 200 of them seen by check.py, 177089 moves for Coq
+2026-12-24T17:23:52.5728713Z f5 b8      140 quiet moves    82429 lines, all correct (check.cpp), 200 of them seen by check.py, 145615 moves for Coq
+2026-12-24T17:23:56.2569724Z f5 b9      359 quiet moves    72160 lines, all correct (check.cpp), 200 of them seen by check.py, 148048 moves for Coq
+2026-12-24T17:24:21.0779687Z f5 c1      383 quiet moves    68577 lines, all correct (check.cpp), 200 of them seen by check.py, 136681 moves for Coq
+2026-12-24T17:24:47.1246847Z f5 c9      372 quiet moves    68639 lines, all correct (check.cpp), 200 of them seen by check.py, 141445 moves for Coq
+2026-12-24T17:24:50.3178821Z f5 d1      137 quiet moves    86755 lines, all correct (check.cpp), 200 of them seen by check.py, 147206 moves for Coq
+2026-12-24T17:25:01.0259313Z f5 d9      174 quiet moves   106145 lines, all correct (check.cpp), 200 of them seen by check.py, 179967 moves for Coq
+2026-12-24T17:25:14.8929902Z f5 e1      141 quiet moves    85961 lines, all correct (check.cpp), 200 of them seen by check.py, 151642 moves for Coq
+2026-12-24T17:25:47.7769463Z f5 e9      175 quiet moves   101619 lines, all correct (check.cpp), 200 of them seen by check.py, 176022 moves for Coq
+2026-12-24T17:25:47.7824245Z f5 f1      141 quiet moves    83263 lines, all correct (check.cpp), 200 of them seen by check.py, 153732 moves for Coq
+2026-12-24T17:25:58.2942144Z f5 f9      172 quiet moves    89106 lines, all correct (check.cpp), 200 of them seen by check.py, 181121 moves for Coq
+2026-12-24T17:26:09.2678533Z f5 c2      346 quiet moves    67086 lines, all correct (check.cpp), 200 of them seen by check.py, 136774 moves for Coq
+2026-12-24T17:27:50.9049424Z f5 c3      164 quiet moves    87705 lines, all correct (check.cpp), 200 of them seen by check.py, 149592 moves for Coq
+2026-12-24T17:27:50.9078929Z f5 c4      197 quiet moves    98321 lines, all correct (check.cpp), 200 of them seen by check.py, 167795 moves for Coq
+2026-12-24T17:27:50.9108981Z f5 c5      175 quiet moves    93379 lines, all correct (check.cpp), 200 of them seen by check.py, 168715 moves for Coq
+2026-12-24T17:27:50.9168786Z f5 c6      311 quiet moves    69294 lines, all correct (check.cpp), 200 of them seen by check.py, 201766 moves for Coq
+2026-12-24T17:27:56.3789308Z f5 c7      219 quiet moves    91113 lines, all correct (check.cpp), 200 of them seen by check.py, 153435 moves for Coq
+2026-12-24T17:28:19.3509381Z f5 c8      174 quiet moves   103455 lines, all correct (check.cpp), 200 of them seen by check.py, 181072 moves for Coq
+2026-12-24T17:28:55.0299329Z f5 d2      153 quiet moves    87959 lines, all correct (check.cpp), 200 of them seen by check.py, 154760 moves for Coq
+2026-12-24T17:28:55.0328785Z f5 d8      146 quiet moves    61417 lines, all correct (check.cpp), 200 of them seen by check.py, 202381 moves for Coq
+2026-12-24T17:29:00.7479411Z f5 e2      193 quiet moves   103952 lines, all correct (check.cpp), 200 of them seen by check.py, 175154 moves for Coq
+2026-12-24T17:29:20.2589301Z f5 e8      208 quiet moves   117587 lines, all correct (check.cpp), 200 of them seen by check.py, 191918 moves for Coq
+2026-12-24T17:29:54.4989488Z f5 f2      212 quiet moves    42572 lines, all correct (check.cpp), 200 of them seen by check.py, 157948 moves for Coq
+2026-12-24T17:29:54.7149455Z f5 f8      180 quiet moves    78981 lines, all correct (check.cpp), 200 of them seen by check.py, 175822 moves for Coq
+2026-12-24T17:30:04.4217641Z f5 d3      212 quiet moves   106539 lines, all correct (check.cpp), 200 of them seen by check.py, 178863 moves for Coq
+2026-12-24T17:30:25.1489456Z f5 d4      225 quiet moves    78341 lines, all correct (check.cpp), 200 of them seen by check.py, 235483 moves for Coq
+2026-12-24T17:31:04.7169183Z f5 d5      220 quiet moves   129611 lines, all correct (check.cpp), 200 of them seen by check.py, 217000 moves for Coq
+2026-12-24T17:31:04.7188790Z f5 d6      270 quiet moves   117000 lines, all correct (check.cpp), 200 of them seen by check.py, 207138 moves for Coq
+2026-12-24T17:31:06.9893421Z f5 d7      208 quiet moves   121241 lines, all correct (check.cpp), 200 of them seen by check.py, 204021 moves for Coq
+2026-12-24T17:31:31.2189023Z f5 e3      237 quiet moves   119159 lines, all correct (check.cpp), 200 of them seen by check.py, 196555 moves for Coq
+2026-12-24T17:32:12.7705645Z f5 e7      234 quiet moves    84994 lines, all correct (check.cpp), 200 of them seen by check.py, 269749 moves for Coq
+2026-12-24T17:32:12.7728892Z f5 f3      122 quiet moves    62973 lines, all correct (check.cpp), 200 of them seen by check.py, 205489 moves for Coq
+2026-12-24T17:32:16.8376275Z f5 f7      280 quiet moves   114684 lines, all correct (check.cpp), 200 of them seen by check.py, 261499 moves for Coq
+2026-12-24T17:35:04.0746523Z f5 e4     2858 quiet moves   553614 lines, all correct (check.cpp), 200 of them seen by check.py, 1016227 moves for Coq
+2026-12-24T17:35:04.0748287Z f5 e5     1469 quiet moves   296716 lines, all correct (check.cpp), 200 of them seen by check.py, 982491 moves for Coq
+2026-12-24T17:35:04.0749020Z f5 e6     1043 quiet moves   246982 lines, all correct (check.cpp), 200 of them seen by check.py, 445798 moves for Coq
+2026-12-24T17:37:52.4070772Z f5 f4     5203 quiet moves   990820 lines, all correct (check.cpp), 200 of them seen by check.py, 1864187 moves for Coq
+2026-12-24T17:37:52.4071733Z f5 f6     1686 quiet moves   337601 lines, all correct (check.cpp), 200 of them seen by check.py, 1131888 moves for Coq
+2026-12-24T17:37:52.4072304Z 65 of 65 replies done, 1320s
+2026-12-24T17:37:52.4162059Z ##[group]Run python3 tests/test_check.py build/check build/f5/f5-a1.cert
+2026-12-24T17:37:52.4162465Z [36;1mpython3 tests/test_check.py build/check build/f5/f5-a1.cert[0m
+2026-12-24T17:37:52.4199216Z shell: /usr/bin/bash -e {0}
+2026-12-24T17:37:52.4199439Z ##[endgroup]
+2026-12-24T17:38:40.6366555Z small boards: 50 wins and 70 non-wins, 0 wrong verdicts
+2026-12-24T17:38:40.6367099Z replies left out: 40 positions, 0 wrong verdicts (80 of the proofs by passing accepted)
+2026-12-24T17:38:40.6367596Z damaged certificates: 0 of 20 still accepted (a few can be: another line may cover the gap)
+2026-12-24T17:38:40.6559442Z Post job cleanup.
+2026-12-24T17:38:40.7298381Z [command]/usr/bin/git version
+2026-12-24T17:38:40.7335275Z git version 2.56.1
+2026-12-24T17:38:40.7370056Z Temporarily overriding HOME='/home/runner/work/_temp/aeb55d6e-02fa-4a36-be36-f125db3ac639' before making global git config changes
+2026-12-24T17:38:40.7371243Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T17:38:40.7375988Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gomoku-11x11-proof/gomoku-11x11-proof
+2026-12-24T17:38:40.7412995Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T17:38:40.7444861Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T17:38:40.7669637Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T17:38:40.7720639Z http.https://github.com/.extraheader
+2026-12-24T17:38:40.7730240Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T17:38:40.7763322Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T17:38:40.7992436Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T17:38:40.8029794Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T17:38:40.8398870Z Cleaning up orphan processes
