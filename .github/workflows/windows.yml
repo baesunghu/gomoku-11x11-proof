@@ -1,0 +1,40 @@
+# Lets a Windows computer of GitHub do what README.md says about Windows: build the programs with the compiler of Microsoft
+# (build.bat), make the certificate of 1.f5 a1 and check it, and then the certificates of all 65 replies. This is also a
+# second compiler for the checker in C++. The proofs in Coq and Lean (proof.yml) do not depend on it.
+name: windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/check.py'
+      - 'tools/finish.py'
+      - 'net/**'
+      - 'books/11x11/f5/**'
+      - 'build.bat'
+      - '.github/workflows/windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  msvc:
+    name: Certificates from the books on Windows (MSVC)
+    runs-on: windows-2022
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: cmd
+    env:
+      VCVARS: C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat
+    steps:
+      - uses: actions/checkout@v5
+      - run: build.bat
+      - run: build\test_core11
+      - run: build\prove11 --guide net\guide11.net --known books\11x11\f5\f5-a1.book --cert a1.cert f5 a1
+      - run: build\check a1.cert
+      - run: python tools\check.py a1.cert --sample 300
+      - run: python tools\finish.py build\f5 --known "books/11x11/f5/*.book" f5
