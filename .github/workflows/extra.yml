@@ -1,0 +1,41 @@
+# Two more looks at the theorem on computers of GitHub, besides proof.yml:
+#   native    Coq 8.20.1 checks all lists and the theorem with native_compute, which runs the checker as machine code
+#             instead of bytecode (formal/native.py)
+#   recheck   rocqchk, the separate checker that comes with Rocq 9.3.1, goes over all compiled files once more and
+#             computes every list again (formal/recheck.py)
+name: extra
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'formal/native.py'
+      - 'formal/recheck.py'
+      - '.github/workflows/extra.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: Coq 8.20.1 with native_compute
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - run: >
+          docker run --rm -v "$PWD/formal:/formal:ro" coqorg/coq:8.20.1-native bash -c
+          'sudo apt-get update -qq && sudo apt-get install -y -qq python3 && cp -r /formal ~/formal && cd ~/formal &&
+          coqc --version && coqc -config | grep NATIVE && JOBS=4 python3 native.py'
+
+  recheck:
+    name: rocqchk 9.3.1 over all compiled files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - run: >
+          docker run --rm -v "$PWD/formal:/formal:ro" rocq/rocq-prover:9.3.1 bash -c
+          'sudo apt-get update -qq && sudo apt-get install -y -qq python3 && cp -r /formal ~/formal && cd ~/formal &&
+          rocq --version && ./verify.sh && python3 recheck.py'

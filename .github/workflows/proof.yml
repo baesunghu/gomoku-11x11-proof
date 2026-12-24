@@ -10,6 +10,8 @@ on:
     paths:
       - 'formal/*.v'
       - 'formal/*.py'
+      - '!formal/native.py'
+      - '!formal/recheck.py'
       - 'formal/verify.sh'
       - 'formal/moves/**'
       - 'lean/**'
