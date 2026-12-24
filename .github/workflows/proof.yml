@@ -1,0 +1,56 @@
+# Lets a computer of GitHub check the theorem from nothing but the files of this repository, in three separate jobs: with two
+# versions of Coq (formal/README.md) and with Lean (lean/README.md). A job fails as well if the theorem rests on any assumption
+# that should not be there. It runs when one of the checked files changes, and it can be started by hand.
+name: proof
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'formal/*.v'
+      - 'formal/*.py'
+      - 'formal/verify.sh'
+      - 'formal/moves/**'
+      - 'lean/**'
+      - '!lean/README.md'
+      - '!lean/RESULT.txt'
+      - '.github/workflows/proof.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  coq:
+    name: Coq 8.18 (package of Ubuntu 24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update && sudo apt-get install -y coq && coqc --version
+      - run: formal/verify.sh
+      - run: python3 formal/refuse.py f5-a1
+
+  rocq:
+    name: Rocq 9.3.1 (image of the Rocq team)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - run: >
+          docker run --rm -v "$PWD/formal:/formal:ro" rocq/rocq-prover:9.3.1 bash -c
+          'sudo apt-get update -qq && sudo apt-get install -y -qq python3 && cp -r /formal ~/formal && cd ~/formal &&
+          rocq --version && ./verify.sh'
+
+  lean:
+    name: Lean 4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: cd lean && lean --version && python3 lists.py && lake build
+      - run: cd lean && python3 refuse.py a1
+      - run: cd lean && lake env leanchecker Gomoku Lists Main Examples
