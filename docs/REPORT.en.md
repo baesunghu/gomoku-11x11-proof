@@ -121,12 +121,15 @@ We could read only the excerpts that a search engine shows, not the pages themse
 
 For other boards:
 
-- 7×7 is a draw ([C.-Y. Chen](https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/login?o=dnclcdr&s=id%3D%22101NTNU5392053%22.&searchmode=basic), master's thesis, National Taiwan Normal University, 2013; so cited by [Czifra et al.](https://arxiv.org/abs/2107.05363)). 8×8 is a draw as well, and 7×7 was solved once more (Hsu, Ko, Hsueh, Wu and others, [ICGA Journal 2018](https://content.iospress.com/articles/icga-journal/icg180061) and [TCS 2020](https://ir.lib.nycu.edu.tw/handle/11536/154088?locale=en)).
-- 15×15 is a win for Black (Allis, 1994). In 2026 several proofs in Lean 4 were announced on GitHub: [within 33 plies](https://github.com/imxiaoker/gomoku-15x15-proof), [within 33 plies, another author](https://github.com/UnknownGlyph/gomoku15-exact-bounds), [within 81 plies](https://github.com/ricolalemon/gomoku-15x15-lean).
+- 5×5, 6×6 and 7×7 are draws ([C.-Y. Chen](https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/login?o=dnclcdr&s=id%3D%22101NTNU5392053%22.&searchmode=basic), master's thesis about these three sizes, National Taiwan Normal University, 2013; we know it from [Czifra et al.](https://arxiv.org/abs/2107.05363)). 8×8 is a draw as well, and 7×7 was solved once more (Hsu, Ko, Hsueh, Wu and others, [ICGA Journal 2018](https://content.iospress.com/articles/icga-journal/icg180061) and [TCS 2020](https://ir.lib.nycu.edu.tw/handle/11536/154088?locale=en)).
+- 15×15 is a win for Black (Allis, 1994). P. Yan has proven in Lean 4 that Black can win within 33 moves of both players ([paper](https://doi.org/10.5281/zenodo.25231850), December 2026; [repository](https://github.com/imxiaoker/gomoku-15x15-proof)). Two more proofs in Lean 4 have been announced on GitHub: [within 33 moves](https://github.com/UnknownGlyph/gomoku15-exact-bounds) and [within 81 moves](https://github.com/ricolalemon/gomoku-15x15-lean).
+- On the endless board Black wins as well, within 35 moves of both players ([G. Liu](https://doi.org/10.5281/zenodo.24143200), a computer-assisted proof of November 2026).
 - 13×13 is called a first-player win by the [ICGA](https://icga.org/icga/games/go-moku/). We have not seen the proof.
 - For 9×9, 10×10, 12×12 and 14×14 we found no published proof. We may have missed one.
 
-The draw on 8×8 carries over to all smaller boards ([m,n,k-game](https://en.wikipedia.org/wiki/M,n,k-game), [Czifra et al., 2021](https://arxiv.org/abs/2107.05363)). Together with it the theorem says that the smallest square board on which Black wins is 9×9, 10×10 or 11×11.
+So every square board from 5×5 to 8×8 has a proof of its own that it is a draw. Together with them the theorem says that the smallest square board on which Black wins is 9×9, 10×10 or 11×11. (An earlier version of this report derived the smaller boards from 8×8. For ordinary Gomoku we know of no theorem that allows this. It is allowed in the game in which White only blocks.)
+
+How fast can Black win on 11×11? Yan's paper also proves that on every board White can prevent five in a row among Black's first nine stones. If N is the smallest number of moves of both players within which Black can force the win, then 19 ≤ N ≤ 77. The upper bound is our theorem.
 
 ## How to cite
 

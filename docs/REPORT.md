@@ -236,17 +236,21 @@ build/check build/f5-a1.cert
 
 | 판 | 결과 | 출처 |
 |---|---|---|
-| 7×7 | 무승부 | [陳昌裕의 석사 논문](https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/login?o=dnclcdr&s=id%3D%22101NTNU5392053%22.&searchmode=basic) (대만사범대, 2013). [Czifra 외, 2021](https://arxiv.org/abs/2107.05363)이 이렇게 인용한다 |
+| 5×5, 6×6, 7×7 | 무승부 | [陳昌裕의 석사 논문](https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/login?o=dnclcdr&s=id%3D%22101NTNU5392053%22.&searchmode=basic) (대만사범대, 2013). 제목에 이 세 크기가 적혀 있다. 논문은 보지 못했고 [Czifra 외, 2021](https://arxiv.org/abs/2107.05363)의 인용으로 안다 |
 | 8×8 | 무승부 | Hsu, Ko, Hsueh, Wu 등 (2018, 2020). 7×7도 다시 풀었다. [ICGA Journal](https://content.iospress.com/articles/icga-journal/icg180061), [TCS](https://ir.lib.nycu.edu.tw/handle/11536/154088?locale=en) |
 | 9×9, 10×10 | 공개된 증명을 찾지 못했다 | 아래 자료에서 확인 |
 | **11×11** | **흑 필승** | 이 보고서 |
 | 12×12, 14×14 | 공개된 증명을 찾지 못했다 | 아래 자료에서 확인 |
 | 13×13 | 흑 필승이라고 적혀 있다 | [ICGA 오목 페이지](https://icga.org/icga/games/go-moku/), [ICGA 위키](https://wiki.icga.org/index.php/Gomoku_Family) |
-| 15×15 | 흑 필승 | Allis (1994). 2026년에는 Lean 4로 형식 검증했다는 증명도 여러 개 공개되었다: [33수 안](https://github.com/imxiaoker/gomoku-15x15-proof), [33수 안, 다른 저자](https://github.com/UnknownGlyph/gomoku15-exact-bounds), [81수 안](https://github.com/ricolalemon/gomoku-15x15-lean) |
+| 15×15 | 흑 필승 | Allis (1994). 2026년 12월에 Yan이 33수 안에 이긴다는 것을 Lean 4로 증명했다([논문](https://doi.org/10.5281/zenodo.25231850), [저장소](https://github.com/imxiaoker/gomoku-15x15-proof)). GitHub에는 다른 Lean 4 증명도 있다: [33수 안](https://github.com/UnknownGlyph/gomoku15-exact-bounds), [81수 안](https://github.com/ricolalemon/gomoku-15x15-lean) |
+| 끝없는 판 | 흑 필승 | [Liu (2026년 11월)](https://doi.org/10.5281/zenodo.24143200). 35수 안에 이긴다는 컴퓨터 증명이다 |
 
-가로세로가 8 이하인 판은 모두 무승부다. 8×8의 결과에서 따라 나온다([m,n,k-game](https://en.wikipedia.org/wiki/M,n,k-game), [Czifra 외, 2021](https://arxiv.org/abs/2107.05363)). 그러므로 **흑이 이기는 가장 작은 정사각형 판은 9×9, 10×10, 11×11 가운데 하나다.** 9×9와 10×10이 무승부라는 것까지 증명하면 답은 11×11이 된다.
+5×5부터 8×8까지의 정사각형 판은 크기마다 무승부라는 증명이 따로 있다. 그러므로 **흑이 이기는 가장 작은 정사각형 판은 9×9, 10×10, 11×11 가운데 하나다.** 9×9와 10×10이 무승부라는 것까지 증명하면 답은 11×11이 된다.
+(이 보고서의 앞선 판은 "8×8이 무승부이니 더 작은 판도 모두 무승부"라고 적었다. 보통 오목에서 그렇게 말해 주는 정리는 찾지 못했다. 백이 막기만 하는 게임에서는 맞는 말이다. 그래서 크기마다 따로 증명된 결과로 바꾸어 적었다.)
 
-13×13과 15×15의 Lean 증명은 검색 결과의 설명만 읽었다. 13×13을 누가 어느 논문에서 증명했는지, 여섯 개 이상을 이은 것도 이기는 규칙인지는 아직 확인하지 못했다.
+**얼마나 빨리 이길 수 있나.** Yan의 논문에는 어떤 판에서든 백이 흑의 첫 아홉 돌로는 다섯을 만들지 못하게 막을 수 있다는 증명도 있다. 그래서 11×11에서 흑이 이기는 데 필요한 수(두 사람의 수를 모두 센 것)의 최솟값 N은 **19 ≤ N ≤ 77**이다. 위쪽 77은 이 보고서의 정리다.
+
+Yan과 Liu의 논문은 읽어 보았지만 그 증명을 직접 돌려 보지는 않았다. GitHub의 다른 두 저장소는 검색 결과의 설명만 읽었다. 13×13을 누가 어느 논문에서 증명했는지, 여섯 개 이상을 이은 것도 이기는 규칙인지는 아직 확인하지 못했다.
 
 그 밖에 확인한 곳: [m,n,k-game (Wikipedia)](https://en.wikipedia.org/wiki/M,n,k-game), [Gomoku (Wikipedia)](https://en.wikipedia.org/wiki/Gomoku), [풀린 게임 목록](https://solvedgames.brianhliou.com/), [arXiv 2605.20243](https://arxiv.org/pdf/2605.20243).
 "찾지 못했다"는 말은 "없다"는 말과 다르다. 이 분야를 잘 아는 사람의 확인이 필요하다(9절).
