@@ -1,5 +1,5 @@
 name = "gomoku"
-defaultTargets = ["Examples", "Main", "Axioms"]
+defaultTargets = ["Main", "Larger", "Axioms", "Examples", "SmallBoards"]
 
 # rules, checker and its proof; compiled to machine code, so that Lean can run the checker quickly
 [[lean_lib]]
@@ -13,10 +13,18 @@ name = "Lists"
 [[lean_lib]]
 name = "Main"
 
-# small examples that show what the definitions mean
+# what follows for larger boards if White only defends
 [[lean_lib]]
-name = "Examples"
+name = "Larger"
 
 # counts what the theorems rest on
 [[lean_lib]]
 name = "Axioms"
+
+# small examples that show what the definitions mean
+[[lean_lib]]
+name = "Examples"
+
+# the same definitions on boards where the result is known: tic-tac-toe and three in a row on 4 x 4
+[[lean_lib]]
+name = "SmallBoards"

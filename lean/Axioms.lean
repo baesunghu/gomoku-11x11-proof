@@ -1,10 +1,11 @@
 /-
-What the theorems of `Main.lean` rest on, counted by Lean, because `#print axioms` gives a long list. The build stops with an
-error if there is anything but
+What the theorems of `Main.lean` and `Larger.lean` rest on, counted by Lean, because `#print axioms` gives a long list. The
+build stops with an error if there is anything but
   * the three standard axioms of Lean and
   * for each of the 65 replies of White the statement "the compiled checker said yes" (that is what `native_decide` leaves).
 -/
 import Main
+import Larger
 import Lean.Elab.Command
 open Lean
 
@@ -15,7 +16,7 @@ def isAnswer : Name → Bool
 
 run_cmd
   for name in [``Gomoku.first_player_wins_within, ``Gomoku.first_player_wins, ``Gomoku.first_player_has_a_winning_strategy,
-      ``Gomoku.four_winning_first_moves] do
+      ``Gomoku.four_winning_first_moves, ``Gomoku.Larger.five_on_larger_boards] do
     let (answers, others) := (← collectAxioms name).toList.partition isAnswer
     let strange := others.filter fun a => a ∉ [``propext, ``Classical.choice, ``Quot.sound]
     unless answers.length == 65 && strange.isEmpty do

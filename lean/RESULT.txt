@@ -87,22 +87,29 @@ Lean. 26 minutes, 50 minutes of processor time.
 
 3. MORE CHECKS
 
-   Axioms.lean                          accepted: it counts the axioms of point 2 and fails if there is any other
+   Larger.lean                          accepted: if White only defends, Black makes five in a row with at most 39 stones on every
+                                        board that contains an 11 x 11 square (five_on_larger_boards)
+   Axioms.lean                          accepted: it counts the axioms of point 2 and of Larger.lean and fails if there is any other
    Examples.lean                        accepted: the small examples of what the definitions mean
+   SmallBoards.lean                     accepted: the definitions of Game.lean with the size of the board and the length of a row left
+                                        open. Black cannot force a win in tic-tac-toe, he can with three in a row on a 4 x 4 board
    python3 refuse.py a1                 six spoiled copies of the list for a1 refused, the correct one accepted
-   lake env leanchecker Gomoku Lists Main Examples
+   lake env leanchecker Gomoku Lists Main Larger Examples SmallBoards
                                         accepted: Lean's kernel has gone over all compiled files of this project once more
 
-   (Axioms.lean, Examples.lean, refuse.py and the lines for the first two in lakefile.toml have been added after the run.)
+   (Larger.lean, Axioms.lean, Examples.lean, SmallBoards.lean, refuse.py and the lines for the first four in lakefile.toml have
+   been added after the run.)
 
 SHA-256 of the files (the lists of moves are ../formal/moves/f5-*.xz; their sums stand in ../formal/RESULT.txt):
 308d80190d303c5d7328097021c77e8adfd8d787c6d3fdfd7637081fa9c64ac0  Gomoku.lean
 e82b0b18502c8e2903fc13057d2728ee7c9a587c8527984eb8643707083ae622  Main.lean
-be8b06391da940b3cb04d2413cf71ec087435f2a18bd629a836e92f5e8e7d470  Axioms.lean
+c78f240bf6ca71d15663b7182fe275cd2c77a22208bbc6d073e15587eb629ef2  Larger.lean
+a4871cc4a4d65a34b8d30f699b0456e3a28d3266a38ffd3097498727dd41c3f7  Axioms.lean
 9361956851bce11de6e17ad7354fd77f7cf88617cc374b44bc819d46a1933806  Examples.lean
+c0a445a315e055e5fb5929584f3510ed5a82d63d45b44cf69c3f2207c40b0675  SmallBoards.lean
 d5cc232c772f62d4a401e0e8116e349f2fa9a8177cb0258114451f3d1f436091  lists.py
 4e265deb23dcefc7045ce30787de78ebc3489ceca4598f1cccd89112f796386e  refuse.py
-aff203b49da3691b43110153edec14e3dda097faa030fc6a6713c07fe9b36abc  lakefile.toml
+334d80659142e5721a73c2ad707821357cc4e6348a242814b610c15ac3986962  lakefile.toml
 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
 a5594f573ae5bf2edbda1398784982ef95bb9a461988fe3adcde269bef875c08  Gomoku/Board.lean
 13f77afd680fc6da7f0dea8239253dcec68918b82f5f303b6099ec1e97d410d4  Gomoku/Cells.lean

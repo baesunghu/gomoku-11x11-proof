@@ -53,4 +53,4 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: cd lean && lean --version && python3 lists.py && lake build
       - run: cd lean && python3 refuse.py a1
-      - run: cd lean && lake env leanchecker Gomoku Lists Main Examples
+      - run: cd lean && lake env leanchecker Gomoku Lists Main Larger Examples SmallBoards
