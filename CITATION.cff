@@ -17,7 +17,7 @@ authors:
 repository-code: "https://github.com/baesunghu/gomoku-11x11-proof"
 license: MIT
 version: 1.0.0
-date-released: "2026-12-25"
+date-released: "2026-12-24"
 keywords:
   - gomoku
   - five in a row

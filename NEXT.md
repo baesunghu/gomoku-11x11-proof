@@ -19,7 +19,7 @@
 
 1. **새로운 것이 무엇인지 확실히 하기.** 11×11에서 흑이 이긴다는 말은 중국 오목 애호가들 사이에 적어도 2016년부터 있었다(보고서 7절). 확인할 수 있는 증명이나 전체 수순(地毯谱)까지 이미 공개되어 있는지는 모른다. 작업 환경에서 막혀 있어 못 연 페이지를 직접 열어 본다: [知乎 답변](https://www.zhihu.com/question/52004780), 11×11도 흑 필승이라는 "연구 결과가 있다"고 적은 [知乎의 다른 질문](https://www.zhihu.com/question/24053236), [영상](https://www.bilibili.com/video/BV1xJ41187Mh/), [옮겨 실린 글](https://m.hantongwen.com/info/tiyu/201682/PWCQRNAZPWUY.shtml), [ICGA 위키](https://wiki.icga.org/index.php/Gomoku_Family).
 2. **연구자의 검토 받기.** 아직 이 분야의 연구자가 보지 않았다. 무엇을 물어볼지는 [보고서](docs/REPORT.md) 9절에 있다.
-3. **Zenodo에 올리기.** 바꿀 수 없는 날짜와 DOI가 붙은 기록이 되어서, 저장소가 바뀌거나 없어져도 이 판은 남는다. 저장소 주인이 Zenodo에 GitHub로 로그인해 이 저장소를 켜고, 그다음에 GitHub에서 릴리스를 만들면 된다.
+3. **고친 판을 Zenodo에 올리기.** 이 저장소에서 GitHub 릴리스를 만들면 Zenodo가 자동으로 새 버전을 올리고 DOI를 붙인다. 먼저 `CITATION.cff`의 버전과 날짜를 바꾼다.
 4. **다른 사람이 다시 확인하기.** `formal/verify.sh`나 `lean/`의 `lake build`를 돌려 `RESULT.txt`와 비교한다. Coq 두 버전과 Lean으로, 작업한 컴퓨터와 [GitHub의 컴퓨터](https://github.com/baesunghu/gomoku-11x11-proof/actions/runs/51606134215)에서 확인했다. 하지만 모두 우리가 적어 둔 명령을 돌린 것이다. 다른 사람이 직접 확인한 것은 무게가 다르다.
 5. **정의 읽어 보기.** `formal/Game.v`의 앞부분 한 쪽이 오목 규칙과 맞는지 사람이 읽어야 한다. 이 증명에서 사람이 판단해야 하는 유일한 부분이다. 한국어 해설은 `formal/GAME.md`에 있다. 실제로 "필승 전략"의 정의에서 구멍을 하나 찾아 고친 적이 있다(보고서 3절). `formal/Examples.v`의 예제를 같이 보면 쉽다.
 6. **논문으로 쓴다면 더 필요한 것.** 방법이 얼마나 도움이 되었는지 보여 주는 비교 실험이다. 안내 신경망이 없을 때, 엔진 추천이 없을 때 계산량이 얼마나 늘어나는지 재면 된다(`tools/compare.py`). 꼭 인용할 것은 Allis(1994), 7×7·8×8 논문, 2026년에 나온 15×15의 Lean 4 증명들, 중국 커뮤니티의 글이다(보고서 7절).
