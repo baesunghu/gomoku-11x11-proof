@@ -103,7 +103,7 @@ Lean. 26 minutes, 50 minutes of processor time.
 SHA-256 of the files (the lists of moves are ../formal/moves/f5-*.xz; their sums stand in ../formal/RESULT.txt):
 308d80190d303c5d7328097021c77e8adfd8d787c6d3fdfd7637081fa9c64ac0  Gomoku.lean
 e82b0b18502c8e2903fc13057d2728ee7c9a587c8527984eb8643707083ae622  Main.lean
-c78f240bf6ca71d15663b7182fe275cd2c77a22208bbc6d073e15587eb629ef2  Larger.lean
+bb985cfad74dab4aef526de312fa81bdc43e06b433dd5e610e4a6ae1182eef62  Larger.lean
 a4871cc4a4d65a34b8d30f699b0456e3a28d3266a38ffd3097498727dd41c3f7  Axioms.lean
 9361956851bce11de6e17ad7354fd77f7cf88617cc374b44bc819d46a1933806  Examples.lean
 c0a445a315e055e5fb5929584f3510ed5a82d63d45b44cf69c3f2207c40b0675  SmallBoards.lean
