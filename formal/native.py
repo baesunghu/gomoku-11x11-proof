@@ -8,8 +8,9 @@ Everywhere else in this folder Coq computes with vm_compute, an interpreter for 
 checker into OCaml and lets the OCaml compiler turn it into machine code. The two have little in common, so a mistake in one
 of them would hardly give the same answer in the other.
 
-It needs a Coq in which native_compute is switched on; the package of Ubuntu is built without it. Take the one of opam
-(opam install coq coq-native) or build Coq from its sources (./configure -native-compiler ondemand). Tested with Coq 8.18.0.
+It needs a Coq in which native_compute is switched on; the package of Ubuntu is built without it. Take the docker image
+coqorg/coq:8.20.1-native or rocq/rocq-prover:9.3.1-native, or opam (opam install coq coq-native), or build Coq from its
+sources (./configure -native-compiler ondemand).
 
 All files made here are in build/native. They differ from those of verify.sh in two ways: they say native_cast_no_check
 instead of vm_cast_no_check, and the list of moves is put together from arrays of 1000 numbers, because one array of 233,024
@@ -21,13 +22,15 @@ from concurrent.futures import ThreadPoolExecutor
 
 SIZE, DIR = 1000, "build/native"
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-coqc, jobs, names = os.environ.get("COQC", "coqc"), int(os.environ.get("JOBS", "2")), sys.argv[1:]
-if "NATIVE_COMPILER_DEFAULT=no" in subprocess.run([coqc, "-config"], capture_output=True, text=True).stdout:
-    sys.exit(f"native_compute is switched off in this Coq ({coqc})")
+coqc = (os.environ.get("COQC") or ("coqc" if shutil.which("coqc") else "rocq c")).split()
+jobs, names = int(os.environ.get("JOBS", "2")), sys.argv[1:]
+if "NATIVE_COMPILER_DEFAULT=no" in subprocess.run(coqc + ["-config"], capture_output=True, text=True).stdout:
+    sys.exit(f"native_compute is switched off in this Coq ({' '.join(coqc)})")
+print(subprocess.run(coqc + ["--version"], capture_output=True, text=True).stdout.strip(), flush=True)
 hard = resource.getrlimit(resource.RLIMIT_STACK)[1]; resource.setrlimit(resource.RLIMIT_STACK, (hard, hard))      # for the OCaml compiler
 
 def coq(file):
-    r = subprocess.run([coqc, "-q", "-w", "-deprecated", "-R", ".", "", file], cwd=DIR, capture_output=True, text=True); text = r.stdout + r.stderr
+    r = subprocess.run(coqc + ["-q", "-w", "-deprecated", "-R", ".", "", file], cwd=DIR, capture_output=True, text=True); text = r.stdout + r.stderr
     if r.returncode or "Warning" in text: sys.exit(f"{file}: FAILED\n{text}")          # a warning could mean that vm_compute was used
     return text
 
