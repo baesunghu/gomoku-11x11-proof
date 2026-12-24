@@ -1,12 +1,14 @@
 #!/bin/bash
-# Lets Coq check everything (version 8.18; Debian/Ubuntu: apt install coq) and prints the assumptions at the end.
+# Lets Coq (new name: Rocq) check everything. At the end it prints what the theorems assume and stops with an error if there is
+# anything but Coq's primitive integers and arrays. Tested with Coq 8.18 (Ubuntu 24.04: apt install coq) and with Rocq 9.3.1.
 #   ./verify.sh                 the main theorem: White's 65 replies to 1.f5 (the lists f5-*), then Main.v
 #   ./verify.sh centre          what is known about 1.f6: the lists f6-*, then Centre.v
 #   ./verify.sh f5-a1 f6-b1     only these lists; the names are explained in moves.py
 #   JOBS=8 ./verify.sh          number of parallel runs (default: number of cores); each needs 0.5 to 1 GB of memory
-set -e
+set -eo pipefail
 cd "$(dirname "$0")"
-coq() { coqc -q -R . "" "$@"; }
+if command -v coqc > /dev/null; then coqc=coqc; else coqc="rocq c"; fi; export coqc
+coq() { $coqc -q -w -deprecated -R . "" "$@"; }
 one() {
     local t=$SECONDS f=${1//-/_}
     local what=$(sed -n '1s/^(\* \(.*\)\. Here Coq.*/\1/p' "build/Won_$f.v")          # its first line says what it proves
@@ -22,4 +24,10 @@ esac
 for f in Game Value Examples Bits Symmetry Checker Position; do echo "$f.v"; coq $f.v; done
 python3 moves.py unpack $lists
 printf '%s\n' $lists | xargs -P "${JOBS:-$(nproc)}" -I{} bash -c 'one {}'
-if [ -n "$last" ]; then echo "$last"; coq $last; fi
+if [ -n "$last" ]; then
+    echo "$last"; coq $last | tee build/assumptions.txt
+    # Every assumption begins a line. The library has two sets of names for them, the first is that of Coq 8.18.
+    others=$(grep '^[A-Za-z]' build/assumptions.txt | grep -Ev '^(Axioms:|(PrimInt63|Uint63|PArray)\.|(Uint63Axioms|PrimArray|ArrayAxioms)\.)' || true)
+    if [ -n "$others" ]; then echo "UNEXPECTED ASSUMPTIONS:"; echo "$others"; exit 1; fi
+    echo "$last: accepted. The theorems assume the primitive integers and arrays of Coq and nothing else."
+fi

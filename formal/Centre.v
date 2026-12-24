@@ -34,7 +34,7 @@ Definition touches_centre (r : cell) : Prop := Z.abs (fst r - 5) <= 1 /\ Z.abs (
 Theorem black_wins_unless_white_touches r :
   legal (after [(5, 5)]) r -> ~ touches_centre r -> black_wins (after [(5, 5); r]).
 Proof.
-  intros L T. apply (covered_by (5, 5) images proven (fun r => (Z.abs (fst r - 5) <=? 1) && (Z.abs (snd r - 5) <=? 1))).
+  intros L T. apply (covered_by black_wins (5, 5) images proven (fun r => (Z.abs (fst r - 5) <=? 1) && (Z.abs (snd r - 5) <=? 1))).
   - exact images_win.
   - vm_compute. reflexivity.
   - exact proven_won.
@@ -68,7 +68,7 @@ Proof.
   intros E F r L.
   assert (E1 : black_wins (after [(5, 5); (4, 4)])) by (apply Won_f6_e5_g5.enough; intros q [<- | []]; exact E).
   assert (F1 : black_wins (after [(5, 5); (6, 5)])) by (apply Won_f6_f7_g5.enough; intros q [<- | []]; exact F).
-  apply (covered_by (5, 5) images ((6, 5) :: (4, 4) :: proven) (fun _ => false)).
+  apply (covered_by black_wins (5, 5) images ((6, 5) :: (4, 4) :: proven) (fun _ => false)).
   - exact images_win.
   - vm_compute. reflexivity.
   - intros w [<- | [<- | I]]; [exact F1 | exact E1 | now apply proven_won].

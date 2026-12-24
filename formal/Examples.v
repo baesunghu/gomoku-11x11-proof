@@ -1,5 +1,5 @@
 (* Small examples that show what the definitions of Game.v say. Nothing depends on this file: it is there for people who
-   want to see that "five", "black_wins" and "winning_strategy" mean what they should. *)
+   want to see that "five", "black_wins", "wins_within" and "winning_strategy" mean what they should. *)
 From Coq Require Import ZArith List Bool Lia.
 Require Import Game Value.
 Import ListNotations.
@@ -67,6 +67,27 @@ Proof.
   apply wins_now with (0, 4).
   - split; [unfold on_board, size; cbn; lia | reflexivity].
   - apply is_five_spec. now vm_compute.
+Qed.
+
+(* wins_within counts the stones that Black still needs. With three in a row and room on both sides it takes two more ... *)
+Definition open_three : board := white_stones [(0, 0); (0, 2); (0, 4)] (black_stones [(5, 4); (5, 5); (5, 6)]).
+Example two_are_enough : wins_within 2 open_three.
+Proof.
+  set (b := place open_three (5, 7) Black). set (last := fun r => if same r (5, 3) then (5, 8) else (5, 3)).
+  assert (A : forallb (fun r => negb (is_legal b r) || negb (is_five (place b r White) White) &&
+      is_legal (place b r White) (last r) && is_five (place (place b r White) (last r) Black) Black) all_cells = true) by now vm_compute.
+  rewrite forallb_forall in A. exists (5, 7). split; [apply is_legal_spec; now vm_compute | right]. fold b.
+  split; [exists (10, 10); apply is_legal_spec; now vm_compute |].
+  intros r L. specialize (A r (all_cells_spec _ (proj1 L))). apply is_legal_spec in L. rewrite L in A. cbn [negb orb] in A.
+  apply andb_true_iff in A. destruct A as [A A3]. apply andb_true_iff in A. destruct A as [A1 A2]. apply negb_true_iff in A1.
+  split; [now apply not_five |]. exists (last r). split; [now apply is_legal_spec | left; now apply is_five_spec].
+Qed.
+(* ... and one is not enough. *)
+Example one_is_not_enough : ~ wins_within 1 open_three.
+Proof.
+  assert (A : forallb (fun c => negb (is_five (place open_three c Black) Black)) all_cells = true) by now vm_compute.
+  rewrite forallb_forall in A. intros (c & L & [F | [[r R] W]]); [| exact (proj2 (W r R))].
+  apply (not_five (place open_three c Black) Black); [apply negb_true_iff, A, all_cells_spec, L | exact F].
 Qed.
 
 (* White has four in a row with both ends free, and Black, to move, has no four: Black cannot force a win. *)

@@ -1,8 +1,9 @@
 (* What it means when the checker accepts a list of moves. The position is given by the numbers of its cells, 11 * row + column:
    a are the attacker's stones, d the defender's stones. Two kinds of lists:
 
-   accepts        the attacker is to move;
-   accepts_but    the attacker has just played x, and the list answers every reply but those in `skip`.
+   accepts        the attacker is to move and wins with at most n more stones of his own;
+   accepts_but    the attacker has just played x, and the list answers every reply but those in `skip`; after each of these
+                  replies he wins with at most n more stones.
 
    The checker calls the attacker Black. If White is the attacker, it sees the board with the colours exchanged, and Value.v
    (exchanged) carries the result back. *)
@@ -54,14 +55,19 @@ Global Opaque others.
 (* tells Coq not to start to run the checker while it compares terms in the proofs below *)
 Strategy opaque [visit replies].
 
-Definition accepts (moves : array int) (a d : list int) : bool :=
+(* the number n as the checker counts *)
+Definition int_of (n : nat) : int := of_Z (Z.of_nat n).
+Lemma int_of_le n : (nat_of (int_of n) <= n)%nat.
+Proof. unfold nat_of, int_of. rewrite of_Z_spec. pose proof (Z.mod_le (Z.of_nat n) wB (Zle_0_nat n) wB_pos). lia. Qed.
+
+Definition accepts (moves : array int) (n : nat) (a d : list int) : bool :=
   let a0 := word0 a in let a1 := word1 a in let d0 := word0 d in let d1 := word1 d in
-  fine a0 a1 d0 d1 && some (visit moves 100 a0 a1 d0 d1 255 start).
-Definition accepts_but (moves : array int) (a d : list int) (x : int) (skip : list int) : bool :=
+  fine a0 a1 d0 d1 && some (visit moves 100 (int_of n) a0 a1 d0 d1 255 start).
+Definition accepts_but (moves : array int) (n : nat) (a d : list int) (x : int) (skip : list int) : bool :=
   let a0 := word0 a in let a1 := word1 a in let d0 := word0 d in let d1 := word1 d in
   let b0 := a0 lor mask0 x in let b1 := a1 lor mask1 x in
   fine a0 a1 d0 d1 && (x <? cells) && negb (mem a0 a1 x) && negb (mem d0 d1 x) &&
-  some (replies (visit moves 100) b0 b1 d0 d1 (threes wins (b0 lxor ones) (b1 lxor ones) d0 d1) (others skip) [] start).
+  some (replies (visit moves 100) (int_of n) b0 b1 d0 d1 (threes wins (b0 lxor ones) (b1 lxor ones) d0 d1) (others skip) [] start).
 
 (* the boards before and after the attacker's move x *)
 Definition before (a d : list int) : board := abs (word0 a) (word1 a) (word0 d) (word1 d).
@@ -91,30 +97,39 @@ Lemma exchange_tidy b : tidy b -> tidy (fun c => option_map other (b c)).
 Proof. intros T c N. now rewrite T. Qed.
 
 (* ---------- the attacker is to move ---------- *)
-Theorem accepts_sound moves a d b : accepts moves a d = true -> (forall c, b c = before a d c) -> black_wins b.
+Theorem accepts_sound moves n a d b : accepts moves n a d = true -> (forall c, b c = before a d c) -> wins_within n b.
 Proof.
   intros A E. unfold accepts in A. apply andb_true_iff in A. destruct A as [G A]. apply fine_good in G. apply some_spec in A. destruct A as [st A].
-  destruct (visit_sound moves 100 _ _ _ _ _ _ _ A G start_inv) as [W _]. apply (black_wins_ext _ W). intros c. symmetry. apply E.
+  destruct (visit_sound moves 100 _ _ _ _ _ _ _ _ A G start_inv) as [W _]. apply (within_more _ _ _ (int_of_le n)).
+  revert W. apply within_ext. intros c. symmetry. apply E.
 Qed.
 
 (* ---------- the defender is to move ---------- *)
+(* finitely many won positions: one number of stones is enough for all of them *)
+Lemma one_bound (b : cell -> board) (l : list cell) : (forall r, In r l -> black_wins (b r)) -> exists m, forall r, In r l -> wins_within m (b r).
+Proof.
+  induction l as [| r l IH]; intros H; [exists O; intros q [] |]. destruct IH as [m Hm]; [intros q I; apply H; now right |].
+  destruct (wins_within_some _ (H r (or_introl eq_refl))) as [k K]. exists (Nat.max k m).
+  intros q [<- | I]; [apply (within_more k); [lia | exact K] | apply (within_more m); [lia | now apply Hm]].
+Qed.
 Section Replies.
   Variable moves : array int.
+  Variable n : nat.
   Variables a d : list int.
   Variable x : int.
   Variable skip : list int.
-  Hypothesis A : accepts_but moves a d x skip = true.
+  Hypothesis A : accepts_but moves n a d x skip = true.
 
   Lemma answers : good (word0 a) (word1 a) (word0 d) (word1 d) 255 /\ cell_no x /\
     mem (word0 a) (word1 a) x = false /\ mem (word0 d) (word1 d) x = false /\
     forall r, free (word0 a) (word1 a) (word0 d) (word1 d) x r -> ~ In r skip ->
-      black_wins (abs (word0 a lor mask0 x) (word1 a lor mask1 x) (word0 d lor mask0 r) (word1 d lor mask1 r)).
+      wins_within n (abs (word0 a lor mask0 x) (word1 a lor mask1 x) (word0 d lor mask0 r) (word1 d lor mask1 r)).
   Proof.
     pose proof A as H. unfold accepts_but in H. rewrite !andb_true_iff, !negb_true_iff in H. destruct H as [[[[G X] Xa] Xd] H].
     apply fine_good in G. apply some_spec in H. destruct H as [st E]. split; [exact G |]. split; [exact X |]. split; [exact Xa |]. split; [exact Xd |].
     intros r F N.
-    destruct (replies_sound _ (visit_sound moves 100) _ _ _ _ _ x G X Xa Xd (or_introl eq_refl) _ (others skip) (others_out skip) [] start st start_inv E) as [_ K].
-    apply K; auto. apply others_in; auto. now destruct F.
+    destruct (replies_sound _ (visit_sound moves 100) _ _ _ _ _ x G X Xa Xd (or_introl eq_refl) _ _ (others skip) (others_out skip) [] start st start_inv E) as [_ K].
+    apply (within_more _ _ _ (int_of_le n)). apply K; auto. apply others_in; auto. now destruct F.
   Qed.
 
   Lemma reply_free r : legal (position a d x) r -> free (word0 a) (word1 a) (word0 d) (word1 d) x (number r).
@@ -123,19 +138,19 @@ Section Replies.
     abs (word0 a lor mask0 x) (word1 a lor mask1 x) (word0 d lor mask0 (number r)) (word1 d lor mask1 (number r)) c.
   Proof. intros L c. apply put_white; [now destruct L |]. now destruct (reply_free r L) as (_ & H & _). Qed.
 
-  Lemma attacker_wins r : legal (position a d x) r -> ~ In r (map cell_of skip) -> black_wins (place (position a d x) r White).
+  Lemma attacker_wins r : legal (position a d x) r -> ~ In r (map cell_of skip) -> wins_within n (place (position a d x) r White).
   Proof.
     intros L N. destruct answers as (_ & _ & _ & _ & K).
-    apply (black_wins_ext (abs (word0 a lor mask0 x) (word1 a lor mask1 x) (word0 d lor mask0 (number r)) (word1 d lor mask1 (number r)))).
-    - apply K; [now apply reply_free |]. intros I. apply N. rewrite <- (cell_of_number r) by now destruct L. now apply in_map.
+    apply (within_ext n (abs (word0 a lor mask0 x) (word1 a lor mask1 x) (word0 d lor mask0 (number r)) (word1 d lor mask1 (number r)))).
     - intros c. symmetry. now apply reply_board.
+    - apply K; [now apply reply_free |]. intros I. apply N. rewrite <- (cell_of_number r) by now destruct L. now apply in_map.
   Qed.
 
   (* Black is the attacker: he can force a win after every reply that is not left out, ... *)
   Theorem black_wins_others b : (forall c, b c = position a d x c) ->
-    forall r, legal b r -> ~ In r (map cell_of skip) -> black_wins (place b r White).
+    forall r, legal b r -> ~ In r (map cell_of skip) -> wins_within n (place b r White).
   Proof.
-    intros E r L N. apply (black_wins_ext (place (position a d x) r White)); [| apply place_ext; intros c; now rewrite E].
+    intros E r L N. apply (within_ext n (place (position a d x) r White)); [apply place_ext; intros c; now rewrite E |].
     apply attacker_wins; auto. now apply (legal_ext b).
   Qed.
   (* ... and before his move x as well, if he can after the ones that are left out. *)
@@ -143,17 +158,18 @@ Section Replies.
     existsb (fun r => negb (mem (word0 a lor mask0 x) (word1 a lor mask1 x) r) && negb (mem (word0 d) (word1 d) r)) numbers = true ->
     (forall r, In r (map cell_of skip) -> black_wins (place (place b (cell_of x) Black) r White)) -> black_wins b.
   Proof.
-    intros E R W. destruct answers as (G & X & Xa & Xd & _). apply (black_wins_ext (before a d)); [| intros c; now rewrite E].
+    intros E R W0. destruct answers as (G & X & Xa & Xd & _). apply (black_wins_ext (before a d)); [| intros c; now rewrite E].
+    destruct (one_bound (fun r => place (place b (cell_of x) Black) r White) _ W0) as [m W].
     assert (P : forall c, place b (cell_of x) Black c = position a d x c).
     { intros c. rewrite (place_ext _ _ (cell_of x) Black E). unfold before, position. rewrite put_black by now apply cell_of_board. now rewrite number_cell_of. }
-    apply (step _ _ _ _ _ x G X Xa Xd (or_introl eq_refl)).
+    apply (within_wins (S (Nat.max m n))), (step _ _ _ _ _ x G X Xa Xd (or_introl eq_refl)).
     - apply existsb_exists in R. destruct R as (r & I & R). apply andb_true_iff in R. rewrite !negb_true_iff in R. exists r.
       split; [now apply numbers_out | exact R].
     - intros r F. pose proof F as (C & F1 & F2).
       assert (L : legal (position a d x) (cell_of r)) by (apply abs_legal; rewrite number_cell_of by exact C; split; [now apply cell_of_board | auto]).
-      apply (black_wins_ext (place (position a d x) (cell_of r) White)); [| intros c; rewrite reply_board by exact L; now rewrite number_cell_of].
-      destruct (in_dec cell_eq_dec (cell_of r) (map cell_of skip)) as [I | N]; [| now apply attacker_wins].
-      apply (black_wins_ext _ (W _ I)). intros c. now apply place_ext.
+      apply (within_ext _ (place (position a d x) (cell_of r) White)); [intros c; rewrite reply_board by exact L; now rewrite number_cell_of |].
+      destruct (in_dec cell_eq_dec (cell_of r) (map cell_of skip)) as [I | N]; [| apply (within_more n); [lia | now apply attacker_wins]].
+      apply (within_more m); [lia |]. apply (within_ext _ _ _ (place_ext _ _ (cell_of r) White P)). exact (W _ I).
   Qed.
 
   (* White is the attacker, and the checker has seen the board with the colours exchanged. *)
@@ -161,7 +177,7 @@ Section Replies.
     forall r, legal b r -> ~ In r (map cell_of skip) -> can_win White (place b r Black).
   Proof.
     intros E r [B L] N. apply (exchanged (place (position a d x) r White)).
-    - apply attacker_wins; auto. split; auto. rewrite E in L. now destruct (position a d x r).
+    - apply (within_wins n), attacker_wins; auto. split; auto. rewrite E in L. now destruct (position a d x r).
     - intros c. unfold place. destruct (same r c); [reflexivity | apply E].
   Qed.
 End Replies.

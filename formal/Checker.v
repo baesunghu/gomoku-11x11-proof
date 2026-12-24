@@ -2,7 +2,8 @@
 
    [visit] plays out Black's strategy against every reply. Black's moves come from a list prepared by the prover (they
    are only suggestions); replies that lose to a series of fours are recognised by [replay]; positions that have been
-   shown to be won are remembered. [visit_sound]: if visit accepts, then Black can force a win. *)
+   shown to be won are remembered. All programs count how many stones Black may still use: n.
+   [visit_sound]: if visit accepts, then Black can force five in a row with at most n more stones. *)
 From Coq Require Import ZArith List Bool Lia Uint63 PArray.
 Require Import Game Bits.
 Import ListNotations.
@@ -27,12 +28,13 @@ Fixpoint holes (l : list win) (n0 n1 o0 o1 acc : int) : int :=
 Definition holes_at (x s0 s1 o0 o1 : int) : int := holes through.[x] (s0 lxor ones) (s1 lxor ones) o0 o1 255.
 
 (* Black, to move, plays the moves of line one after the other. Each has to make a four, which White has to stop.
-   true: he gets two fours at once. must: the cell where White threatens to complete five, 255 if there is none. *)
-Fixpoint replay (line : list int) (a0 a1 d0 d1 must : int) : bool :=
+   true: he gets two fours at once, and five in a row with at most n stones. must: the cell where White threatens to
+   complete five, 255 if there is none. *)
+Fixpoint replay (line : list int) (n a0 a1 d0 d1 must : int) : bool :=
   match line with
   | [] => false
   | x :: rest =>
-    if (x <? cells) && negb (mem a0 a1 x) && negb (mem d0 d1 x) && ((must =? 255) || (must =? x)) then
+    if (1 <? n) && (x <? cells) && negb (mem a0 a1 x) && negb (mem d0 d1 x) && ((must =? 255) || (must =? x)) then
       let b0 := a0 lor mask0 x in let b1 := a1 lor mask1 x in
       let h := holes_at x b0 b1 d0 d1 in
       if h =? 254 then true
@@ -40,7 +42,7 @@ Fixpoint replay (line : list int) (a0 a1 d0 d1 must : int) : bool :=
       else
         let e0 := d0 lor mask0 h in let e1 := d1 lor mask1 h in
         let mu := holes_at h e0 e1 b0 b1 in
-        if mu =? 254 then false else replay rest b0 b1 e0 e1 mu
+        if mu =? 254 then false else replay rest (n - 1) b0 b1 e0 e1 mu
     else false
   end.
 
@@ -80,7 +82,7 @@ Fixpoint scan (l : list win) (n0 n1 d0 d1 h : int) : option (list win) :=
     else scan r n0 n1 d0 d1 h
   end.
 Inductive plan := Now (x : int) | Later (l : list (int * int * list win)).
-Definition try (a0 a1 d0 d1 must x h : int) : plan :=
+Definition plan_of (a0 a1 d0 d1 must x h : int) : plan :=
   if (must =? 255) || (must =? x) then
     match scan through.[x] ((a0 lor mask0 x) lxor ones) ((a1 lor mask1 x) lxor ones) d0 d1 h with
     | None => Now x
@@ -96,9 +98,9 @@ Fixpoint plans (l : list win) (a0 a1 n0 n1 d0 d1 must : int) : plan :=
       if t =? 0 then plans r a0 a1 n0 n1 d0 d1 must
       else
         let x := (t - 1) land 127 in let h := (t - 1) >> 7 in
-        match try a0 a1 d0 d1 must x h with
+        match plan_of a0 a1 d0 d1 must x h with
         | Now y => Now y
-        | Later p => match try a0 a1 d0 d1 must h x with
+        | Later p => match plan_of a0 a1 d0 d1 must h x with
           | Now y => Now y
           | Later q => match plans r a0 a1 n0 n1 d0 d1 must with Now y => Now y | Later s => Later (p ++ q ++ s) end
           end
@@ -130,49 +132,50 @@ Fixpoint find (f : nat) (n a0 a1 d0 d1 must : int) (l : list win) : list int * i
   end.
 
 (* ---------- the main program ---------- *)
-Definition entry := (int * int * int * int)%type.
-(* won: a hash table of positions (Black to move) that have been shown to be won; next: how many suggestions are used up *)
+Definition entry := (int * int * int * int * int)%type.
+(* won: a hash table of positions (Black to move) that have been shown to be won, each with the number of stones that is
+   enough; next: how many suggestions are used up *)
 Record state := State { won : array (list entry); next : int }.
 Definition hash (a0 a1 d0 d1 : int) : int :=
   ((((a0 * 5871781006564002453 + a1) * 7046029254386353131 + d0) * 4354685564936845355 + d1) * 6385214778229236797) >> 45.
-Definition is (a0 a1 d0 d1 : int) (e : entry) : bool :=
-  match e with (x0, x1, y0, y1) => (x0 =? a0) && (d0 =? y0) && (x1 =? a1) && (d1 =? y1) end.
-Definition known (st : state) (a0 a1 d0 d1 : int) : bool := existsb (is a0 a1 d0 d1) (won st).[hash a0 a1 d0 d1].
-Definition add (st : state) (a0 a1 d0 d1 : int) : state :=
-  let h := hash a0 a1 d0 d1 in State (won st).[h <- (a0, a1, d0, d1) :: (won st).[h]] (next st).
+Definition matches (n a0 a1 d0 d1 : int) (e : entry) : bool :=
+  match e with (k, x0, x1, y0, y1) => (x0 =? a0) && (d0 =? y0) && (x1 =? a1) && (d1 =? y1) && (k <=? n) end.
+Definition known (st : state) (n a0 a1 d0 d1 : int) : bool := existsb (matches n a0 a1 d0 d1) (won st).[hash a0 a1 d0 d1].
+Definition add (st : state) (n a0 a1 d0 d1 : int) : state :=
+  let h := hash a0 a1 d0 d1 in State (won st).[h <- (n, a0, a1, d0, d1) :: (won st).[h]] (next st).
 
 Definition numbers : list int := Eval vm_compute in upto 121.
 Definition budget : int := 200.
 Definition keep : nat := 3.
 
 (* the first of the lines that works, moved to the front *)
-Fixpoint use (before lines : list (list int)) (b0 b1 e0 e1 mu : int) : option (list (list int)) :=
+Fixpoint use (before lines : list (list int)) (n b0 b1 e0 e1 mu : int) : option (list (list int)) :=
   match lines with
   | [] => None
-  | l :: r => if replay l b0 b1 e0 e1 mu then Some (l :: rev_append before r) else use (l :: before) r b0 b1 e0 e1 mu
+  | l :: r => if replay l n b0 b1 e0 e1 mu then Some (l :: rev_append before r) else use (l :: before) r n b0 b1 e0 e1 mu
   end.
 
-Definition visitor := int -> int -> int -> int -> int -> state -> option state.
+Definition visitor := int -> int -> int -> int -> int -> int -> state -> option state.
 (* White answers (b, d) with c. l: rows with three black stones; lines: series of fours that worked against other replies *)
-Definition reply (rec : visitor) (b0 b1 d0 d1 c : int) (l : list win) (lines : list (list int)) (st : state) : option (list (list int) * state) :=
+Definition reply (rec : visitor) (n b0 b1 d0 d1 c : int) (l : list win) (lines : list (list int)) (st : state) : option (list (list int) * state) :=
   let e0 := d0 lor mask0 c in let e1 := d1 lor mask1 c in
-  if known st b0 b1 e0 e1 then Some (lines, st) else
+  if known st n b0 b1 e0 e1 then Some (lines, st) else
   let mu := holes_at c e0 e1 b0 b1 in
   if mu =? 254 then None else
-  match use [] lines b0 b1 e0 e1 mu with
+  match use [] lines n b0 b1 e0 e1 mu with
   | Some lines => Some (lines, st)
   | None =>
     let (line, _) := find 40 budget b0 b1 e0 e1 mu l in
-    if replay line b0 b1 e0 e1 mu then Some (firstn keep (line :: lines), st)
-    else match rec b0 b1 e0 e1 mu st with Some st => Some (lines, st) | None => None end
+    if replay line n b0 b1 e0 e1 mu then Some (firstn keep (line :: lines), st)
+    else match rec n b0 b1 e0 e1 mu st with Some st => Some (lines, st) | None => None end
   end.
-Fixpoint replies (rec : visitor) (b0 b1 d0 d1 : int) (l : list win) (cs : list int) (lines : list (list int)) (st : state) : option state :=
+Fixpoint replies (rec : visitor) (n b0 b1 d0 d1 : int) (l : list win) (cs : list int) (lines : list (list int)) (st : state) : option state :=
   match cs with
   | [] => Some st
   | c :: cs =>
-    if mem b0 b1 c || mem d0 d1 c then replies rec b0 b1 d0 d1 l cs lines st
-    else match reply rec b0 b1 d0 d1 c l lines st with
-      | Some (lines, st) => replies rec b0 b1 d0 d1 l cs lines st
+    if mem b0 b1 c || mem d0 d1 c then replies rec n b0 b1 d0 d1 l cs lines st
+    else match reply rec n b0 b1 d0 d1 c l lines st with
+      | Some (lines, st) => replies rec n b0 b1 d0 d1 l cs lines st
       | None => None
       end
   end.
@@ -181,24 +184,24 @@ Section Suggestions.
   Variable moves : array int.                       (* eight moves of seven bits in each number *)
   Definition suggestion (st : state) : int := (moves.[next st >> 3] >> ((next st land 7) * 7)) land 127.
 
-  (* Black to move in (a, d); must as in replay. f bounds the number of rounds. *)
-  Fixpoint visit (f : nat) (a0 a1 d0 d1 must : int) (st : state) : option state :=
+  (* Black to move in (a, d); n and must as in replay. f is there only because Coq wants to see that the program ends. *)
+  Fixpoint visit (f : nat) (n a0 a1 d0 d1 must : int) (st : state) : option state :=
     match f with
     | O => None
     | S f =>
       let m := suggestion st in
       let st := State (won st) (next st + 1) in
-      if (m <? cells) && negb (mem a0 a1 m) && negb (mem d0 d1 m) && ((must =? 255) || (must =? m)) then
+      if (1 <? n) && (m <? cells) && negb (mem a0 a1 m) && negb (mem d0 d1 m) && ((must =? 255) || (must =? m)) then
         let b0 := a0 lor mask0 m in let b1 := a1 lor mask1 m in
         let h := holes_at m b0 b1 d0 d1 in
-        if h =? 254 then Some (add st a0 a1 d0 d1) else
+        if h =? 254 then Some (add st n a0 a1 d0 d1) else
         let l := threes wins (b0 lxor ones) (b1 lxor ones) d0 d1 in
         let after :=
           if h =? 255 then
             if forallb (fun c => mem b0 b1 c || mem d0 d1 c) numbers then None     (* full board *)
-            else replies (visit f) b0 b1 d0 d1 l numbers [] st
-          else match reply (visit f) b0 b1 d0 d1 h l [] st with Some (_, st) => Some st | None => None end in
-        match after with Some st => Some (add st a0 a1 d0 d1) | None => None end
+            else replies (visit f) (n - 1) b0 b1 d0 d1 l numbers [] st
+          else match reply (visit f) (n - 1) b0 b1 d0 d1 h l [] st with Some (_, st) => Some st | None => None end in
+        match after with Some st => Some (add st n a0 a1 d0 d1) | None => None end
       else None
     end.
 End Suggestions.
@@ -392,8 +395,8 @@ Section Step.
   Qed.
 
   (* Black wins if he wins after every reply *)
-  Lemma step : (exists r, free r) -> (forall r, free r -> black_wins (abs b0 b1 (d0 lor mask0 r) (d1 lor mask1 r))) ->
-    black_wins (abs a0 a1 d0 d1).
+  Lemma step n : (exists r, free r) -> (forall r, free r -> wins_within n (abs b0 b1 (d0 lor mask0 r) (d1 lor mask1 r))) ->
+    wins_within (S n) (abs a0 a1 d0 d1).
   Proof.
     intros [r0 (R0 & R0b & R0d)] H. pose proof (cell_of_board x X) as Xb. pose proof (number_cell_of x X) as Xn.
     assert (E : forall c, place (abs a0 a1 d0 d1) (cell_of x) Black c = abs b0 b1 d0 d1 c).
@@ -403,19 +406,18 @@ Section Step.
     assert (E2 : forall r, legal (place (abs a0 a1 d0 d1) (cell_of x) Black) r -> forall c,
       place (place (abs a0 a1 d0 d1) (cell_of x) Black) r White c = abs b0 b1 (d0 lor mask0 (number r)) (d1 lor mask1 (number r)) c).
     { intros r K c. rewrite (place_ext _ _ r White E). apply put_white; [now destruct K | now apply L]. }
-    apply wins_later with (cell_of x).
-    - apply abs_legal. rewrite Xn. auto.
+    exists (cell_of x). split; [apply abs_legal; rewrite Xn; auto | right]. split.
     - exists (cell_of r0). apply (legal_ext (abs b0 b1 d0 d1)); [intros c; now rewrite E |]. apply abs_legal.
       rewrite number_cell_of by auto. split; [now apply cell_of_board | auto].
-    - intros r K F. apply (no_white_five (number r) (L r K)). now apply (five_ext _ _ White (E2 r K)).
-    - intros r K. apply (black_wins_ext _ (H _ (L r K))). intros c. now rewrite E2.
+    - intros r K. split; [intros F; apply (no_white_five (number r) (L r K)); now apply (five_ext _ _ White (E2 r K)) |].
+      apply (within_ext n (abs b0 b1 (d0 lor mask0 (number r)) (d1 lor mask1 (number r)))); [intros c; now rewrite E2 | apply H, L, K].
   Qed.
 
   (* a four with hole h wins against every reply except h *)
-  Lemma four w h r : In w wins -> hole w b0 b1 d0 d1 h -> free r -> r <> h -> black_wins (abs b0 b1 (d0 lor mask0 r) (d1 lor mask1 r)).
+  Lemma four w h r : In w wins -> hole w b0 b1 d0 d1 h -> free r -> r <> h -> wins_within 1 (abs b0 b1 (d0 lor mask0 r) (d1 lor mask1 r)).
   Proof.
     intros W (H & Hw & Hs & A) (R & Rb & Rd) N. pose proof (cell_of_board h H) as Hb. pose proof (number_cell_of h H) as Hn.
-    apply wins_now with (cell_of h).
+    exists (cell_of h). split; [| left].
     - apply abs_legal. rewrite Hn. split; [auto | split; [auto |]]. rewrite mem_put by auto. destruct (A h H Hw) as [-> _]. cbn.
       apply eqb_false_spec. auto.
     - apply (five_ext (abs (b0 lor mask0 h) (b1 lor mask1 h) (d0 lor mask0 r) (d1 lor mask1 r)));
@@ -424,7 +426,7 @@ Section Step.
   Qed.
   Lemma hole_free w h : hole w b0 b1 d0 d1 h -> free h.
   Proof. intros (H & Hw & Hs & A). repeat split; auto. now apply A. Qed.
-  Lemma double : holes_at x b0 b1 d0 d1 = 254 -> black_wins (abs a0 a1 d0 d1).
+  Lemma double : holes_at x b0 b1 d0 d1 = 254 -> wins_within 2 (abs a0 a1 d0 d1).
   Proof.
     intros E. destruct (holes_at_spec x b0 b1 d0 d1 X) as [(_ & w1 & w2 & h1 & h2 & N & (W1 & _ & H1) & (W2 & _ & H2)) | [[K | [K _]] _]].
     - apply step; [exists h1; now apply (hole_free w1) |]. intros r R. destruct (r =? h1) eqn:Q.
@@ -433,41 +435,54 @@ Section Step.
     - rewrite E in K. now apply differ in K.
     - rewrite E in K. now vm_compute in K.
   Qed.
-  Lemma single h : holes_at x b0 b1 d0 d1 = h -> h <> 254 -> h <> 255 ->
-    free h /\ (black_wins (abs b0 b1 (d0 lor mask0 h) (d1 lor mask1 h)) -> black_wins (abs a0 a1 d0 d1)).
+  Lemma single h n : holes_at x b0 b1 d0 d1 = h -> h <> 254 -> h <> 255 -> (1 <= n)%nat ->
+    free h /\ (wins_within n (abs b0 b1 (d0 lor mask0 h) (d1 lor mask1 h)) -> wins_within (S n) (abs a0 a1 d0 d1)).
   Proof.
-    intros E N4 N5. destruct (holes_at_spec x b0 b1 d0 d1 X) as [[K _] | [[K | [K (w & W & _ & H)]] _]]; try congruence. rewrite E in *.
+    intros E N4 N5 N1. destruct (holes_at_spec x b0 b1 d0 d1 X) as [[K _] | [[K | [K (w & W & _ & H)]] _]]; try congruence. rewrite E in *.
     split; [now apply (hole_free w) |]. intros Q. apply step; [exists h; now apply (hole_free w) |]. intros r R. destruct (r =? h) eqn:Z.
     - apply eqb_correct in Z. now subst.
-    - apply (four w h); auto. now apply eqb_false_spec.
+    - apply (within_more 1); [exact N1 |]. apply (four w h); auto. now apply eqb_false_spec.
   Qed.
 End Step.
 
-Lemma move_test x a0 a1 d0 d1 must : (x <? cells) && negb (mem a0 a1 x) && negb (mem d0 d1 x) && ((must =? 255) || (must =? x)) = true ->
-  cell_no x /\ mem a0 a1 x = false /\ mem d0 d1 x = false /\ (must = 255 \/ must = x).
+(* ---------- the number of stones that Black may still use ---------- *)
+Definition nat_of (n : int) : nat := Z.to_nat (to_Z n).
+Lemma nat_of_pred n : (1 <? n) = true -> nat_of n = S (nat_of (n - 1)) /\ (1 <= nat_of (n - 1))%nat.
 Proof.
-  rewrite !andb_true_iff, !negb_true_iff, orb_true_iff. intros [[[H1 H2] H3] [H4 | H4]]; apply eqb_correct in H4; auto.
+  intros H. apply ltb_spec in H. unfold nat_of. pose proof (to_Z_bounded n) as B. change (to_Z 1) with 1%Z in H.
+  assert (E : to_Z (n - 1) = (to_Z n - 1)%Z) by (rewrite sub_spec; change (to_Z 1) with 1%Z; apply Z.mod_small; lia). rewrite E. lia.
+Qed.
+Lemma nat_of_le k n : (k <=? n) = true -> (nat_of k <= nat_of n)%nat.
+Proof. intros H. apply leb_spec in H. unfold nat_of. pose proof (to_Z_bounded k). lia. Qed.
+
+Lemma move_test n x a0 a1 d0 d1 must : (1 <? n) && (x <? cells) && negb (mem a0 a1 x) && negb (mem d0 d1 x) && ((must =? 255) || (must =? x)) = true ->
+  (nat_of n = S (nat_of (n - 1)) /\ (1 <= nat_of (n - 1))%nat) /\ cell_no x /\ mem a0 a1 x = false /\ mem d0 d1 x = false /\ (must = 255 \/ must = x).
+Proof.
+  rewrite !andb_true_iff, !negb_true_iff, orb_true_iff. intros [[[[H0 H1] H2] H3] [H4 | H4]]; apply eqb_correct in H4; apply nat_of_pred in H0; (split; [exact H0 | auto]).
 Qed.
 
-Theorem replay_sound line : forall a0 a1 d0 d1 must, good a0 a1 d0 d1 must -> replay line a0 a1 d0 d1 must = true -> black_wins (abs a0 a1 d0 d1).
+Theorem replay_sound line : forall n a0 a1 d0 d1 must, good a0 a1 d0 d1 must -> replay line n a0 a1 d0 d1 must = true ->
+  wins_within (nat_of n) (abs a0 a1 d0 d1).
 Proof.
-  induction line as [| x rest IH]; intros a0 a1 d0 d1 must G H; cbn [replay] in H; [discriminate |].
-  destruct ((x <? cells) && _ && _ && _) eqn:T; [| discriminate]. apply move_test in T. destruct T as (X & Xa & Xd & Xm).
-  destruct (holes_at x _ _ d0 d1 =? 254) eqn:E4; [apply eqb_correct in E4; now apply (double a0 a1 d0 d1 must x) |].
+  induction line as [| x rest IH]; intros n a0 a1 d0 d1 must G H; cbn [replay] in H; [discriminate |].
+  destruct ((1 <? n) && _ && _ && _ && _) eqn:T; [| discriminate]. apply move_test in T. destruct T as ([N N1] & X & Xa & Xd & Xm). rewrite N.
+  destruct (holes_at x _ _ d0 d1 =? 254) eqn:E4; [apply eqb_correct in E4; apply (within_more 2); [lia | now apply (double a0 a1 d0 d1 must x)] |].
   destruct (holes_at x _ _ d0 d1 =? 255) eqn:E5; [discriminate |]. apply eqb_false_spec in E4, E5.
-  destruct (single a0 a1 d0 d1 must x G X Xa Xd Xm _ eq_refl E4 E5) as [F K]. set (h := holes_at x _ _ d0 d1) in *.
+  destruct (single a0 a1 d0 d1 must x G X Xa Xd Xm _ _ eq_refl E4 E5 N1) as [F K]. set (h := holes_at x _ _ d0 d1) in *.
   destruct (holes_at h _ _ _ _ =? 254) eqn:E6; [discriminate |]. apply eqb_false_spec in E6.
-  apply K. apply (IH _ _ _ _ _ (good_next a0 a1 d0 d1 must x G X Xa Xd Xm h F E6) H).
+  apply K. apply (IH _ _ _ _ _ _ (good_next a0 a1 d0 d1 must x G X Xa Xd Xm h F E6) H).
 Qed.
 
 (* ---------- the table of won positions ---------- *)
-Definition inv (st : state) : Prop := forall i, Forall (fun e => match e with (a0, a1, d0, d1) => black_wins (abs a0 a1 d0 d1) end) (won st).[i].
-Lemma known_sound st a0 a1 d0 d1 : inv st -> known st a0 a1 d0 d1 = true -> black_wins (abs a0 a1 d0 d1).
+Definition inv (st : state) : Prop :=
+  forall i, Forall (fun e => match e with (n, a0, a1, d0, d1) => wins_within (nat_of n) (abs a0 a1 d0 d1) end) (won st).[i].
+Lemma known_sound st n a0 a1 d0 d1 : inv st -> known st n a0 a1 d0 d1 = true -> wins_within (nat_of n) (abs a0 a1 d0 d1).
 Proof.
-  intros I H. apply existsb_exists in H. destruct H as ([[[x0 x1] y0] y1] & H & E). unfold is in E. rewrite !andb_true_iff in E.
-  destruct E as [[[E1 E2] E3] E4]. apply eqb_correct in E1, E2, E3, E4. subst x0 x1 y0 y1. pose proof (I (hash a0 a1 d0 d1)) as K. rewrite Forall_forall in K. apply (K _ H).
+  intros I H. apply existsb_exists in H. destruct H as ([[[[k x0] x1] y0] y1] & H & E). unfold matches in E. rewrite !andb_true_iff in E.
+  destruct E as [[[[E1 E2] E3] E4] E5]. apply eqb_correct in E1, E2, E3, E4. subst x0 x1 y0 y1.
+  pose proof (I (hash a0 a1 d0 d1)) as K. rewrite Forall_forall in K. exact (within_more _ _ _ (nat_of_le _ _ E5) (K _ H)).
 Qed.
-Lemma add_inv st a0 a1 d0 d1 : inv st -> black_wins (abs a0 a1 d0 d1) -> inv (add st a0 a1 d0 d1).
+Lemma add_inv st n a0 a1 d0 d1 : inv st -> wins_within (nat_of n) (abs a0 a1 d0 d1) -> inv (add st n a0 a1 d0 d1).
 Proof.
   intros I H i. unfold add. cbn [won]. destruct (hash a0 a1 d0 d1 =? i) eqn:E.
   - apply eqb_correct in E. subst i. set (h := hash a0 a1 d0 d1). destruct (h <? length (won st)) eqn:L.
@@ -477,14 +492,15 @@ Proof.
 Qed.
 
 (* ---------- the main program ---------- *)
-Lemma use_sound a0 a1 d0 d1 must lines : good a0 a1 d0 d1 must -> forall before r, use before lines a0 a1 d0 d1 must = Some r -> black_wins (abs a0 a1 d0 d1).
+Lemma use_sound n a0 a1 d0 d1 must lines : good a0 a1 d0 d1 must -> forall before r, use before lines n a0 a1 d0 d1 must = Some r ->
+  wins_within (nat_of n) (abs a0 a1 d0 d1).
 Proof.
   intros G. induction lines as [| l lines IH]; intros before r H; cbn [use] in H; [discriminate |].
-  destruct (replay l a0 a1 d0 d1 must) eqn:E; [now apply (replay_sound l _ _ _ _ must) | now apply IH in H].
+  destruct (replay l n a0 a1 d0 d1 must) eqn:E; [now apply (replay_sound l _ _ _ _ _ must) | now apply IH in H].
 Qed.
 
-Definition right (rec : visitor) : Prop := forall a0 a1 d0 d1 must st st',
-  rec a0 a1 d0 d1 must st = Some st' -> good a0 a1 d0 d1 must -> inv st -> black_wins (abs a0 a1 d0 d1) /\ inv st'.
+Definition right (rec : visitor) : Prop := forall n a0 a1 d0 d1 must st st',
+  rec n a0 a1 d0 d1 must st = Some st' -> good a0 a1 d0 d1 must -> inv st -> wins_within (nat_of n) (abs a0 a1 d0 d1) /\ inv st'.
 
 Section Replies.
   Variable rec : visitor.
@@ -498,21 +514,22 @@ Section Replies.
   Let b0 := a0 lor mask0 x.
   Let b1 := a1 lor mask1 x.
   Variable l : list win.
+  Variable n : int.
 
-  Lemma reply_sound c lines st lines' st' : free a0 a1 d0 d1 x c -> inv st -> reply rec b0 b1 d0 d1 c l lines st = Some (lines', st') ->
-    black_wins (abs b0 b1 (d0 lor mask0 c) (d1 lor mask1 c)) /\ inv st'.
+  Lemma reply_sound c lines st lines' st' : free a0 a1 d0 d1 x c -> inv st -> reply rec n b0 b1 d0 d1 c l lines st = Some (lines', st') ->
+    wins_within (nat_of n) (abs b0 b1 (d0 lor mask0 c) (d1 lor mask1 c)) /\ inv st'.
   Proof.
-    intros F I H. unfold reply in H. destruct (known st b0 b1 _ _) eqn:K.
+    intros F I H. unfold reply in H. destruct (known st n b0 b1 _ _) eqn:K.
     - inversion H; subst. split; auto. now apply (known_sound st').
     - destruct (holes_at c _ _ b0 b1 =? 254) eqn:E; [discriminate |]. apply eqb_false_spec in E.
-      pose proof (good_next a0 a1 d0 d1 must x G X Xa Xd Xm c F E) as G2. fold b0 b1 in G2. destruct (use [] lines _ _ _ _ _) eqn:U.
-      + inversion H; subst. split; auto. now apply (use_sound _ _ _ _ _ _ G2) in U.
-      + destruct (find 40 budget _ _ _ _ _ l) as [line n]. destruct (replay line _ _ _ _ _) eqn:P.
-        * inversion H; subst. split; auto. now apply (replay_sound line _ _ _ _ _ G2).
-        * destruct (rec b0 b1 _ _ _ st) eqn:V; [| discriminate]. inversion H; subst. now apply (Rec _ _ _ _ _ _ _ V).
+      pose proof (good_next a0 a1 d0 d1 must x G X Xa Xd Xm c F E) as G2. fold b0 b1 in G2. destruct (use [] lines _ _ _ _ _ _) eqn:U.
+      + inversion H; subst. split; auto. now apply (use_sound _ _ _ _ _ _ _ G2) in U.
+      + destruct (find 40 budget _ _ _ _ _ l) as [line rest]. destruct (replay line _ _ _ _ _ _) eqn:P.
+        * inversion H; subst. split; auto. now apply (replay_sound line _ _ _ _ _ _ G2).
+        * destruct (rec n b0 b1 _ _ _ st) eqn:V; [| discriminate]. inversion H; subst. now apply (Rec _ _ _ _ _ _ _ _ V).
   Qed.
-  Lemma replies_sound cs : (forall c, In c cs -> cell_no c) -> forall lines st st', inv st -> replies rec b0 b1 d0 d1 l cs lines st = Some st' ->
-    inv st' /\ forall c, In c cs -> free a0 a1 d0 d1 x c -> black_wins (abs b0 b1 (d0 lor mask0 c) (d1 lor mask1 c)).
+  Lemma replies_sound cs : (forall c, In c cs -> cell_no c) -> forall lines st st', inv st -> replies rec n b0 b1 d0 d1 l cs lines st = Some st' ->
+    inv st' /\ forall c, In c cs -> free a0 a1 d0 d1 x c -> wins_within (nat_of n) (abs b0 b1 (d0 lor mask0 c) (d1 lor mask1 c)).
   Proof.
     induction cs as [| c cs IH]; intros Cs lines st st' I H; cbn [replies] in H.
     - inversion H; subst. split; auto. intros c [].
@@ -520,7 +537,7 @@ Section Replies.
       destruct (mem b0 b1 c || mem d0 d1 c) eqn:E.
       + destruct (IH Cs' _ _ _ I H) as [I' K]. split; auto. intros c' [<- | J] F; auto.
         destruct F as (_ & F1 & F2). fold b0 b1 in F1. now rewrite F1, F2 in E.
-      + destruct (reply rec b0 b1 d0 d1 c l lines st) as [[lines1 st1] |] eqn:R; [| discriminate].
+      + destruct (reply rec n b0 b1 d0 d1 c l lines st) as [[lines1 st1] |] eqn:R; [| discriminate].
         apply orb_false_iff in E. assert (F : free a0 a1 d0 d1 x c) by (split; [apply Cs; now left | exact E]).
         destruct (reply_sound c lines st lines1 st1 F I R) as [W I1]. destruct (IH Cs' _ _ _ I1 H) as [I' K]. split; auto.
         intros c' [<- | J] F'; auto.
@@ -541,23 +558,25 @@ Qed.
 
 Theorem visit_sound moves f : right (visit moves f).
 Proof.
-  induction f as [| f Rec]; intros a0 a1 d0 d1 must st st' H G I; cbn [visit] in H; [discriminate |].
+  induction f as [| f Rec]; intros n a0 a1 d0 d1 must st st' H G I; cbn [visit] in H; [discriminate |].
   set (m := suggestion moves st) in *. set (st0 := State (won st) (next st + 1)) in *.
   assert (I0 : inv st0) by exact I.
-  destruct ((m <? cells) && _ && _ && _) eqn:T; [| discriminate]. apply move_test in T. destruct T as (X & Xa & Xd & Xm).
+  destruct ((1 <? n) && _ && _ && _ && _) eqn:T; [| discriminate]. apply move_test in T. destruct T as ([N N1] & X & Xa & Xd & Xm).
   destruct (holes_at m _ _ d0 d1 =? 254) eqn:E4.
-  { apply eqb_correct in E4. pose proof (double a0 a1 d0 d1 must m G X Xa Xd Xm E4) as W. inversion H; subst. split; auto. now apply add_inv. }
+  { apply eqb_correct in E4. pose proof (double a0 a1 d0 d1 must m G X Xa Xd Xm E4) as W. apply (within_more 2 (nat_of n)) in W; [| lia].
+    inversion H; subst. split; auto. now apply add_inv. }
   apply eqb_false_spec in E4. set (l := threes wins _ _ d0 d1) in *.
-  assert (Q : forall st1, (black_wins (abs a0 a1 d0 d1) /\ inv st1) -> Some (add st1 a0 a1 d0 d1) = Some st' -> black_wins (abs a0 a1 d0 d1) /\ inv st').
-  { intros st1 [W I1] E. inversion E; subst. split; auto. now apply add_inv. }
+  assert (Q : forall st1, (wins_within (S (nat_of (n - 1))) (abs a0 a1 d0 d1) /\ inv st1) -> Some (add st1 n a0 a1 d0 d1) = Some st' ->
+    wins_within (nat_of n) (abs a0 a1 d0 d1) /\ inv st').
+  { rewrite <- N. intros st1 [W I1] E. inversion E; subst. split; auto. now apply add_inv. }
   destruct (holes_at m _ _ d0 d1 =? 255) eqn:E5.
   - destruct (forallb _ numbers) eqn:Full; [discriminate |].
-    destruct (replies (visit moves f) _ _ d0 d1 l numbers [] st0) as [st1 |] eqn:R; [| discriminate].
-    destruct (replies_sound _ Rec a0 a1 d0 d1 must m G X Xa Xd Xm l numbers numbers_out [] st0 st1 I0 R) as [I1 K].
+    destruct (replies (visit moves f) _ _ _ d0 d1 l numbers [] st0) as [st1 |] eqn:R; [| discriminate].
+    destruct (replies_sound _ Rec a0 a1 d0 d1 must m G X Xa Xd Xm l _ numbers numbers_out [] st0 st1 I0 R) as [I1 K].
     apply (Q st1); auto. split; auto. apply (step a0 a1 d0 d1 must m G X Xa Xd Xm).
     + destruct (some_false _ _ Full) as (r & R1 & R2). exists r. apply orb_false_iff in R2. split; auto. now apply numbers_out.
     + intros r F. apply K; auto. now apply numbers_in, F.
-  - apply eqb_false_spec in E5. destruct (single a0 a1 d0 d1 must m G X Xa Xd Xm _ eq_refl E4 E5) as [F K].
-    destruct (reply (visit moves f) _ _ d0 d1 _ l [] st0) as [[lines st1] |] eqn:R; [| discriminate].
-    destruct (reply_sound _ Rec a0 a1 d0 d1 must m G X Xa Xd Xm l _ _ _ _ _ F I0 R) as [W I1]. apply (Q st1); auto.
+  - apply eqb_false_spec in E5. destruct (single a0 a1 d0 d1 must m G X Xa Xd Xm _ _ eq_refl E4 E5 N1) as [F K].
+    destruct (reply (visit moves f) _ _ _ d0 d1 _ l [] st0) as [[lines st1] |] eqn:R; [| discriminate].
+    destruct (reply_sound _ Rec a0 a1 d0 d1 must m G X Xa Xd Xm l _ _ _ _ _ _ F I0 R) as [W I1]. apply (Q st1); auto.
 Qed.

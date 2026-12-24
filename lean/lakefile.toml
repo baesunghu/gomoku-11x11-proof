@@ -1,5 +1,5 @@
 name = "gomoku"
-defaultTargets = ["Examples", "Main"]
+defaultTargets = ["Examples", "Main", "Axioms"]
 
 # rules, checker and its proof; compiled to machine code, so that Lean can run the checker quickly
 [[lean_lib]]
@@ -16,3 +16,7 @@ name = "Main"
 # small examples that show what the definitions mean
 [[lean_lib]]
 name = "Examples"
+
+# counts what the theorems rest on
+[[lean_lib]]
+name = "Axioms"

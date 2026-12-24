@@ -9,6 +9,7 @@
 // program walks in exactly the same order and writes these moves, one byte each. Nothing here has to be trusted:
 // with a wrong move in the list the checker refuses. If White is the attacker, the colours are exchanged: the checker
 // calls the attacker Black. If the defender is to move, <out>.left_out gets the replies that the certificate leaves out.
+// <out>.stones gets the number of stones that the attacker needs at most from here on; the checker makes sure of it, too.
 #define main check_main
 #include "../src/check.cpp"
 #undef main
@@ -44,13 +45,14 @@ static int holes(int c, u64 s0, u64 s1, u64 o0, u64 o1) {
     }
     return must;
 }
+static int used = 0;                                         // black stones for the line that was replayed last, the five included
 static bool replay(const Line& line, size_t i, u64 a0, u64 a1, u64 d0, u64 d1, int must) {
     if (i == line.size()) return false;
     const int x = line[i];
     if (((a0 | d0) & mask0(x)) || ((a1 | d1) & mask1(x)) || (must != 255 && must != x)) return false;
     const u64 b0 = a0 | mask0(x), b1 = a1 | mask1(x);
     const int h = holes(x, b0, b1, d0, d1);
-    if (h >= 254) return h == 254;
+    if (h >= 254) { used = (int)i + 2; return h == 254; }
     const u64 e0 = d0 | mask0(h), e1 = d1 | mask1(h);
     const int mu = holes(h, e0, e1, b0, b1);
     return mu != 254 && replay(line, i + 1, b0, b1, e0, e1, mu);
@@ -90,7 +92,11 @@ static bool find(int depth, int& n, u64 a0, u64 a1, u64 d0, u64 d1, int must, co
 
 struct Exporter {
     Board b;                                                 // the same position for the certificate's strategy
-    std::unordered_set<std::string> won;
+    struct Won { int longest; uint8_t move, reply; int line; };
+    std::unordered_map<std::string, Won> won;                // position -> black stones that are enough, black's move, the reply that
+    std::vector<Line> series;                                // costs him the most, and the series of fours against it (-1: none)
+    int reply = 0, line = -1;                                // the reply and the series for the last call of answers
+    int longest = 0;                                         // the same for the last call of answers or visit
     std::vector<uint8_t> moves;
     static std::string key(u64 a0, u64 a1, u64 d0, u64 d1) { const u64 k[4] = {a0, a1, d0, d1}; return std::string((const char*)k, sizeof k); }
     int foursMove() {                                        // first move of a win by continuous fours
@@ -113,20 +119,21 @@ struct Exporter {
     // White to move in (b, d), which is on the board: every reply but those in `skip`, cell by cell; four: the only reply to a four
     bool answers(u64 b0, u64 b1, u64 d0, u64 d1, int four, std::vector<int> extra, const std::vector<int>& skip = {}) {
         List l; for (auto& w : wins) { int x, h; if (!blocked(w, d0, d1) && two(w.w0 & ~b0, w.w1 & ~b1, x, h)) l.push_back(w); }
-        bool some = false; std::vector<Line> lines;
+        bool some = false; std::vector<Line> lines; int most = 0, by = 0, with = -1;
+        auto count = [&](int n, int c, const Line* s) { if (n > most) { most = n; by = c; with = s ? (int)series.size() : -1; if (s) series.push_back(*s); } };
         for (int c = 0; c < NC; c++) {
             if (b.at[(size_t)c] >= 0 || (four != 255 && c != four) || std::find(skip.begin(), skip.end(), c) != skip.end()) continue;
             some = true;
             const u64 e0 = d0 | mask0(c), e1 = d1 | mask1(c);
-            if (won.count(key(b0, b1, e0, e1))) continue;
+            if (auto it = won.find(key(b0, b1, e0, e1)); it != won.end()) { count(it->second.longest, c, nullptr); continue; }
             const int mu = holes(c, e0, e1, b0, b1);
             if (mu == 254) return stop("White gets two fours");
             size_t i = 0;
             while (i < lines.size() && !replay(lines[i], 0, b0, b1, e0, e1, mu)) i++;
-            if (i < lines.size()) { std::rotate(lines.begin(), lines.begin() + (long)i, lines.begin() + (long)i + 1); continue; }
+            if (i < lines.size()) { count(used, c, &lines[i]); std::rotate(lines.begin(), lines.begin() + (long)i, lines.begin() + (long)i + 1); continue; }
             Line line; int n = BUDGET;
             if (find(40, n, b0, b1, e0, e1, mu, l, line) && replay(line, 0, b0, b1, e0, e1, mu)) {
-                lines.insert(lines.begin(), line); if ((int)lines.size() > KEEP) lines.pop_back();
+                count(used, c, &line); lines.insert(lines.begin(), line); if ((int)lines.size() > KEEP) lines.pop_back();
                 continue;
             }
             b.put(c, 1);
@@ -139,7 +146,9 @@ struct Exporter {
             const bool ok = visit(b0, b1, e0, e1, mu, x);
             b.del(c, 1);
             if (!ok) return false;
+            count(longest, c, nullptr);
         }
+        longest = most; reply = by; line = with;
         return some || stop("the board is full");
     }
     bool visit(u64 a0, u64 a1, u64 d0, u64 d1, int must, std::vector<int> extra) {
@@ -153,13 +162,15 @@ struct Exporter {
         int four = 255; bool five = false;
         for (auto& w : through[(size_t)m]) if (!blocked(w, d0, d1)) five |= !((w.w0 & ~b0) | (w.w1 & ~b1));
         four = holes(m, b0, b1, d0, d1);
+        longest = reply = 0; line = -1;
+        if (!five && four == 254) longest = 1;
         if (!five && four != 254) {
             b.put(m, 0);
             const bool ok = answers(b0, b1, d0, d1, four, extra);
             b.del(m, 0);
             if (!ok) return false;
         }
-        won.insert(key(a0, a1, d0, d1));
+        ++longest; won[key(a0, a1, d0, d1)] = {longest, (uint8_t)m, (uint8_t)reply, line};
         return true;
     }
 };
@@ -192,6 +203,29 @@ int main(int argc, char** argv) {
     const bool defToMove = (n & 1) ^ white;
     if (!(defToMove ? e.answers(a[0], a[1], d[0], d[1], 255, {}, skip) : e.visit(a[0], a[1], d[0], d[1], 255, {}))) return 1;
     std::ofstream(argv[2], std::ios::binary).write((const char*)e.moves.data(), (std::streamsize)e.moves.size());
-    if (defToMove) { std::string f = argv[2]; std::ofstream(f.substr(0, f.rfind('.')) + ".left_out") << except << "\n"; }
-    std::printf("%s%s: %zu lines -> %zu moves\n", start.c_str(), except.empty() ? "" : (" (without the replies " + except + ")").c_str(), count, e.moves.size());
+    std::string f = argv[2]; f = f.substr(0, f.rfind('.')); std::ofstream(f + ".stones") << e.longest << "\n";
+    if (defToMove) std::ofstream(f + ".left_out") << except << "\n";
+    std::printf("%s%s: %zu lines -> %zu moves, at most %d more stones\n", start.c_str(), except.empty() ? "" : (" (without the replies " + except + ")").c_str(), count, e.moves.size(), e.longest);
+    // the longest game: the defender always gives the reply that costs the attacker the most stones
+    std::string game = start;
+    auto put = [&](int c, u64* side) { game += std::string(" ") + (char)('a' + c % N) + std::to_string(c / N + 1); side[0] |= mask0(c); side[1] |= mask1(c); };
+    auto finish = [&](int x) {                               // two fours at once: the defender stops one, the attacker completes the other
+        std::vector<int> ends;
+        for (auto& w : through[(size_t)x]) if (int z; !blocked(w, d[0], d[1]) && (z = one(w.w0 & ~a[0], w.w1 & ~a[1])) != 255 && std::find(ends.begin(), ends.end(), z) == ends.end()) ends.push_back(z);
+        put(ends.at(0), d); put(ends.at(1), a);
+    };
+    auto defend = [&](int r, int s) {                        // false: a series of fours has ended the game
+        put(r, d);
+        if (s < 0) return true;
+        for (int x : e.series[(size_t)s]) { put(x, a); const int h = holes(x, a[0], a[1], d[0], d[1]); if (h == 254) { finish(x); break; } put(h, d); }
+        return false;
+    };
+    for (bool on = !defToMove || defend(e.reply, e.line); on; ) {
+        const auto w = e.won.at(Exporter::key(a[0], a[1], d[0], d[1])); put(w.move, a);
+        bool five = false; for (auto& v : through[(size_t)w.move]) five |= !((v.w0 & ~a[0]) | (v.w1 & ~a[1]));
+        if (five) break;
+        if (holes(w.move, a[0], a[1], d[0], d[1]) == 254) { finish(w.move); break; }
+        on = defend(w.reply, w.line);
+    }
+    std::printf("the longest game:%s\n", game.c_str());
 }

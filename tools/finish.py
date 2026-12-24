@@ -7,7 +7,8 @@ For every reply (of each pair of mirrored ones only the one in the columns a to 
                       (if there is no win in the known books it looks for one, for --seconds, and leaves a .part if it finds none);
   2. build/check      checks every line of the certificate;
   3. tools/check.py   checks lines picked at random (it is slow; --sample 0 leaves it out);
-  4. build/export     writes the list of moves for the Coq checker (formal/export.cpp; this step only if it is there).
+  4. build/export     writes the list of moves for the Coq checker (formal/export.cpp; this step only if it is there), and
+                      how many more stones the winner needs at most.
 The results are kept in <folder>/table.json, one entry for each reply; the same command goes on where it stopped.
 """
 import argparse, glob, json, os, re, subprocess, sys, threading, time
@@ -51,9 +52,9 @@ def finish(r):
         if code: return r, "check.py: " + out.strip()
         note(r, python=a.sample, python_seconds=t)
     if os.path.exists(f"{a.build}/export") and not have.get("moves"):
-        code, out, t = run(f"{a.build}/export", path("cert"), path("moves")); m = re.search(r"-> (\d+) moves", out)
+        code, out, t = run(f"{a.build}/export", path("cert"), path("moves")); m = re.search(r"-> (\d+) moves, at most (\d+) more stones", out)
         if code or not m: return r, "export: " + out.strip()
-        note(r, moves=int(m[1]), export_seconds=t)
+        note(r, moves=int(m[1]), stones=int(m[2]), export_seconds=t)
     return r, None
 
 t0 = time.time(); bad = 0

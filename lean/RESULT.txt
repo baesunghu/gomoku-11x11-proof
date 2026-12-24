@@ -87,20 +87,22 @@ Lean. 26 minutes, 50 minutes of processor time.
 
 3. MORE CHECKS
 
+   Axioms.lean                          accepted: it counts the axioms of point 2 and fails if there is any other
    Examples.lean                        accepted: the small examples of what the definitions mean
    python3 refuse.py a1                 six spoiled copies of the list for a1 refused, the correct one accepted
    lake env leanchecker Gomoku Lists Main Examples
                                         accepted: Lean's kernel has gone over all compiled files of this project once more
 
-   (Examples.lean, refuse.py and the three lines for Examples in lakefile.toml have been added after the run.)
+   (Axioms.lean, Examples.lean, refuse.py and the lines for the first two in lakefile.toml have been added after the run.)
 
 SHA-256 of the files (the lists of moves are ../formal/moves/f5-*.xz; their sums stand in ../formal/RESULT.txt):
 308d80190d303c5d7328097021c77e8adfd8d787c6d3fdfd7637081fa9c64ac0  Gomoku.lean
 e82b0b18502c8e2903fc13057d2728ee7c9a587c8527984eb8643707083ae622  Main.lean
+be8b06391da940b3cb04d2413cf71ec087435f2a18bd629a836e92f5e8e7d470  Axioms.lean
 9361956851bce11de6e17ad7354fd77f7cf88617cc374b44bc819d46a1933806  Examples.lean
 d5cc232c772f62d4a401e0e8116e349f2fa9a8177cb0258114451f3d1f436091  lists.py
 4e265deb23dcefc7045ce30787de78ebc3489ceca4598f1cccd89112f796386e  refuse.py
-9225ccb3563a525b431ae9fa0d9b253e61d3e049feab04e17d8fbcb2cee111f2  lakefile.toml
+aff203b49da3691b43110153edec14e3dda097faa030fc6a6713c07fe9b36abc  lakefile.toml
 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
 a5594f573ae5bf2edbda1398784982ef95bb9a461988fe3adcde269bef875c08  Gomoku/Board.lean
 13f77afd680fc6da7f0dea8239253dcec68918b82f5f303b6099ec1e97d410d4  Gomoku/Cells.lean

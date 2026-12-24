@@ -1,109 +1,124 @@
-Coq run of 24 December 2026. The Coq Proof Assistant 8.18.0, OCaml 4.14.1, Linux x86-64, up to 4 runs in parallel.
+Complete check of 24 December 2026, Linux x86-64, up to 4 runs in parallel:
 
-1. THE LISTS OF 1.f5. Every line: Coq accepted build/Won_f5_<reply>.v, the theorem that Black can force a win after 1.f5
-   and this reply. White has 120 replies; those in the columns g to k are mirror images of the ones below.
+   B. The Rocq Prover, version 9.3.1, compiled with OCaml 5.5.2 (package of Nixpkgs)
 
-   1.f5 a1   accepted,   162 s of processor time, 435 MB
-   1.f5 a2   accepted,   165 s of processor time, 436 MB
-   1.f5 a3   accepted,   148 s of processor time, 438 MB
-   1.f5 a4   accepted,   147 s of processor time, 440 MB
-   1.f5 a5   accepted,   178 s of processor time, 440 MB
-   1.f5 a6   accepted,   157 s of processor time, 440 MB
-   1.f5 a7   accepted,   155 s of processor time, 440 MB
-   1.f5 a8   accepted,   143 s of processor time, 437 MB
-   1.f5 a9   accepted,   138 s of processor time, 437 MB
-   1.f5 a10  accepted,   147 s of processor time, 433 MB
-   1.f5 a11  accepted,   148 s of processor time, 435 MB
-   1.f5 b1   accepted,   150 s of processor time, 436 MB
-   1.f5 b2   accepted,   139 s of processor time, 435 MB
-   1.f5 b3   accepted,   149 s of processor time, 436 MB
-   1.f5 b4   accepted,   228 s of processor time, 445 MB
-   1.f5 b5   accepted,   165 s of processor time, 439 MB
-   1.f5 b6   accepted,   138 s of processor time, 439 MB
-   1.f5 b7   accepted,   166 s of processor time, 442 MB
-   1.f5 b8   accepted,   147 s of processor time, 437 MB
-   1.f5 b9   accepted,   139 s of processor time, 437 MB
-   1.f5 b10  accepted,   151 s of processor time, 435 MB
-   1.f5 b11  accepted,   164 s of processor time, 435 MB
-   1.f5 c1   accepted,   131 s of processor time, 435 MB
-   1.f5 c2   accepted,   133 s of processor time, 435 MB
-   1.f5 c3   accepted,   140 s of processor time, 438 MB
-   1.f5 c4   accepted,   141 s of processor time, 440 MB
-   1.f5 c5   accepted,   138 s of processor time, 440 MB
-   1.f5 c6   accepted,   212 s of processor time, 445 MB
-   1.f5 c7   accepted,   134 s of processor time, 438 MB
-   1.f5 c8   accepted,   177 s of processor time, 442 MB
-   1.f5 c9   accepted,   152 s of processor time, 436 MB
-   1.f5 c10  accepted,   147 s of processor time, 437 MB
-   1.f5 c11  accepted,   150 s of processor time, 434 MB
-   1.f5 d1   accepted,   138 s of processor time, 437 MB
-   1.f5 d2   accepted,   145 s of processor time, 438 MB
-   1.f5 d3   accepted,   171 s of processor time, 442 MB
-   1.f5 d4   accepted,   279 s of processor time, 451 MB
-   1.f5 d5   accepted,   256 s of processor time, 448 MB
-   1.f5 d6   accepted,   195 s of processor time, 446 MB
-   1.f5 d7   accepted,   172 s of processor time, 446 MB
-   1.f5 d8   accepted,   212 s of processor time, 446 MB
-   1.f5 d9   accepted,   178 s of processor time, 442 MB
-   1.f5 d10  accepted,   135 s of processor time, 436 MB
-   1.f5 d11  accepted,   174 s of processor time, 439 MB
-   1.f5 e1   accepted,   148 s of processor time, 438 MB
-   1.f5 e2   accepted,   160 s of processor time, 442 MB
-   1.f5 e3   accepted,   230 s of processor time, 445 MB
-   1.f5 e4   accepted,  1233 s of processor time, 569 MB
-   1.f5 e5   accepted,  1099 s of processor time, 565 MB
-   1.f5 e6   accepted,   502 s of processor time, 484 MB
-   1.f5 e7   accepted,   313 s of processor time, 457 MB
-   1.f5 e8   accepted,   215 s of processor time, 444 MB
-   1.f5 e9   accepted,   157 s of processor time, 442 MB
-   1.f5 e10  accepted,   147 s of processor time, 441 MB
-   1.f5 e11  accepted,   158 s of processor time, 440 MB
-   1.f5 f1   accepted,   151 s of processor time, 438 MB
-   1.f5 f2   accepted,   159 s of processor time, 439 MB
-   1.f5 f3   accepted,   229 s of processor time, 446 MB
-   1.f5 f4   accepted,  2221 s of processor time, 695 MB
-   1.f5 f6   accepted,  1326 s of processor time, 588 MB
-   1.f5 f7   accepted,   315 s of processor time, 455 MB
-   1.f5 f8   accepted,   150 s of processor time, 441 MB
-   1.f5 f9   accepted,   177 s of processor time, 443 MB
-   1.f5 f10  accepted,   137 s of processor time, 439 MB
-   1.f5 f11  accepted,   161 s of processor time, 439 MB
+The same check with Coq 8.18 is still running (A). It has accepted the version of these files without the number of stones
+completely: see this file in commit baa83fd.
 
-   Together: 65 lists, 4.6 hours of processor time.
+1. THE LISTS OF 1.f5. Every line: build/Won_f5_<reply>.v was accepted, the theorem that Black can force five in a row after
+   1.f5 and this reply with at most this number of further stones. White has 120 replies; those in the columns g to k are
+   mirror images of the ones below. The times are processor time.
+
+   reply   stones     A        B
+   a1        24    ...       142 s
+   a2        24    ...       166 s
+   a3        22    ...       189 s
+   a4        25    ...       227 s
+   a5        25    ...       179 s
+   a6        29    ...       204 s
+   a7        25    ...       199 s
+   a8        25    ...       197 s
+   a9        30    ...       147 s
+   a10       22    ...       151 s
+   a11       26    ...       170 s
+   b1        23    ...       149 s
+   b2        23    ...       178 s
+   b3        24    ...       163 s
+   b4        25    ...       212 s
+   b5        24    ...       173 s
+   b6        25    ...       174 s
+   b7        27    ...       235 s
+   b8        24    ...       150 s
+   b9        26    ...       192 s
+   b10       26    ...       168 s
+   b11       22    ...       136 s
+   c1        28    ...       161 s
+   c2        24    ...       156 s
+   c3        24    ...       172 s
+   c4        24    ...       215 s
+   c5        28    ...       222 s
+   c6        26    ...       236 s
+   c7        26    ...       184 s
+   c8        23    ...       209 s
+   c9        25    ...       164 s
+   c10       24    ...       160 s
+   c11       25    ...       139 s
+   d1        23    ...       196 s
+   d2        25    ...       187 s
+   d3        27    ...       193 s
+   d4        29    ...       237 s
+   d5        26    ...       262 s
+   d6        26    ...       209 s
+   d7        27    ...       230 s
+   d8        28    ...       235 s
+   d9        29    ...       256 s
+   d10       28    ...       166 s
+   d11       24    ...       191 s
+   e1        26    ...       191 s
+   e2        24    ...       190 s
+   e3        28    ...       226 s
+   e4        32    ...      1007 s
+   e5        31    ...      1063 s
+   e6        30    ...       441 s
+   e7        25    ...       256 s
+   e8        25    ...       228 s
+   e9        28    ...       203 s
+   e10       25    ...       205 s
+   e11       23    ...       199 s
+   f1        24    ...       204 s
+   f2        27    ...       178 s
+   f3        26    ...       237 s
+   f4        38    ...      2227 s
+   f6        32    ...      1244 s
+   f7        28    ...       263 s
+   f8        25    ...       232 s
+   f9        25    ...       202 s
+   f10       22    ...       183 s
+   f11       23    ...       220 s
+
+   Together: 65 lists, B 4.9 hours.
 
 2. Main.v: accepted. The theorems:
 
+   first_player_wins_within : wins_within 39 empty_board
+   four_winning_first_moves f r : In f [(4, 5); (5, 4); (5, 6); (6, 5)] -> legal (after [f]) r ->
+                                  wins_within 38 (after [f; r])
    first_player_wins : black_wins empty_board
    first_player_has_a_winning_strategy : exists s, winning_strategy s empty_board
    second_player_cannot_hold : ~ holds White empty_board
 
-   They assume only the primitive integers and arrays of the Coq library (Print Assumptions):
-  PArray.array PArray.default PArray.default_set PArray.get PArray.get_make PArray.get_out_of_bounds
-  PArray.get_set_other PArray.get_set_same PArray.length PArray.length_set PArray.make PArray.set PrimInt63.add
-  PrimInt63.eqb PrimInt63.int PrimInt63.land PrimInt63.leb PrimInt63.lor PrimInt63.lsl PrimInt63.lsr PrimInt63.ltb
-  PrimInt63.lxor PrimInt63.mul PrimInt63.sub PrimInt63.tail0 Uint63.add_spec Uint63.eqb_correct Uint63.eqb_refl
-  Uint63.land_spec Uint63.leb_spec Uint63.lor_spec Uint63.lsl_spec Uint63.lsr_spec Uint63.ltb_spec Uint63.lxor_spec
-  Uint63.of_to_Z Uint63.sub_spec
+   They assume only the primitive integers and arrays of the Coq library (Print Assumptions, version B):
+   ArrayAxioms.default_set ArrayAxioms.get_make ArrayAxioms.get_out_of_bounds ArrayAxioms.get_set_other
+   ArrayAxioms.get_set_same ArrayAxioms.length_set PrimArray.array PrimArray.default PrimArray.get PrimArray.length
+   PrimArray.make PrimArray.set PrimInt63.add PrimInt63.eqb PrimInt63.int PrimInt63.land PrimInt63.leb PrimInt63.lor
+   PrimInt63.lsl PrimInt63.lsr PrimInt63.ltb PrimInt63.lxor PrimInt63.mul PrimInt63.sub PrimInt63.tail0
+   Uint63Axioms.add_spec Uint63Axioms.eqb_correct Uint63Axioms.eqb_refl Uint63Axioms.land_spec Uint63Axioms.leb_spec
+   Uint63Axioms.lor_spec Uint63Axioms.lsl_spec Uint63Axioms.lsr_spec Uint63Axioms.ltb_spec Uint63Axioms.lxor_spec
+   Uint63Axioms.of_to_Z Uint63Axioms.sub_spec
 
-3. THE LISTS OF 1.f6 (the centre as first move). They were accepted in an earlier run of the same day with the files of commit
-   d9c0bee of baesunghu/omok-ai, where the theorems that are now in Centre.v stood in Main.v; see proof/formal/RESULT.txt in
-   that commit. The check with the present files has not been completed yet.
+3. THE LISTS OF 1.f6 (the centre as first move) are not part of this. Coq 8.18 accepted them earlier on the same
+   day with the files of commit d9c0bee of baesunghu/omok-ai, where the theorems that are now in Centre.v stood in Main.v;
+   see proof/formal/RESULT.txt in that commit. The check with the present files has not been completed.
 
-4. coqchk, the separate small checker that comes with Coq, has checked the compiled files Game, Value, Symmetry, Bits,
-   Checker and Position once more, together with everything they use from the Coq library: accepted. It lists no axioms but the
-   properties of the primitive integers and arrays, nothing relies on type-in-type, unsafe (co)fixpoints or assumed positivity.
-   (coqchk has no fast evaluation, so it is not used for the lists of moves.)
+4. rocqchk, the separate small checker that comes with version 9.3.1, has checked the compiled files Game, Value,
+   Symmetry, Bits, Checker and Position once more, with everything they use from the library: accepted. It lists no axioms
+   but the properties of the primitive integers and arrays; nothing relies on type-in-type, unsafe (co)fixpoints or
+   assumed positivity. (It has no fast evaluation, so it is not used for the lists of moves.)
+   rocqchk also names four types of the library (eq, eq_dep, eq_true, null) whose indices do not count for their universe level;
+   that is the ordinary rule of Coq, not an assumption of this proof.
 
 SHA-256 of the files that were checked:
-fc000a1e2ab3c422b2727000018f5d072b9b2551b43cdfb38f746e054068bc81  Game.v
+29f0c50a6620f643c6c18f4b65d6350e1b9f5a7ac47f665eb7d6f4f5ab62c3a1  Game.v
 7e1263280a8ba319b336c6eb30e24145c6c83a3163f04573692e52981f061699  Value.v
-147752c1a6de78e2bd7aef2598c5805c7aa483600e40982e991309c7dc60e4f7  Examples.v
+f40470e066173af2da2126dbc49b71666dc838b85a650bd69bcc5be8fb65af6a  Examples.v
 83a49b546ae3ebf59e1b4b06a21b4230536e663afc9efbb3ff41a5f939578e15  Bits.v
-999d7e7cfca8d8c518ae5c48c86a92afcb3a3177b87ad0a99000e4551de23894  Symmetry.v
-9a017595f140aaf417c95c2c9a2796a5609b9bc628016bd192ba95212a7914eb  Checker.v
-7029ee59900e16739399ab945c77e4023577d56b5a56d26da32799d208806c52  Position.v
-aaaeac710fe7343d32703e027fce2272782132bd9c6a252f5f098b1406c66a08  Main.v
-862a67b1a67319f085574d9b977c87bc2313bbb53c35435c2567ef4fbd44c85b  moves.py
+2e006ac6ca9f9e9f815442dc844936da8bd1bee05c9d58697d2752d91dd18c65  Symmetry.v
+fd34d303e6d4d22ae89275949143ee94985eeaa58bbe7617cdc96da128b176b8  Checker.v
+bbc4ec6bc83f9160e1430656d253e9452b02fb95b44e347507b87777b75062b3  Position.v
+ff2dfa9c3482a99d4e5d4094c0c9bf9d8c861a4d1d70b9f115a1f5afdaa8a6fa  Main.v
+5f8985f23ab47523437777f4612e03c6d6b15fd78b005b051d3f0e6448e3ee82  moves.py
+6579c1d6ef0a2e94a9984f043489b74c9e88d2329bb6519feecaf34dc7ad521d  moves/left_out.txt
+15bd0657ee4554fabbf77096cba094911a4dcf15d49465df180ba137626536c5  moves/stones.txt
 7ef73d4c361ef3da83ddb87773dff0dd83efaca9c37919bcf6fce95c2289394f  moves/f5-a1.xz
 835f27fca8d32825514cd9bd9cddb24f4216389cca9e4405eb602df038bd3f10  moves/f5-a2.xz
 478eb7eca7ad69f5bd9a5c3a13b227916169f3c08880f91749533fbce12b3ca7  moves/f5-a3.xz
@@ -169,3 +184,26 @@ f5bb24137e57fd6151dee8542ea9d07ffaa50e8a4821b57fe96ce5da7fe5c8ad  moves/f5-f4.xz
 9e07bb0e65003842a8175035ad7a0d2c1d579a8552a80d7a8f2d63e8d61ac7d5  moves/f5-f9.xz
 1afffabdbb038342da9101b8a8d28def918cd222aea851535649ddc714f1842f  moves/f5-f10.xz
 b95d7b3c974f13f05ef4c403c2d8b8a0ee2a2291fcff2fa7b0767839aa88a483  moves/f5-f11.xz
+
+SHA-256 of the files for 1.f6:
+ee12875070f151eae40abe02a190d9d29fdeeb79dd71b157b51da83c345feb9e  moves/f6-a1.xz
+a86359de67ea84c2c905a9bed9fae1c8841fccb6194d1d0644346b35653600d7  moves/f6-b1.xz
+f68fc6e7037b1483c860b3e7edf9edd6d88922253fb99f553fdc620488282ae3  moves/f6-b2.xz
+17c3189ef0ddea5d3c9893130a3053bb11aabbf31ef9651d533811e0f644872f  moves/f6-c1.xz
+17c25d797389cd69834231eb6113901db7648143a4074f3ebcbdc32f36696a09  moves/f6-c2.xz
+9d56ab8719caab6d8e324beba49f3ad90c1d039ad55aecf89a67a985e89c319b  moves/f6-c3.xz
+f812b20d8a532fe7a1f8310d322063c14eecdffab631497a2e90b1e5cb96d3f2  moves/f6-d1.xz
+e81b9677b92b1ab0259e00a19514430f12b360a09813a03e6adfbcf456a52069  moves/f6-d2.xz
+bdab4684e7d4dd6f3b179a2f39e68dc7dc8e8ea8dd6caa70cc5759c22e44fd85  moves/f6-d3.xz
+4e97e9facb7d5e74d5d3a0ababfe0af4c22b010fa743973786fa4a58ede89f48  moves/f6-d4.xz
+848ebe30eb6fd2bd931e5dfbb6125fa9b6d272cdbd18b6bc12f7629458ec035d  moves/f6-e1.xz
+a1cc96a8f6070682b7cba440d30eb8208d988cf6769beb5cd1529c7321b73cda  moves/f6-e2.xz
+ade292681d8d0af01007a7d0f732f319e6ee1c82696a927693721ce0f639e270  moves/f6-e3.xz
+af1cd553fa9e6ff0b93cdaa0676fddded16f2ee1019589ac4512a3b78aa80da3  moves/f6-e4.xz
+c64dab315fd69b1520e1ffe5ee726328e54f32107abcdf893e49562d2ead0923  moves/f6-e5-g5.xz
+4e327cfc022ae8fdff1bdfa475f5a52d072b4d5baadaea3ac62a3dda98dd2d32  moves/f6-f1.xz
+8d67ecc533520a1bdf00299776f6eb7b6ec911c8841fe0d967262e8218ba8bcb  moves/f6-f2.xz
+945b15849eccc72b48cb2039468ad3d9edec1ddad84b441dba50b315b3fbd669  moves/f6-f3.xz
+c94751fe2dd461a53512b3a7363e77504d52caf3e688ceeaa5b44643a1f634ab  moves/f6-f4.xz
+a2196bd80c6b5b791c444f29b4093db42ffd5446be26480d29de65de0955a795  moves/f6-f7-g5.xz
+aae25bcd492bca94629189e7b826b4f868114ce1e44763fb9c16c11fb2e8f4d3  Centre.v

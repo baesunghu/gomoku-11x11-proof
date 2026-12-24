@@ -47,6 +47,17 @@ Inductive black_wins (b : board) : Prop :=
     (forall r, legal (place b c Black) r -> black_wins (place (place b c Black) r White)) ->
     black_wins b.
 
+(* The same with a limit: Black, to move on board b, can force five in a row with at most n more stones of his own. *)
+Fixpoint wins_within (n : nat) (b : board) : Prop :=
+  match n with
+  | O => False
+  | S n => exists c, legal b c /\
+      (five (place b c Black) Black \/
+       (exists r, legal (place b c Black) r) /\
+       forall r, legal (place b c Black) r ->
+         ~ five (place (place b c Black) r White) White /\ wins_within n (place (place b c Black) r White))
+  end.
+
 (* ---------- the same with an explicit strategy ---------- *)
 (* A strategy tells Black's next move from the replies White has made so far (oldest first). *)
 Definition strategy := list cell -> cell.
@@ -113,6 +124,29 @@ Proof.
     + apply (IH r R'). apply place_ext. auto.
 Qed.
 
+(* ---------- winning within a number of moves ---------- *)
+Lemma within_wins n : forall b, wins_within n b -> black_wins b.
+Proof.
+  induction n as [| n IH]; intros b W; [destruct W |]. destruct W as (c & L & [F | [R W]]).
+  - now apply wins_now with c.
+  - apply wins_later with c; [exact L | exact R | |]; intros r H; destruct (W r H) as [N K]; [exact N | exact (IH _ K)].
+Qed.
+Lemma within_ext n : forall b b', (forall c, b c = b' c) -> wins_within n b -> wins_within n b'.
+Proof.
+  induction n as [| n IH]; intros b b' E W; [destruct W |]. destruct W as (c & L & W). pose proof (place_ext b b' c Black E) as E1.
+  exists c. split; [now apply (legal_ext b) |]. destruct W as [F | [[r0 R0] W]]; [left; now apply (five_ext (place b c Black)) | right].
+  split; [exists r0; now apply (legal_ext (place b c Black)) |]. intros r R.
+  destruct (W r (legal_ext _ _ _ (fun d => eq_sym (E1 d)) R)) as [N K]. pose proof (place_ext _ _ r White E1) as E2. split.
+  - intros F. apply N. apply (five_ext (place (place b' c Black) r White)); [intros d; now rewrite E2 | exact F].
+  - exact (IH _ _ E2 K).
+Qed.
+Lemma within_more n : forall m b, (n <= m)%nat -> wins_within n b -> wins_within m b.
+Proof.
+  induction n as [| n IH]; intros m b M W; [destruct W |]. destruct m as [| m]; [lia |]. destruct W as (c & L & W).
+  exists c. split; [exact L |]. destruct W as [F | [R W]]; [now left | right]. split; [exact R |].
+  intros r H. destruct (W r H) as [N K]. split; [exact N | apply (IH m); [lia | exact K]].
+Qed.
+
 (* ---------- from the definition by moves to an explicit strategy ---------- *)
 (* finite choice: one strategy for each of the finitely many cells *)
 Lemma choose (P : cell -> strategy -> Prop) (l : list cell) :
@@ -145,6 +179,19 @@ Lemma legal_dec b c : {legal b c} + {~ legal b c}.
 Proof.
   unfold legal. destruct (on_board_dec c); [| right; tauto]. destruct (b c); [right; intros []; congruence | left; auto].
 Defined.
+
+(* A forced win is a win within some number of moves, because White has only finitely many replies. *)
+Lemma wins_within_some b : black_wins b -> exists n, wins_within n b.
+Proof.
+  induction 1 as [b c L F | b c L R N W IH]; [exists 1%nat, c; auto |].
+  assert (K : forall l, exists n, forall r, In r l -> legal (place b c Black) r -> wins_within n (place (place b c Black) r White)).
+  { induction l as [| a l [n Hn]]; [exists O; intros r [] |]. destruct (legal_dec (place b c Black) a) as [A | A].
+    - destruct (IH a A) as [m Hm]. exists (Nat.max m n). intros r [<- | I] H; [apply (within_more m); [lia | exact Hm] |].
+      apply (within_more n); [lia | now apply Hn].
+    - exists n. intros r [<- | I] H; [contradiction | now apply Hn]. }
+  destruct (K all_cells) as [n Hn]. exists (S n), c. split; [exact L | right]. split; [exact R |].
+  intros r H. split; [now apply N | apply Hn; [now apply all_cells_spec, H | exact H]].
+Qed.
 
 (* If Black can force a win, he has a winning strategy. (Value.v has the other direction.) *)
 Theorem black_wins_strategy b : black_wins b -> exists s, winning_strategy s b.
