@@ -1,6 +1,6 @@
 # 11×11 오목은 먼저 두는 흑이 반드시 이긴다
 
-[![proof](https://github.com/baesunghu/gomoku-11x11-proof/actions/workflows/proof.yml/badge.svg)](https://github.com/baesunghu/gomoku-11x11-proof/actions/workflows/proof.yml)
+[![proof](https://github.com/baesunghu/gomoku-11x11-proof/actions/workflows/proof.yml/badge.svg)](https://github.com/baesunghu/gomoku-11x11-proof/actions/workflows/proof.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25616510.svg)](https://doi.org/10.5281/zenodo.25616510)
 
 [English](docs/REPORT.en.md) · [보고서](docs/REPORT.md) · [정의 읽는 법](formal/GAME.md) · [질문과 답](docs/QA.md) · [남은 문제](NEXT.md)
 
@@ -150,6 +150,14 @@ build/prove11 --guide net/guide11.net --seconds 600 --threads 4 --book my.book -
 ## 어디서 왔나
 
 이 증명은 오목 AI 프로젝트 [omok-ai](https://github.com/baesunghu/omok-ai)에서 시작해 저장소를 따로 냈다. 그때까지의 커밋도 함께 옮겼고, 커밋마다 원래 커밋이 적혀 있다. 누가 무엇을 했는지는 [보고서 8절](docs/REPORT.md#8-누가-무엇을-했나)에 있다.
+
+## 인용하기
+
+[Zenodo](https://doi.org/10.5281/zenodo.25616510)에 DOI와 함께 보관되어 있다. GitHub 화면 오른쪽의 "Cite this repository"에서 여러 형식으로 복사할 수 있다.
+
+> Bae, S. (2026). *Black wins 11×11 freestyle Gomoku: a machine-checked proof in Coq and Lean* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25616511
+
+모든 판을 가리키는 번호는 [10.5281/zenodo.25616510](https://doi.org/10.5281/zenodo.25616510)이고, 위의 번호는 v1.0.0만 가리킨다.
 
 ## 라이선스
 

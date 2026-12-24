@@ -128,6 +128,10 @@ For other boards:
 
 The draw on 8×8 carries over to all smaller boards ([m,n,k-game](https://en.wikipedia.org/wiki/M,n,k-game), [Czifra et al., 2021](https://arxiv.org/abs/2107.05363)). Together with it the theorem says that the smallest square board on which Black wins is 9×9, 10×10 or 11×11.
 
+## How to cite
+
+Bae, S. (2026). *Black wins 11×11 freestyle Gomoku: a machine-checked proof in Coq and Lean*. Zenodo. [doi:10.5281/zenodo.25616510](https://doi.org/10.5281/zenodo.25616510) (all versions; version 1.0.0 is [10.5281/zenodo.25616511](https://doi.org/10.5281/zenodo.25616511)).
+
 ## Who did what
 
 The question, the decision to concentrate on 11×11 and the demand for a rigorous check come from the owner of this repository, as part of an earlier [Gomoku AI project](https://github.com/baesunghu/omok-ai). The programs, the Coq and Lean proofs and this text were written by an AI, Claude Code, in December 2026.
