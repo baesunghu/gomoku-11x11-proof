@@ -2,7 +2,7 @@
 
 [![proof](https://github.com/baesunghu/gomoku-11x11-proof/actions/workflows/proof.yml/badge.svg)](https://github.com/baesunghu/gomoku-11x11-proof/actions/workflows/proof.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25616510.svg)](https://doi.org/10.5281/zenodo.25616510)
 
-[English](docs/REPORT.en.md) · [보고서](docs/REPORT.md) · [정의 읽는 법](formal/GAME.md) · [질문과 답](docs/QA.md) · [남은 문제](NEXT.md)
+[English](docs/REPORT.en.md) · [보고서](docs/REPORT.md) · [논문(AI가 쓴 초안, 영어)](docs/paper-draft.pdf) · [정의 읽는 법](formal/GAME.md) · [질문과 답](docs/QA.md) · [남은 문제](NEXT.md)
 
 > **정리.** 11×11 자유룰 오목의 빈 판에서, 먼저 두는 흑에게는 백이 어떻게 두어도 이기는 전략이 있다. 흑은 자기 돌을 많아야 39개 쓰고, 늦어도 77번째 수에 이긴다.
 
@@ -26,7 +26,7 @@ theorem first_player_wins_within : WinsWithin 39 empty            -- Lean
 - **새로운 것은 증명이다.** 흑이 이긴다는 말 자체는 중국 오목 애호가들 사이에 적어도 2016년부터 있었다. 누구나 다시 확인할 수 있는 증명은 찾지 못했다([보고서 7절](docs/REPORT.md#7-이미-알려진-것과-새로운-것)).
 - **이 분야의 연구자가 아직 검토하지 않았다.** 틀린 곳이나 먼저 나온 증명을 안다면 [이슈](https://github.com/baesunghu/gomoku-11x11-proof/issues)로 알려 주면 고맙겠다.
 
-*In English:* on the 11×11 board the player who moves first can force a win in freestyle Gomoku. This repository contains the complete strategy and two separate machine-checked proofs, one in Coq and one in Lean 4. See the [report in English](docs/REPORT.en.md).
+*In English:* on the 11×11 board the player who moves first can force a win in freestyle Gomoku. This repository contains the complete strategy and two separate machine-checked proofs, one in Coq and one in Lean 4. See the [report in English](docs/REPORT.en.md). There is also a [draft of a paper](docs/paper-draft.pdf); it was written by an AI (Claude Code), and the author has not revised it yet.
 
 ## 직접 확인하기
 
@@ -139,7 +139,7 @@ build/prove11 --guide net/guide11.net --seconds 600 --threads 4 --book my.book -
 | `formal/` | 세 번째 채점기: 채점기가 옳다는 것 자체를 Coq로 증명했다 |
 | `lean/` | 네 번째 채점기: 규칙의 정의부터 증명까지 Lean으로 처음부터 다시 썼다 |
 | `web/page/index.html` | 증명된 흑과 직접 두어 보는 페이지. 두 번 눌러 열면 된다. `web/`의 나머지는 이 페이지를 만드는 도구다 |
-| `docs/` | [보고서](docs/REPORT.md), [영어판](docs/REPORT.en.md), [질문과 답](docs/QA.md), [정중앙에서 시작하면](docs/CENTRE.md), [실행 기록의 원본](docs/logs/README.md) |
+| `docs/` | [보고서](docs/REPORT.md), [영어판](docs/REPORT.en.md), [논문 초안](docs/paper-draft.pdf)(영어. AI가 썼고, 저자가 아직 확인하고 고쳐 쓰지 않았다), [질문과 답](docs/QA.md), [정중앙에서 시작하면](docs/CENTRE.md), [실행 기록의 원본](docs/logs/README.md) |
 | `net/` | 학습된 표와 신경망 |
 | `books/11x11/f5/f5-*.book` | **11×11 필승 증명의 수첩.** 첫 수 f5 다음 백의 응수마다 하나씩 65개다 |
 | `books/11x11/f6-*.book` | 첫 수 f6에서 채점기를 통과한 증명의 수첩 |

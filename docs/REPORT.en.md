@@ -2,6 +2,7 @@
 
 Status: 24 December 2026. This is the short English version of the [Korean report](REPORT.md).
 All programs, books, Coq files and Lean files are in [this repository](..).
+There is also a longer [draft of a paper](paper-draft.pdf). It was written by an AI (Claude Code), and the author has not revised it yet.
 
 **On the 11×11 board the player who moves first can force a win in freestyle Gomoku.** The winning first move we found is not the centre f6 but a cell next to it, f5. Black chooses the first move, so one winning first move is enough; whether the centre wins as well is a separate question and still open. Black needs at most 39 stones, so the game is over by move 77.
 
