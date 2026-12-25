@@ -1,0 +1,782 @@
+{
+ "a1 guide": {
+  "won": true,
+  "seconds": 8.4,
+  "jobs": 4616,
+  "work": 18.2
+ },
+ "b1 guide": {
+  "won": true,
+  "seconds": 10.6,
+  "jobs": 7239,
+  "work": 22.0
+ },
+ "c1 guide": {
+  "won": true,
+  "seconds": 16.8,
+  "jobs": 10402,
+  "work": 38.5
+ },
+ "d1 guide": {
+  "won": true,
+  "seconds": 13.2,
+  "jobs": 8459,
+  "work": 29.8
+ },
+ "b1 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 483974,
+  "work": 1429.8
+ },
+ "a1 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 697114,
+  "work": 1390.2
+ },
+ "c1 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 680723,
+  "work": 1386.1
+ },
+ "f1 guide": {
+  "won": true,
+  "seconds": 3.5,
+  "jobs": 3213,
+  "work": 7.4
+ },
+ "e1 guide": {
+  "won": true,
+  "seconds": 15.0,
+  "jobs": 10626,
+  "work": 41.7
+ },
+ "a2 guide": {
+  "won": true,
+  "seconds": 13.7,
+  "jobs": 10128,
+  "work": 44.3
+ },
+ "d1 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 531821,
+  "work": 1424.4
+ },
+ "b2 guide": {
+  "won": true,
+  "seconds": 8.2,
+  "jobs": 6666,
+  "work": 17.9
+ },
+ "e1 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 436337,
+  "work": 1450.2
+ },
+ "c2 guide": {
+  "won": true,
+  "seconds": 11.0,
+  "jobs": 8423,
+  "work": 26.3
+ },
+ "f1 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 793344,
+  "work": 1491.7
+ },
+ "d2 guide": {
+  "won": true,
+  "seconds": 13.3,
+  "jobs": 8669,
+  "work": 33.2
+ },
+ "a2 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 383100,
+  "work": 1418.3
+ },
+ "e2 guide": {
+  "won": true,
+  "seconds": 15.4,
+  "jobs": 6935,
+  "work": 35.1
+ },
+ "b2 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 873975,
+  "work": 1458.9
+ },
+ "f2 guide": {
+  "won": true,
+  "seconds": 4.0,
+  "jobs": 3354,
+  "work": 8.3
+ },
+ "c2 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 754574,
+  "work": 1418.3
+ },
+ "a3 guide": {
+  "won": true,
+  "seconds": 11.9,
+  "jobs": 11976,
+  "work": 46.9
+ },
+ "d2 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 469522,
+  "work": 1423.9
+ },
+ "b3 guide": {
+  "won": true,
+  "seconds": 13.5,
+  "jobs": 8841,
+  "work": 30.1
+ },
+ "e2 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 725394,
+  "work": 1414.2
+ },
+ "c3 guide": {
+  "won": true,
+  "seconds": 2.7,
+  "jobs": 2517,
+  "work": 11.0
+ },
+ "f2 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 382910,
+  "work": 1466.1
+ },
+ "d3 guide": {
+  "won": true,
+  "seconds": 7.2,
+  "jobs": 8031,
+  "work": 28.4
+ },
+ "a3 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 483771,
+  "work": 1642.6
+ },
+ "b3 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 497166,
+  "work": 1597.2
+ },
+ "c3 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 541785,
+  "work": 1667.9
+ },
+ "e3 guide": {
+  "won": true,
+  "seconds": 31.3,
+  "jobs": 14090,
+  "work": 78.8
+ },
+ "d3 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 1212239,
+  "work": 1540.8
+ },
+ "f3 guide": {
+  "won": true,
+  "seconds": 17.2,
+  "jobs": 7574,
+  "work": 40.3
+ },
+ "a4 guide": {
+  "won": true,
+  "seconds": 16.2,
+  "jobs": 10369,
+  "work": 36.3
+ },
+ "b4 guide": {
+  "won": true,
+  "seconds": 22.8,
+  "jobs": 13537,
+  "work": 54.4
+ },
+ "e3 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 726327,
+  "work": 1528.1
+ },
+ "f3 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 462605,
+  "work": 1599.5
+ },
+ "c4 guide": {
+  "won": true,
+  "seconds": 20.4,
+  "jobs": 10802,
+  "work": 48.5
+ },
+ "a4 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 1467299,
+  "work": 1408.7
+ },
+ "b4 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 943573,
+  "work": 1506.0
+ },
+ "d4 guide": {
+  "won": true,
+  "seconds": 43.2,
+  "jobs": 21333,
+  "work": 101.9
+ },
+ "c4 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 893676,
+  "work": 1388.2
+ },
+ "d4 no guide": {
+  "won": false,
+  "seconds": 600.0,
+  "jobs": 940037,
+  "work": 1396.7
+ },
+ "e4 guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 35423,
+  "work": 230.4
+ },
+ "f4 guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 31313,
+  "work": 240.9
+ },
+ "e4 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 125768,
+  "work": 227.3
+ },
+ "f4 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 68578,
+  "work": 248.2
+ },
+ "a5 guide": {
+  "won": true,
+  "seconds": 10.3,
+  "jobs": 8181,
+  "work": 26.5
+ },
+ "c5 guide": {
+  "won": true,
+  "seconds": 10.4,
+  "jobs": 5151,
+  "work": 23.2
+ },
+ "b5 guide": {
+  "won": true,
+  "seconds": 20.7,
+  "jobs": 12300,
+  "work": 49.9
+ },
+ "d5 guide": {
+  "won": true,
+  "seconds": 59.2,
+  "jobs": 21381,
+  "work": 124.8
+ },
+ "b5 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 115912,
+  "work": 266.5
+ },
+ "a5 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 90109,
+  "work": 256.2
+ },
+ "c5 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 103241,
+  "work": 243.4
+ },
+ "a6 guide": {
+  "won": true,
+  "seconds": 2.4,
+  "jobs": 3425,
+  "work": 6.4
+ },
+ "d5 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 516985,
+  "work": 215.9
+ },
+ "b6 guide": {
+  "won": true,
+  "seconds": 14.2,
+  "jobs": 10095,
+  "work": 41.4
+ },
+ "e5 guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 40207,
+  "work": 283.0
+ },
+ "e5 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 90808,
+  "work": 302.0
+ },
+ "c6 guide": {
+  "won": true,
+  "seconds": 9.3,
+  "jobs": 5108,
+  "work": 23.7
+ },
+ "a6 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 532326,
+  "work": 244.9
+ },
+ "d6 guide": {
+  "won": true,
+  "seconds": 30.8,
+  "jobs": 18528,
+  "work": 94.7
+ },
+ "b6 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 512230,
+  "work": 314.1
+ },
+ "c6 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 314621,
+  "work": 344.7
+ },
+ "d6 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 515164,
+  "work": 317.9
+ },
+ "e6 guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 47634,
+  "work": 357.4
+ },
+ "a7 guide": {
+  "won": true,
+  "seconds": 16.4,
+  "jobs": 11095,
+  "work": 50.8
+ },
+ "e6 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 122906,
+  "work": 302.9
+ },
+ "b7 guide": {
+  "won": true,
+  "seconds": 9.7,
+  "jobs": 7502,
+  "work": 20.4
+ },
+ "f6 guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 42438,
+  "work": 303.6
+ },
+ "c7 guide": {
+  "won": true,
+  "seconds": 8.9,
+  "jobs": 5732,
+  "work": 28.3
+ },
+ "f6 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 161865,
+  "work": 325.5
+ },
+ "d7 guide": {
+  "won": true,
+  "seconds": 29.5,
+  "jobs": 21667,
+  "work": 89.6
+ },
+ "a7 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 238773,
+  "work": 322.0
+ },
+ "b7 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 482049,
+  "work": 312.6
+ },
+ "c7 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 158043,
+  "work": 368.1
+ },
+ "e7 guide": {
+  "won": true,
+  "seconds": 89.2,
+  "jobs": 50359,
+  "work": 277.5
+ },
+ "d7 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 625039,
+  "work": 300.2
+ },
+ "a8 guide": {
+  "won": true,
+  "seconds": 10.7,
+  "jobs": 8571,
+  "work": 31.3
+ },
+ "f7 guide": {
+  "won": true,
+  "seconds": 76.6,
+  "jobs": 45645,
+  "work": 237.0
+ },
+ "b8 guide": {
+  "won": true,
+  "seconds": 13.7,
+  "jobs": 10771,
+  "work": 42.1
+ },
+ "e7 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 441970,
+  "work": 338.3
+ },
+ "c8 guide": {
+  "won": true,
+  "seconds": 9.6,
+  "jobs": 6328,
+  "work": 28.6
+ },
+ "f7 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 158043,
+  "work": 371.1
+ },
+ "d8 guide": {
+  "won": true,
+  "seconds": 5.4,
+  "jobs": 3462,
+  "work": 16.2
+ },
+ "a8 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 135657,
+  "work": 342.1
+ },
+ "b8 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 540159,
+  "work": 266.5
+ },
+ "e8 guide": {
+  "won": true,
+  "seconds": 42.2,
+  "jobs": 23771,
+  "work": 119.5
+ },
+ "f8 guide": {
+  "won": true,
+  "seconds": 4.9,
+  "jobs": 4608,
+  "work": 13.3
+ },
+ "c8 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 645583,
+  "work": 267.9
+ },
+ "a9 guide": {
+  "won": true,
+  "seconds": 9.4,
+  "jobs": 8219,
+  "work": 28.1
+ },
+ "d8 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 474033,
+  "work": 284.5
+ },
+ "b9 guide": {
+  "won": true,
+  "seconds": 10.0,
+  "jobs": 8317,
+  "work": 29.1
+ },
+ "e8 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 417620,
+  "work": 346.0
+ },
+ "c9 guide": {
+  "won": true,
+  "seconds": 6.3,
+  "jobs": 4535,
+  "work": 20.1
+ },
+ "f8 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 175295,
+  "work": 378.3
+ },
+ "a9 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 149442,
+  "work": 378.6
+ },
+ "d9 guide": {
+  "won": true,
+  "seconds": 14.6,
+  "jobs": 9016,
+  "work": 41.8
+ },
+ "e9 guide": {
+  "won": true,
+  "seconds": 11.0,
+  "jobs": 8337,
+  "work": 34.3
+ },
+ "b9 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 174325,
+  "work": 385.5
+ },
+ "f9 guide": {
+  "won": true,
+  "seconds": 12.9,
+  "jobs": 9397,
+  "work": 41.0
+ },
+ "c9 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 145757,
+  "work": 359.2
+ },
+ "a10 guide": {
+  "won": true,
+  "seconds": 11.0,
+  "jobs": 9121,
+  "work": 31.1
+ },
+ "d9 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 496426,
+  "work": 270.7
+ },
+ "b10 guide": {
+  "won": true,
+  "seconds": 6.0,
+  "jobs": 3136,
+  "work": 14.4
+ },
+ "e9 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 524841,
+  "work": 301.8
+ },
+ "c10 guide": {
+  "won": true,
+  "seconds": 25.3,
+  "jobs": 12213,
+  "work": 49.9
+ },
+ "f9 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 143787,
+  "work": 324.6
+ },
+ "d10 guide": {
+  "won": true,
+  "seconds": 13.7,
+  "jobs": 12534,
+  "work": 41.1
+ },
+ "a10 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 135627,
+  "work": 371.8
+ },
+ "b10 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 365181,
+  "work": 335.1
+ },
+ "e10 guide": {
+  "won": true,
+  "seconds": 21.6,
+  "jobs": 15957,
+  "work": 67.8
+ },
+ "f10 guide": {
+  "won": true,
+  "seconds": 3.2,
+  "jobs": 3651,
+  "work": 8.9
+ },
+ "c10 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 478935,
+  "work": 288.3
+ },
+ "a11 guide": {
+  "won": true,
+  "seconds": 4.3,
+  "jobs": 3019,
+  "work": 13.8
+ },
+ "d10 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 134647,
+  "work": 335.2
+ },
+ "b11 guide": {
+  "won": true,
+  "seconds": 11.3,
+  "jobs": 10392,
+  "work": 35.7
+ },
+ "e10 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 135675,
+  "work": 372.5
+ },
+ "f10 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 170154,
+  "work": 367.6
+ },
+ "c11 guide": {
+  "won": true,
+  "seconds": 18.6,
+  "jobs": 14415,
+  "work": 57.7
+ },
+ "d11 guide": {
+  "won": true,
+  "seconds": 16.4,
+  "jobs": 12174,
+  "work": 51.0
+ },
+ "a11 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 434350,
+  "work": 340.0
+ },
+ "e11 guide": {
+  "won": true,
+  "seconds": 17.9,
+  "jobs": 15417,
+  "work": 54.7
+ },
+ "b11 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 332322,
+  "work": 345.6
+ },
+ "f11 guide": {
+  "won": true,
+  "seconds": 3.9,
+  "jobs": 4239,
+  "work": 12.1
+ },
+ "c11 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 152977,
+  "work": 395.8
+ },
+ "d11 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 154676,
+  "work": 399.6
+ },
+ "e11 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 280951,
+  "work": 379.3
+ },
+ "f11 no guide": {
+  "won": false,
+  "seconds": 120.0,
+  "jobs": 266693,
+  "work": 385.9
+ }
+}

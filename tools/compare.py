@@ -1,10 +1,14 @@
 """How much does the guide network help? The same positions, from scratch, with and without it.
 
     python tools/compare.py result.json [--positions 20] [--seconds 600] [--jobs 4] f5
+    python tools/compare.py other.json --net build/untrained.net --against result.json ... f5       (see untrained.cpp)
 
 Takes a random choice of replies to the given moves (always the same one) and lets the prover solve each of them alone, without
 any book, in one thread: once with the guide network and once with the hand-written estimates that it replaced. The time depends
 on the computer; the work (positions looked at in the threat search) does not. The same command goes on where it stopped.
+The file holds for each run: won, seconds, jobs (positions evaluated by the search over quiet moves) and work (in millions).
+With finished results it only prints the summary; wins that took longer than --seconds count as unsolved there. --against
+compares the work with that of the runs with the guide in another file of results.
 """
 import argparse, json, os, random, re, subprocess, threading
 from concurrent.futures import ThreadPoolExecutor
@@ -13,7 +17,7 @@ from statistics import median
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("result"); ap.add_argument("moves", nargs="+"); ap.add_argument("--positions", type=int, default=20)
 ap.add_argument("--seconds", type=float, default=600); ap.add_argument("--jobs", type=int, default=os.cpu_count())
-ap.add_argument("--build", default="build"); ap.add_argument("--net", default="net/threat.net"); ap.add_argument("--guide", default="net/guide11.net")
+ap.add_argument("--against", default=""); ap.add_argument("--build", default="build"); ap.add_argument("--net", default="net/threat.net"); ap.add_argument("--guide", default="net/guide11.net")
 a = ap.parse_args(); N = 11
 cell = lambda m: (int(m[1:]) - 1, ord(m[0]) - 97)
 stones = [cell(m) for m in a.moves]; mirrored = all(2 * q == N - 1 for _, q in stones)      # then the columns g to k are mirror images
@@ -35,10 +39,10 @@ def solve(job):
 with ThreadPoolExecutor(a.jobs) as pool: list(pool.map(solve, [(r, way) for r in replies for way in ways]))
 
 print(f"\n{len(replies)} replies to {' '.join(a.moves)}, one thread, at most {a.seconds:.0f} s each")
+base = json.load(open(a.against)) if a.against else done
+won = lambda x: x["won"] and x["seconds"] <= a.seconds
 for way in ways:
     x = [done[f"{r} {way}"] for r in replies]
-    print(f"{way:9s} solved {sum(i['won'] for i in x):3d} of {len(x)}; median {median(i['seconds'] for i in x):6.1f} s, {median(i['work'] for i in x):7.1f} million positions (unsolved ones count with what they used)")
-both = [r for r in replies if all(done[f"{r} {way}"]["won"] for way in ways)]
-if both:
-    f = sorted(done[f"{r} no guide"]["work"] / max(done[f"{r} guide"]["work"], 0.1) for r in both)
-    print(f"solved both ways: {len(both)}; work without the guide divided by work with it: median {median(f):.1f}, from {f[0]:.1f} to {f[-1]:.1f}")
+    print(f"{way:9s} solved {sum(map(won, x)):3d} of {len(x)}; median {median(min(i['seconds'], a.seconds) for i in x):6.1f} s", end="")
+    f = sorted(i["work"] / max(j["work"], 0.1) for i, j in zip(x, (base[f"{r} guide"] for r in replies)) if won(i) and won(j))
+    print(f"; work relative to the guide{' in ' + a.against if a.against else ''}, {len(f)} replies solved by both: median {median(f):.1f}, from {f[0]:.1f} to {f[-1]:.1f}" if f and (a.against or way != "guide") else "")

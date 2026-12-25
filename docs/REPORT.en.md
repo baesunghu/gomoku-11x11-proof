@@ -9,7 +9,7 @@ All programs, books, Coq files and Lean files are in [this repository](..).
 
 The proof covers all 120 replies of White, 65 up to the mirror symmetry of the position after f5. It has been checked by four programs. Two of them are written and proven correct inside a proof assistant, one in Coq and one in Lean 4. It has not been reviewed by anyone in the field yet. If you know of an earlier proof or find a mistake, please [open an issue](https://github.com/baesunghu/gomoku-11x11-proof/issues).
 
-![Black's first move f5, and his answer to each reply of White](images/11x11_f5.svg)
+![Black's first move f5, and the answer to each reply of White](images/11x11_f5.svg)
 
 The black stone is the first move. The label of every other cell is Black's answer if White replies there.
 
@@ -33,11 +33,11 @@ The first three are proven a second time, from new definitions, in Lean 4 ([`lea
 theorem first_player_wins_within : WinsWithin 39 empty
 ```
 
-The first says that Black can force five in a row with at most 39 stones of his own. We did not try to make this number small. The second and the third say in two ways that Black can force a win, by moves and by an explicit strategy; [`Value.v`](../formal/Value.v) proves that the two definitions agree. The fourth says that White cannot even force a draw. By symmetry e6, g6 and f7 are winning first moves as well (`four_winning_first_moves` in the same file).
+The first says that Black can force five in a row with at most 39 black stones. We did not try to make this number small. The second and the third say in two ways that Black can force a win, by moves and by an explicit strategy; [`Value.v`](../formal/Value.v) proves that the two definitions agree. The fourth says that White cannot even force a draw. By symmetry e6, g6 and f7 are winning first moves as well (`four_winning_first_moves` in the same file).
 
 The rules are freestyle: five **or more** in a row win, there are no forbidden moves, and a full board is a draw. No opening restriction is used.
 
-**Larger boards, if White only defends.** Suppose that five in a row of White do not count, so that White can only try to stop Black. For this game the theorem carries over to every board that contains an 11×11 square, finite or not: Black makes five in a row with at most 39 stones (`five_on_larger_boards` in [`Larger.v`](../formal/Larger.v) and [`Larger.lean`](../lean/Larger.lean)). He plays inside the square, and when White plays outside of it he pretends that White has taken an empty cell of the square. In ordinary Gomoku this argument fails, because the stones outside can help White to a five or a four of his own. So the theorem says nothing about ordinary Gomoku on 12×12 or 14×14. The argument is well known ([Czifra et al., 2021](https://arxiv.org/abs/2107.05363) use it to go from 15×15 to the endless board); here it starts from 11×11.
+**Larger boards, if White only defends.** Suppose that five in a row of White do not count, so that White can only try to stop Black. For this game the theorem carries over to every board that contains an 11×11 square, finite or not: Black makes five in a row with at most 39 stones (`five_on_larger_boards` in [`Larger.v`](../formal/Larger.v) and [`Larger.lean`](../lean/Larger.lean)). Black plays inside the square and pretends, whenever White plays outside of it, that White has taken an empty cell of the square. In ordinary Gomoku this argument fails, because the stones outside can help White to a five or a four. So the theorem says nothing about ordinary Gomoku on 12×12 or 14×14. The argument is well known ([Czifra et al., 2021](https://arxiv.org/abs/2107.05363) use it to go from 15×15 to the endless board); here it starts from 11×11.
 
 ## What has to be trusted
 
@@ -52,7 +52,7 @@ The three complete checks (Coq 8.18, Rocq 9.3.1 and Lean 4) have also been run o
 
 Two mistakes were found and repaired on the way, and both are worth knowing. The C++ checker once read "all replies except these" too generously (the 65 certificates of this result have no exceptions). And the first definition of "winning strategy" would have counted a strategy that fills the board, which is a draw; the definition by moves was right. No proof assistant can find a mistake of the second kind. That is why `Game.v` should be read by people; [`Examples.v`](../formal/Examples.v) shows on small examples what its definitions say.
 
-We have tested the definitions in two more ways. With another size of the board and another length of the row they describe other games, and the answers are the known ones: Black cannot force a win in tic-tac-toe, and he can with three in a row on a 4×4 board ([`SmallBoards.v`](../formal/SmallBoards.v), [`SmallBoards.lean`](../lean/SmallBoards.lean)). The definition of five in a row agrees with a few lines of Python on 460 boards. It also agrees with the 65 games against a strong engine (see below), which we have replayed inside Coq and Lean: every move is legal, and only the last one makes five in a row (`tests/test_rules.py`).
+We have tested the definitions in two more ways. With another size of the board and another length of the row they describe other games, and the answers are the known ones: Black cannot force a win in tic-tac-toe, but can with three in a row on a 4×4 board ([`SmallBoards.v`](../formal/SmallBoards.v), [`SmallBoards.lean`](../lean/SmallBoards.lean)). The definition of five in a row agrees with a few lines of Python on 460 boards. It also agrees with the 65 games against a strong engine (see below), which we have replayed inside Coq and Lean: every move is legal, and only the last one makes five in a row (`tests/test_rules.py`).
 
 ## How the proof was found
 
@@ -60,6 +60,7 @@ We have tested the definitions in two more ways. With another size of the board 
 - **Quiet moves.** A second proof-number search over all other moves of Black. A small network, trained only on positions that the prover had solved itself, predicts how expensive each branch will be.
 - **Two levels for the hard positions.** The strong open-source engine [Rapfi](https://github.com/dhbloo/rapfi) names candidate moves and gives scores, and the prover decides. This is job-level proof-number search in the sense of Wu et al. (2010).
 - **The right first move.** We began with the centre and got stuck after White's two contact replies. A best-first minimax search over engine scores, run on all first moves for half an hour, gave 269 points to f5, at most 80 to any other move and 18 to the centre (0 is an even game). The proof for f5 then took about 50 minutes on four processor cores.
+- **What the learning is worth.** We let the prover alone, without the engine and without any known positions, search each of the 65 replies on one core for at most two minutes (`tools/compare.py`). With the learned tables (they order the threats) and the network it solves 60; the median time is 3.1 seconds. Without the network it solves 46, with 3.6 times the work on those that it solves (median). With untrained tables and the network it solves 60 with 5.5 times the work, and with neither it solves none. The 60 are the replies that do not touch the stone on f5. The five that touch it stay unsolved even after ten minutes; for these the engine was needed.
 
 What is stored is small: 24,000 quiet moves in 65 files. Everything else is found again by the threat search when the certificate is rebuilt.
 
@@ -97,7 +98,7 @@ Black follows the certificates and White always gives the reply that costs Black
 
 ## Against a strong engine
 
-We let the engine Rapfi play White, with two seconds for each move, one game for each of the 65 first replies. Black played only what the certificates say (`tools/duel.py`). He won all 65 games, after 21 to 47 moves ([the games](rapfi_games.txt)). This adds nothing to the proof, but it shows that the rules of the proof are those of a program that other people have written.
+We let the engine Rapfi play White, with two seconds for each move, one game for each of the 65 first replies. Black played only what the certificates say (`tools/duel.py`). Black won all 65 games, after 21 to 47 moves ([the games](rapfi_games.txt)). This adds nothing to the proof, but it shows that the rules of the proof are those of a program that other people have written.
 
 ## The centre as first move
 
@@ -105,7 +106,7 @@ This is what we know about 1.f6 ([`Centre.v`](../formal/Centre.v); Coq accepted 
 
 - If White's first stone does not touch the centre stone (112 of 120 cells), Black wins.
 - If it does, Black plays g5, and every reply but one, e7, loses.
-- That leaves two positions with four stones, f6 e5 g5 e7 and f6 f7 g5 e7 (Black to move). Both look like draws to the engine: along the best line for both sides the score sinks to zero. In 28 games that the engine played against itself from there, Black won only one, although he had ten times as much time (2 s against 0.2 s a move). From proven positions he won all 28 under the same conditions. This is evidence, not proof. It agrees with what the Chinese players say about the centre.
+- That leaves two positions with four stones, f6 e5 g5 e7 and f6 f7 g5 e7 (Black to move). Both look like draws to the engine: along the best line for both sides the score sinks to 2 and 4 points, where 0 is an even game. In 28 games that the engine played against itself from there, Black won only one, although Black had ten times as much time (2 s against 0.2 s a move). From proven positions Black won all 28 under the same conditions. This is evidence, not proof. It agrees with what the Chinese players say about the centre.
 
 ## What was known
 

@@ -38,7 +38,7 @@ def score(s):                                     # points for the side to move;
 
 
 class Engine:
-    def __init__(self, folder, board, memory=512): self.folder, self.board, self.memory, self.p = folder, board, memory, None
+    def __init__(self, folder, board, memory=512): self.folder, self.board, self.memory, self.p = os.path.abspath(folder), board, memory, None
     def send(self, s): self.p.stdin.write((s + "\n").encode()); self.p.stdin.flush()
     def line(self):
         l = self.p.stdout.readline()
