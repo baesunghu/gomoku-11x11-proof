@@ -175,6 +175,7 @@ struct Exporter {
     }
 };
 
+#ifndef NO_EXPORT                                            // count.cpp uses the functions above
 int main(int argc, char** argv) {
     if (argc < 3) { std::printf("export <file.cert> <out.moves> [moves...]\n"); return 2; }
     std::ifstream in(argv[1], std::ios::binary);
@@ -229,3 +230,4 @@ int main(int argc, char** argv) {
     }
     std::printf("the longest game:%s\n", game.c_str());
 }
+#endif
