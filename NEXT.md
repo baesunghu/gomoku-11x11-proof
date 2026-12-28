@@ -13,7 +13,7 @@
 | Python 채점기 `tools/check.py` | 증명서마다 무작위로 뽑은 200줄이 통과 |
 | Coq `formal/Main.v` | `first_player_wins_within : wins_within 39 empty_board`. Coq 8.18과 Rocq 9.3.1에서 전부 확인했다. 기록은 `formal/RESULT.txt` |
 | Lean `lean/Main.lean` | `first_player_wins_within : WinsWithin 39 empty`. Lean 4.35에서 전부 확인했다. 기록은 `lean/RESULT.txt` |
-| 첫 수 f6(정중앙) | 백의 응수 20가지 가운데 18가지는 흑 필승. 나머지는 국면 두 개(f6 e5 g5 e7, f6 f7 g5 e7)가 **아직 모름**. `formal/Centre.v` |
+| 첫 수 f6(정중앙) | 백의 응수 20가지 가운데 18가지는 흑 필승. 나머지는 국면 두 개(f6 e5 g5 e7, f6 f7 g5 e7)가 **아직 모름**. `formal/Centre.v`. 12월 28일에 두 시간씩 더 탐색했지만 못 풀었다([기록](docs/CENTRE.md#12월-28일에-두-시간-더-파-보았다)) |
 
 ## 2. 먼저 할 일
 
@@ -49,7 +49,7 @@ python3 tools/compass.py state/pos1 --engine rapfi --jobs 4 --minutes 60 f6 e5 g
 증명하기. `--compass`를 붙이면 나침반이 찾은 좋은 수부터 본다:
 
 ```bash
-python3 tools/deep.py state/pos1 --batch build/batch11 --net net/threat.net --guide net/guide11.net --engine rapfi --engine-time 0.5 --compass state/pos1.json --known "books/11x11/open/pool.book" --jobs 4 --hours 8 f6 e5 g5 e7
+python3 tools/deep.py state/pos1 --batch build/batch11 --net net/threat.net --guide net/guide11.net --engine rapfi --engine-time 0.5 --compass state/pos1.json --known "books/11x11/open/*.book" --jobs 4 --hours 8 f6 e5 g5 e7
 ```
 
 마지막 줄이 `SOLVED`면 증명기가 이기는 길을 찾은 것이다. 찾은 것은 `state/pos1.book`에 있다.

@@ -1,0 +1,93 @@
+# build/prove11 --known books/11x11/open/pool.book --known books/11x11/open/centre-2026-12-28.book --cert x.cert <moves>, then build/check x.cert
+
+== f6 e5 g5 e7 g4 e4
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 2123 lines (51 quiet, 310 threat proofs, 0 gaps filled) in 0.2s
+VERIFIED: 2123 lines, 0 wrong; start position covered; 0.1s, 343903 fours nodes
+claim: 11x11 freestyle, f6 e5 g5 e7 g4 e4, black to move: black wins
+
+== f6 e5 g5 e7 g4 f7
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 13833 lines (95 quiet, 1071 threat proofs, 0 gaps filled) in 0.6s
+VERIFIED: 13833 lines, 0 wrong; start position covered; 0.7s, 2698807 fours nodes
+claim: 11x11 freestyle, f6 e5 g5 e7 g4 f7, black to move: black wins
+
+== f6 f7 g5 e7 g7 g6
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 2970 lines (29 quiet, 366 threat proofs, 0 gaps filled) in 0.2s
+VERIFIED: 2970 lines, 0 wrong; start position covered; 0.1s, 682336 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 g7 g6, black to move: black wins
+
+== f6 f7 g5 e7 g7 g8
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 235 lines (4 quiet, 32 threat proofs, 0 gaps filled) in 0.0s
+VERIFIED: 235 lines, 0 wrong; start position covered; 0.0s, 39312 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 g7 g8, black to move: black wins
+
+== f6 f7 g5 e7 g7 h6
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 74 lines (2 quiet, 7 threat proofs, 0 gaps filled) in 0.0s
+VERIFIED: 74 lines, 0 wrong; start position covered; 0.0s, 7270 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 g7 h6, black to move: black wins
+
+== f6 f7 g5 e7 g7 h8
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 50 lines (0 quiet, 1 threat proofs, 0 gaps filled) in 0.0s
+VERIFIED: 50 lines, 0 wrong; start position covered; 0.0s, 3926 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 g7 h8, black to move: black wins
+
+== f6 f7 g5 e7 h6 e5
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 7375 lines (66 quiet, 457 threat proofs, 0 gaps filled) in 0.4s
+VERIFIED: 7375 lines, 0 wrong; start position covered; 0.3s, 1323888 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 h6 e5, black to move: black wins
+
+# Replies that were in the books before the search (the saved tree does not list them), checked the same way
+
+== f6 e5 g5 e7 f4 f3
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 1479 lines (12 quiet, 195 threat proofs, 0 gaps filled) in 0.1s
+VERIFIED: 1479 lines, 0 wrong; start position covered; 0.1s, 397456 fours nodes
+claim: 11x11 freestyle, f6 e5 g5 e7 f4 f3, black to move: black wins
+
+== f6 f7 g5 e7 h6 g8
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 2376 lines (7 quiet, 185 threat proofs, 0 gaps filled) in 0.1s
+VERIFIED: 2376 lines, 0 wrong; start position covered; 0.1s, 477030 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 h6 g8, black to move: black wins
+
+== f6 f7 g5 e7 h6 e9
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 1767 lines (13 quiet, 234 threat proofs, 0 gaps filled) in 0.0s
+VERIFIED: 1767 lines, 0 wrong; start position covered; 0.1s, 411319 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 h6 e9, black to move: black wins
+
+== f6 f7 g5 e7 h6 e8
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 1927 lines (7 quiet, 202 threat proofs, 0 gaps filled) in 0.0s
+VERIFIED: 1927 lines, 0 wrong; start position covered; 0.1s, 377746 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 h6 e8, black to move: black wins
+
+== f6 f7 g5 e7 e5 h8
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 2088 lines (11 quiet, 221 threat proofs, 0 gaps filled) in 0.1s
+VERIFIED: 2088 lines, 0 wrong; start position covered; 0.1s, 448229 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 e5 h8, black to move: black wins
+
+== f6 f7 g5 e7 e5 d4
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 5895 lines (41 quiet, 584 threat proofs, 0 gaps filled) in 0.2s
+VERIFIED: 5895 lines, 0 wrong; start position covered; 0.3s, 1174164 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 e5 d4, black to move: black wins
+
+== f6 f7 g5 e7 e5 d5
+win found after 0.0s, 1 jobs, 0.0M work
+certificate: 1673 lines (11 quiet, 106 threat proofs, 0 gaps filled) in 0.0s
+VERIFIED: 1673 lines, 0 wrong; start position covered; 0.1s, 287264 fours nodes
+claim: 11x11 freestyle, f6 f7 g5 e7 e5 d5, black to move: black wins
+
+# With books/11x11/open/pool.book alone (as before the search), 10 seconds, --nocert
+f6 e5 g5 e7 g4 e4: time is up after 10.0s, 8906 jobs, 46.7M work
+f6 e5 g5 e7 g4 f7: time is up after 10.0s, 9493 jobs, 47.1M work
+f6 f7 g5 e7 h6 e5: time is up after 10.0s, 8263 jobs, 44.6M work
+f6 f7 g5 e7 g7 g6: win found after 1.8s, 1654 jobs, 8.4M work

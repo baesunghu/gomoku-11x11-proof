@@ -1,0 +1,31 @@
+position 4, tools/check.py: OK: all of 112 lines checked, 0 wrong, start position covered, 30s
+position 18, tools/check.py: OK: all of 57 lines checked, 0 wrong, start position covered, 4s
+position 45, tools/check.py: OK: all of 157 lines checked, 0 wrong, start position covered, 4s
+position 52, tools/check.py: OK: all of 129 lines checked, 0 wrong, start position covered, 7s
+position 58, tools/check.py: OK: all of 74 lines checked, 0 wrong, start position covered, 11s
+position 62, tools/check.py: OK: all of 54 lines checked, 0 wrong, start position covered, 1s
+position 129, tools/check.py: OK: all of 130 lines checked, 0 wrong, start position covered, 4s
+position 192, tools/check.py: OK: all of 55 lines checked, 0 wrong, start position covered, 3s
+position 209, tools/check.py: OK: 200 random of 395 lines checked, 0 wrong, start position covered, 22s
+position 241, tools/check.py: OK: 200 random of 232 lines checked, 0 wrong, start position covered, 17s
+position 275, tools/check.py: OK: 200 random of 273 lines checked, 0 wrong, start position covered, 61s
+position 429, tools/check.py: OK: all of 41 lines checked, 0 wrong, start position covered, 10s
+position 443, tools/check.py: OK: all of 75 lines checked, 0 wrong, start position covered, 4s
+position 468, tools/check.py: OK: all of 112 lines checked, 0 wrong, start position covered, 26s
+position 522, tools/check.py: OK: all of 72 lines checked, 0 wrong, start position covered, 3s
+position 545, tools/check.py: OK: all of 144 lines checked, 0 wrong, start position covered, 14s
+position 650, tools/check.py: OK: all of 33 lines checked, 0 wrong, start position covered, 8s
+position 777, tools/check.py: OK: 200 random of 415 lines checked, 0 wrong, start position covered, 16s
+position 780, tools/check.py: OK: all of 108 lines checked, 0 wrong, start position covered, 4s
+position 798, tools/check.py: OK: all of 6 lines checked, 0 wrong, start position covered, 0s
+position 886, tools/check.py: OK: all of 5 lines checked, 0 wrong, start position covered, 0s
+position 912, tools/check.py: OK: all of 15 lines checked, 0 wrong, start position covered, 0s
+position 920, tools/check.py: OK: all of 130 lines checked, 0 wrong, start position covered, 11s
+position 967, tools/check.py: OK: all of 23 lines checked, 0 wrong, start position covered, 1s
+position 999, tools/check.py: OK: all of 18 lines checked, 0 wrong, start position covered, 1s
+position 1014, tools/check.py: OK: all of 72 lines checked, 0 wrong, start position covered, 6s
+position 1108, tools/check.py: OK: 200 random of 609 lines checked, 0 wrong, start position covered, 26s
+position 1165, tools/check.py: OK: all of 114 lines checked, 0 wrong, start position covered, 13s
+position 1210, tools/check.py: OK: all of 14 lines checked, 0 wrong, start position covered, 2s
+position 1244, tools/check.py: OK: all of 31 lines checked, 0 wrong, start position covered, 4s
+1289 of 1289 positions VERIFIED by build/check, 30 of them also by tools/check.py; 125s

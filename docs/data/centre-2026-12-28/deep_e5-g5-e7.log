@@ -1,0 +1,344 @@
+== f6 e5 g5 e7: 35023 positions known, 1 nodes
+[1 min] 136 jobs, 35029 positions proven, 9 of 319 nodes won, guess 119737s  e6:119737s/4 open  g4:144920s/4 open  e8:153500s/4 open  e4:161907s/4 open  f8:166749s/5 open
+    after e6: f7:73083s(d6)  f4:18810s(f8)  h6:114s  d6:94s(f4)
+    time: engine, black 44%, engine, white 50%, prover, one position 6%, prover, best replies 0%
+[2 min] 195 jobs, 35035 positions proven, 14 of 443 nodes won, guess 130918s  d7:130918s/5 open  f7:133790s/4 open  e6:163879s/4 open  f8:166749s/5 open  g4:167080s/4 open  e8:175460s/4 open  e4:180378s/4 open
+    after d7: d6:34602s  f4:28385s  g6:23869s  e6:6923s  f8:6923s
+    time: engine, black 51%, engine, white 39%, prover, one position 9%, prover, best replies 1%
+[3 min] 338 jobs, 35051 positions proven, 14 of 736 nodes won, guess 203230s  g4:203230s/4 open  e4:210859s/4 open  e6:235669s/4 open  h6:237894s/5 open  f8:245430s/5 open  d7:251062s/5 open  e8:252449s/4 open
+    after g4: g6:156103s(h5)  e4:211s(e6)  f7:9s  f4:4s
+    time: engine, black 50%, engine, white 41%, prover, one position 8%, prover, best replies 0%
+[4 min] 473 jobs, 35060 positions proven, 25 of 1053 nodes won, guess 143746s  e8:143746s/4 open  e6:287711s/4 open  e4:290002s/4 open  g4:296536s/4 open  f8:296625s/5 open  h6:299640s/5 open  d7:302125s/5 open
+    after e8: g6:88799s(h7)  f7:17734s(d7)  f8:3058s  h6:979s
+    time: engine, black 48%, engine, white 43%, prover, one position 9%, prover, best replies 0%
+[5 min] 590 jobs, 35065 positions proven, 36 of 1332 nodes won, guess 134742s  e4:134742s/4 open  e8:327478s/4 open  e6:328025s/4 open  d7:330143s/5 open  f8:334352s/5 open  g4:347571s/4 open  h6:355225s/5 open
+    after e4: f4:97270s(g3)  g4:6024s(h6)  g6:306s  f7:44s
+    time: engine, black 46%, engine, white 44%, prover, one position 9%, prover, best replies 0%, prover, all replies 0%
+[6 min] 717 jobs, 35071 positions proven, 40 of 1625 nodes won, guess 360155s  g4:360155s/4 open  e4:361240s/4 open  f8:362341s/5 open  e8:362955s/4 open  d7:365808s/5 open  e6:374694s/4 open  h6:378030s/5 open
+    after g4: g6:276805s(h5)  e4:220s(e6)  f7:9s  f4:4s
+    time: engine, black 47%, engine, white 43%, prover, one position 9%, prover, best replies 0%, prover, all replies 0%
+[7 min] 815 jobs, 35091 positions proven, 45 of 1834 nodes won, guess 327496s  h6:327496s/5 open  e4:386169s/4 open  e6:388214s/4 open  f7:389923s/4 open  g4:391841s/4 open  e8:391865s/4 open  d7:410773s/5 open
+    after h6: e6:186233s(e4)  f4:64856s(f8)  f5:765s  f7:49s  g6:14s
+    time: engine, black 49%, engine, white 41%, prover, one position 10%, prover, best replies 0%, prover, all replies 0%
+[8 min] 956 jobs, 35092 positions proven, 51 of 2152 nodes won, guess 421221s  d7:421221s/5 open  e4:422850s/4 open  g4:423223s/4 open  e6:423398s/4 open  e8:424398s/4 open  f8:428107s/5 open  h6:429910s/5 open
+    after d7: d6:241559s(f4)  f4:44739s(d6)  g6:23869s  e6:6923s  f8:6923s
+    time: engine, black 48%, engine, white 42%, prover, one position 9%, prover, best replies 0%, prover, all replies 0%
+[9 min] 1066 jobs, 35093 positions proven, 54 of 2413 nodes won, guess 271075s  g4:271075s/4 open  e8:463259s/4 open  h6:464476s/5 open  e6:464740s/4 open  e4:466041s/4 open  d7:466890s/5 open  f8:469031s/5 open
+    after g4: g6:208443s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 48%, engine, white 43%, prover, one position 9%, prover, best replies 0%, prover, all replies 0%
+[10 min] 1066 jobs, 35093 positions proven, 54 of 2413 nodes won, guess 271075s  g4:271075s/4 open  e8:463259s/4 open  h6:464476s/5 open  e6:464740s/4 open  e4:466041s/4 open  d7:466890s/5 open  f8:469031s/5 open
+    after g4: g6:208443s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 48%, engine, white 43%, prover, one position 9%, prover, best replies 0%, prover, all replies 0%
+[11 min] 1066 jobs, 35093 positions proven, 54 of 2413 nodes won, guess 271075s  g4:271075s/4 open  e8:463259s/4 open  h6:464476s/5 open  e6:464740s/4 open  e4:466041s/4 open  d7:466890s/5 open  f8:469031s/5 open
+    after g4: g6:208443s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 48%, engine, white 43%, prover, one position 9%, prover, best replies 0%, prover, all replies 0%
+[12 min] 1066 jobs, 35093 positions proven, 54 of 2413 nodes won, guess 271075s  g4:271075s/4 open  e8:463259s/4 open  h6:464476s/5 open  e6:464740s/4 open  e4:466041s/4 open  d7:466890s/5 open  f8:469031s/5 open
+    after g4: g6:208443s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 48%, engine, white 43%, prover, one position 9%, prover, best replies 0%, prover, all replies 0%
+[13 min] 1202 jobs, 35098 positions proven, 56 of 2726 nodes won, guess 494114s  h6:494114s/5 open  f8:494203s/5 open  e4:495904s/4 open  e6:497986s/4 open  d7:503227s/5 open  e8:507650s/4 open  g4:512603s/4 open
+    after h6: e6:314400s(e4)  f4:64856s(e4)  f5:765s  f7:49s  g6:14s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[14 min] 1323 jobs, 35100 positions proven, 61 of 2993 nodes won, guess 521045s  e4:521045s/4 open  e8:521236s/4 open  e6:521600s/4 open  g4:527388s/4 open  f7:529683s/4 open  d6:534461s/4 open  f8:561149s/5 open
+    after e4: f4:394426s(g3)  g4:6024s(h6)  g6:306s  f7:44s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[15 min] 1441 jobs, 35104 positions proven, 66 of 3313 nodes won, guess 560176s  e6:560176s/4 open  g4:560210s/4 open  f8:561149s/5 open  e8:561730s/4 open  d6:570268s/4 open  e4:571514s/4 open  d7:572581s/5 open
+    after e6: f7:393930s(f4)  f4:36763s(f8)  h6:114s  d6:94s(f4)
+    time: engine, black 53%, engine, white 38%, prover, one position 9%, prover, best replies 0%, prover, all replies 0%
+[16 min] 1580 jobs, 35105 positions proven, 75 of 3650 nodes won, guess 586015s  f8:586015s/5 open  e6:586806s/4 open  g4:587064s/4 open  e4:587261s/4 open  d7:595199s/5 open  f7:597770s/4 open  e8:597987s/4 open
+    after f8: f7:425345s(d7)  e8:16883s(e6)  f5:6588s  g8:1420s  e6:541s
+    time: engine, black 53%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[17 min] 1686 jobs, 35127 positions proven, 89 of 3891 nodes won, guess 429771s  g4:429771s/4 open  f8:593362s/5 open  d7:595199s/5 open  f7:597770s/4 open  e8:597987s/4 open  e4:598116s/4 open  e6:599030s/4 open
+    after g4: g6:330517s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[18 min] 1826 jobs, 35127 positions proven, 100 of 4140 nodes won, guess 607644s  e4:607644s/4 open  f7:609772s/4 open  e6:609953s/4 open  f8:610604s/5 open  e8:613893s/4 open  g4:618945s/4 open  d7:620799s/5 open
+    after e4: f4:441922s(g3)  g4:25142s(h6)  g6:306s  f7:44s
+    time: engine, black 53%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[19 min] 1936 jobs, 35176 positions proven, 102 of 4426 nodes won, guess 628896s  e6:628896s/4 open  f8:629237s/5 open  e8:629364s/4 open  e4:636278s/4 open  g4:638383s/4 open  d7:644837s/5 open  d6:644963s/4 open
+    after e6: f7:446792s(d7)  f4:36763s(f8)  h6:114s  d6:94s(f4)
+    time: engine, black 53%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[20 min] 2026 jobs, 35181 positions proven, 102 of 4648 nodes won, guess 352417s  e8:352417s/4 open  e6:630657s/4 open  f8:635229s/5 open  e4:636278s/4 open  g4:638383s/4 open  d7:644837s/5 open  h6:657714s/5 open
+    after e8: f7:205325s(h6)  g6:61724s(h4)  f8:3058s  h6:979s
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[21 min] 2172 jobs, 35191 positions proven, 113 of 4923 nodes won, guess 640232s  g4:640232s/4 open  e8:640337s/4 open  e4:641661s/4 open  f8:643631s/5 open  d7:644837s/5 open  e6:648551s/4 open  h6:657714s/5 open
+    after g4: g6:492410s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 53%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[22 min] 2312 jobs, 35192 positions proven, 115 of 5231 nodes won, guess 659004s  e8:659004s/4 open  f8:660452s/5 open  g4:665229s/4 open  e4:668139s/4 open  f7:669153s/4 open  e6:669962s/4 open  h6:678565s/5 open
+    after e8: g6:478473s(f8)  f7:24411s(d7)  f8:3058s  h6:979s
+    time: engine, black 52%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[23 min] 2455 jobs, 35194 positions proven, 115 of 5519 nodes won, guess 690325s  f8:690325s/5 open  e6:690768s/4 open  g4:692914s/4 open  e8:694044s/4 open  d6:694871s/4 open  e4:694987s/4 open  d7:704250s/5 open
+    after f8: f7:505584s(d7)  e8:16883s(e6)  f5:6588s  g8:1420s  e6:541s
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[24 min] 2604 jobs, 35195 positions proven, 119 of 5828 nodes won, guess 504897s  e8:504897s/4 open  g4:716432s/4 open  f7:716615s/4 open  e6:717042s/4 open  e4:718536s/4 open  f8:719250s/5 open  d7:729524s/5 open
+    after e8: g6:359930s(f8)  f7:24411s(d7)  f8:3058s  h6:979s
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[25 min] 2727 jobs, 35197 positions proven, 119 of 6113 nodes won, guess 738560s  g4:738560s/4 open  d7:740277s/5 open  e8:740651s/4 open  e6:741592s/4 open  e4:741981s/4 open  d6:745426s/4 open  f7:746015s/4 open
+    after g4: g6:568047s(f4)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 51%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[26 min] 2851 jobs, 35197 positions proven, 119 of 6441 nodes won, guess 729337s  g4:729337s/4 open  e6:771576s/4 open  f7:775146s/4 open  e8:775148s/4 open  e4:776601s/4 open  d6:780267s/4 open  d7:782131s/5 open
+    after g4: g6:560952s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[27 min] 2914 jobs, 35198 positions proven, 119 of 6594 nodes won, guess 297449s  e6:297449s/4 open  d6:780267s/4 open  e4:780395s/4 open  g4:782129s/4 open  d7:782131s/5 open  e8:785853s/4 open  f7:789977s/4 open
+    after e6: f7:189829s(g6)  f4:38767s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 51%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[28 min] 3042 jobs, 35198 positions proven, 120 of 6923 nodes won, guess 755750s  g4:755750s/4 open  e6:788291s/4 open  e4:789793s/4 open  e8:789907s/4 open  f7:789977s/4 open  f8:794831s/5 open  d7:802023s/5 open
+    after g4: g6:581270s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[29 min] 3181 jobs, 35199 positions proven, 123 of 7192 nodes won, guess 801947s  e6:801947s/4 open  d7:802023s/5 open  g4:802028s/4 open  e8:802396s/4 open  e4:805162s/4 open  f7:810635s/4 open  f8:812943s/5 open
+    after e6: f7:577904s(d6)  f4:38767s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 51%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[30 min] 3308 jobs, 35200 positions proven, 123 of 7518 nodes won, guess 816255s  e6:816255s/4 open  f8:816699s/5 open  e8:816897s/4 open  e4:816949s/4 open  g4:820226s/4 open  f7:824205s/4 open  d7:837125s/5 open
+    after e6: f7:588910s(d7)  f4:38767s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[31 min] 3454 jobs, 35200 positions proven, 123 of 7858 nodes won, guess 836148s  e4:836148s/4 open  e6:836155s/4 open  d7:837125s/5 open  e8:837418s/4 open  f8:840027s/5 open  g4:840509s/4 open  f7:850847s/4 open
+    after e4: f4:617694s(d6)  g4:25142s(h6)  g6:306s  f7:44s
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[32 min] 3558 jobs, 35202 positions proven, 124 of 8111 nodes won, guess 220793s  e6:220793s/4 open  e8:844358s/4 open  f8:844911s/5 open  g4:845570s/4 open  e4:847262s/4 open  f7:850847s/4 open  d7:855357s/5 open
+    after e6: f7:109619s(d6)  f4:60010s(g3)  h6:114s  d6:94s(f4)
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[33 min] 3622 jobs, 35203 positions proven, 124 of 8278 nodes won, guess 304280s  e6:304280s/4 open  e8:844358s/4 open  f8:844911s/5 open  g4:845570s/4 open  e4:847262s/4 open  f7:850847s/4 open  d7:855357s/5 open
+    after e6: f4:124231s(f8)  f7:109619s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 50%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[34 min] 3670 jobs, 35204 positions proven, 125 of 8396 nodes won, guess 321798s  e6:321798s/4 open  e8:844358s/4 open  f8:844911s/5 open  g4:845570s/4 open  e4:847262s/4 open  f7:850847s/4 open  d7:855357s/5 open
+    after e6: f4:137706s(d6)  f7:109619s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 50%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[35 min] 3712 jobs, 35205 positions proven, 125 of 8527 nodes won, guess 289656s  e6:289656s/4 open  e8:844358s/4 open  f8:844911s/5 open  g4:845570s/4 open  e4:847262s/4 open  f7:850847s/4 open  d7:855357s/5 open
+    after e6: f4:157744s(d6)  f7:64856s(i6)  h6:114s  d6:94s(f4)
+    time: engine, black 53%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[36 min] 3848 jobs, 35206 positions proven, 126 of 8856 nodes won, guess 230338s  e6:230338s/4 open  e8:844358s/4 open  f8:844911s/5 open  g4:845570s/4 open  e4:847262s/4 open  f7:850847s/4 open  d7:855357s/5 open
+    after e6: f4:112115s(f8)  f7:64856s(i6)  h6:114s  d6:94s(f4)
+    time: engine, black 53%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[37 min] 4005 jobs, 35209 positions proven, 133 of 9168 nodes won, guess 364273s  e6:364273s/4 open  e8:844358s/4 open  f8:844911s/5 open  g4:845570s/4 open  e4:847262s/4 open  f7:850847s/4 open  d7:855357s/5 open
+    after e6: f4:215142s(g3)  f7:64856s(i6)  h6:114s  d6:94s(f4)
+    time: engine, black 53%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[38 min] 4097 jobs, 35214 positions proven, 133 of 9365 nodes won, guess 763375s  e6:763375s/4 open  e8:844358s/4 open  f8:844911s/5 open  g4:845570s/4 open  e4:847262s/4 open  f7:850847s/4 open  d7:855357s/5 open
+    after e6: f7:549746s(d6)  f4:37254s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 53%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[39 min] 4209 jobs, 35216 positions proven, 134 of 9658 nodes won, guess 856735s  e4:856735s/4 open  e8:857001s/4 open  f8:857669s/5 open  g4:860100s/4 open  d7:868095s/5 open  d6:869127s/4 open  f7:869506s/4 open
+    after e4: f4:633531s(g3)  g4:25142s(h6)  g6:306s  f7:44s
+    time: engine, black 53%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[40 min] 4354 jobs, 35219 positions proven, 139 of 9973 nodes won, guess 641193s  e4:641193s/4 open  e6:803864s/4 open  g4:878275s/4 open  f8:878450s/5 open  d7:879203s/5 open  e8:880315s/4 open  d6:891480s/4 open
+    after e4: f4:467729s(f8)  g4:25142s(h6)  g6:306s  f7:44s
+    time: engine, black 53%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[41 min] 4490 jobs, 35225 positions proven, 139 of 10240 nodes won, guess 898758s  e8:898758s/4 open  e4:899057s/4 open  e6:899329s/4 open  h6:899771s/5 open  f7:901403s/4 open  f8:904018s/5 open  g4:905620s/4 open
+    after e8: g6:662900s(d7)  f7:24411s(d7)  f8:3058s  h6:979s
+    time: engine, black 53%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[42 min] 4581 jobs, 35226 positions proven, 141 of 10464 nodes won, guess 619647s  e8:619647s/4 open  e4:899057s/4 open  e6:899329s/4 open  h6:899771s/5 open  f7:901403s/4 open  f8:904018s/5 open  g4:905620s/4 open
+    after e8: g6:448199s(d7)  f7:24411s(d7)  f8:3058s  h6:979s
+    time: engine, black 53%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[43 min] 4727 jobs, 35228 positions proven, 145 of 10790 nodes won, guess 904620s  e4:904620s/4 open  e6:904852s/4 open  e8:905544s/4 open  g4:905620s/4 open  f7:906127s/4 open  h6:908339s/5 open  f8:911692s/5 open
+    after e4: f4:670366s(g6)  g4:25142s(h6)  g6:306s  f7:44s
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[44 min] 4852 jobs, 35228 positions proven, 145 of 11120 nodes won, guess 913783s  g4:913783s/4 open  e6:913914s/4 open  e4:914607s/4 open  f8:914806s/5 open  e8:915382s/4 open  f7:921375s/4 open  d7:923318s/5 open
+    after g4: g6:702834s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[45 min] 4951 jobs, 35235 positions proven, 145 of 11348 nodes won, guess 927218s  g4:927218s/4 open  e4:928996s/4 open  f7:929021s/4 open  e6:929320s/4 open  e8:935287s/4 open  f8:941305s/5 open  d7:942531s/5 open
+    after g4: g6:713169s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[46 min] 5113 jobs, 35235 positions proven, 149 of 11728 nodes won, guess 952842s  e8:952842s/4 open  e6:953441s/4 open  e4:953547s/4 open  g4:954039s/4 open  f7:956667s/4 open  h6:956832s/5 open  f8:960438s/5 open
+    after e8: g6:704502s(f8)  f7:24411s(d7)  f8:3058s  h6:979s
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[47 min] 5225 jobs, 35239 positions proven, 151 of 11992 nodes won, guess 956832s  h6:956832s/5 open  e8:957593s/4 open  e6:958897s/4 open  e4:960403s/4 open  f8:960438s/5 open  d7:960475s/5 open  g4:962055s/4 open
+    after h6: f4:402688s(g6)  e6:332505s(e4)  f5:765s  f7:49s  g6:14s
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[48 min] 5337 jobs, 35240 positions proven, 153 of 12263 nodes won, guess 811452s  h6:811452s/5 open  f7:839889s/4 open  e8:957593s/4 open  e6:958897s/4 open  e4:960403s/4 open  f8:960438s/5 open  d7:960475s/5 open
+    after h6: e6:532544s(e4)  f4:90818s(g6)  f5:765s  f7:49s  g6:14s
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[49 min] 5495 jobs, 35240 positions proven, 153 of 12629 nodes won, guess 974975s  e6:974975s/4 open  e8:975137s/4 open  f7:976810s/4 open  g4:977084s/4 open  e4:977332s/4 open  f8:978233s/5 open  d7:978547s/5 open
+    after e6: f7:693025s(d7)  f4:56744s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[50 min] 5632 jobs, 35243 positions proven, 158 of 12950 nodes won, guess 922994s  e8:922994s/4 open  e6:987451s/4 open  e4:987812s/4 open  f7:988679s/4 open  g4:992345s/4 open  d7:996878s/5 open  f8:998976s/5 open
+    after e8: g6:681542s(d7)  f7:24411s(d7)  f8:3058s  h6:979s
+    time: engine, black 52%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[51 min] 5781 jobs, 35244 positions proven, 158 of 13292 nodes won, guess 981954s  e6:981954s/4 open  e4:1000976s/4 open  e8:1003898s/4 open  g4:1005361s/4 open  d7:1005826s/5 open  f8:1006764s/5 open  f7:1009290s/4 open
+    after e6: f7:698394s(d7)  f4:56744s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 52%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[52 min] 5893 jobs, 35245 positions proven, 164 of 13512 nodes won, guess 518111s  g4:518111s/4 open  e6:1005386s/4 open  e8:1005423s/4 open  d7:1005826s/5 open  f8:1006764s/5 open  e4:1007272s/4 open  f7:1009290s/4 open
+    after g4: g6:398471s(h5)  e4:59s(e6)  f7:9s  f4:4s
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[53 min] 6000 jobs, 35246 positions proven, 165 of 13788 nodes won, guess 429599s  e8:429599s/4 open  e4:534079s/4 open  f7:1009290s/4 open  g4:1010662s/4 open  e6:1011791s/4 open  d7:1012294s/5 open  f8:1014139s/5 open
+    after e8: g6:302008s(e4)  f7:24411s(d7)  f8:3058s  h6:979s
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[54 min] 6109 jobs, 35249 positions proven, 165 of 14047 nodes won, guess 1020219s  e6:1020219s/4 open  d7:1020944s/5 open  h6:1021627s/5 open  e8:1022239s/4 open  e4:1022272s/4 open  g4:1023146s/4 open  d6:1025003s/4 open
+    after e6: f7:727828s(d7)  f4:56744s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[55 min] 6220 jobs, 35250 positions proven, 165 of 14310 nodes won, guess 962665s  e8:962665s/4 open  e4:1030225s/4 open  e6:1030329s/4 open  d7:1031067s/5 open  g4:1033585s/4 open  f7:1033630s/4 open  f8:1034890s/5 open
+    after e8: g6:712059s(h7)  f7:24411s(d7)  f8:3058s  h6:979s
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[56 min] 6272 jobs, 35250 positions proven, 165 of 14448 nodes won, guess 544789s  e8:544789s/4 open  e4:1030225s/4 open  e6:1030329s/4 open  d7:1031067s/5 open  g4:1033585s/4 open  f7:1033630s/4 open  f8:1034890s/5 open
+    after e8: f7:295512s(d7)  g6:119515s(h7)  f8:3058s  h6:979s
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[57 min] 6308 jobs, 35250 positions proven, 165 of 14556 nodes won, guess 621873s  e8:621873s/4 open  e4:1030225s/4 open  e6:1030329s/4 open  d7:1031067s/5 open  g4:1033585s/4 open  f7:1033630s/4 open  f8:1034890s/5 open
+    after e8: f7:354808s(d6)  g6:119515s(h7)  f8:3058s  h6:979s
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[58 min] 6381 jobs, 35250 positions proven, 165 of 14781 nodes won, guess 734394s  e8:734394s/4 open  e4:1030225s/4 open  e6:1030329s/4 open  d7:1031067s/5 open  g4:1033585s/4 open  f7:1033630s/4 open  f8:1034890s/5 open
+    after e8: f7:441362s(h6)  g6:119515s(h7)  f8:3058s  h6:979s
+    time: engine, black 51%, engine, white 41%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[59 min] 6504 jobs, 35257 positions proven, 169 of 15045 nodes won, guess 612882s  e8:612882s/4 open  e4:1030225s/4 open  e6:1030329s/4 open  d7:1031067s/5 open  g4:1033585s/4 open  f7:1033630s/4 open  f8:1034890s/5 open
+    after e8: f7:402550s(g7)  g6:64856s(f4)  f8:3058s  h6:979s
+    time: engine, black 53%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[60 min] 6600 jobs, 35258 positions proven, 169 of 15244 nodes won, guess 832546s  e8:832546s/4 open  e4:1030225s/4 open  e6:1030329s/4 open  d7:1031067s/5 open  g4:1033585s/4 open  f7:1033630s/4 open  f8:1034890s/5 open
+    after e8: f7:571522s(g7)  g6:64856s(f4)  f8:3058s  h6:979s
+    time: engine, black 53%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[61 min] 6729 jobs, 35258 positions proven, 169 of 15544 nodes won, guess 701481s  e8:701481s/4 open  d6:959606s/4 open  e4:1030225s/4 open  e6:1030329s/4 open  d7:1031067s/5 open  g4:1033585s/4 open  f7:1033630s/4 open
+    after e8: f7:470703s(d6)  g6:64856s(f4)  f8:3058s  h6:979s
+    time: engine, black 53%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[62 min] 6877 jobs, 35258 positions proven, 169 of 15886 nodes won, guess 1008946s  f7:1008946s/4 open  f8:1034890s/5 open  e8:1035202s/4 open  g4:1035637s/4 open  e6:1036430s/4 open  e4:1038005s/4 open  h6:1039290s/5 open
+    after f7: f8:756785s(f4)  g6:16621s(f4)  e6:2163s  h6:541s
+    time: engine, black 53%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[63 min] 6976 jobs, 35259 positions proven, 169 of 16124 nodes won, guess 1053284s  f8:1053284s/5 open  e8:1054246s/4 open  e6:1054802s/4 open  e4:1056362s/4 open  g4:1057001s/4 open  d7:1059788s/5 open  f7:1060157s/4 open
+    after f8: f7:758020s(e9)  e8:43645s(e9)  f5:6588s  g8:1420s  e6:541s
+    time: engine, black 53%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[64 min] 7075 jobs, 35260 positions proven, 169 of 16361 nodes won, guess 1060642s  e8:1060642s/4 open  e6:1061345s/4 open  e4:1064156s/4 open  f8:1068510s/5 open  g4:1069423s/4 open  d6:1074090s/4 open  d7:1081636s/5 open
+    after e8: f7:746980s(h6)  g6:64856s(f4)  f8:3058s  h6:979s
+    time: engine, black 53%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[65 min] 7205 jobs, 35262 positions proven, 169 of 16664 nodes won, guess 1067720s  e6:1067720s/4 open  f8:1068510s/5 open  e4:1069021s/4 open  g4:1069423s/4 open  e8:1072850s/4 open  d6:1074090s/4 open  d7:1081636s/5 open
+    after e6: f7:764368s(g6)  f4:56744s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 53%, engine, white 40%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[66 min] 7275 jobs, 35283 positions proven, 176 of 16779 nodes won, guess 1001847s  g4:1001847s/4 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:770375s(f4)  e4:259s(e6)  f7:9s  f4:4s
+    time: engine, black 52%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[67 min] 7335 jobs, 35379 positions proven, 197 of 16816 nodes won, guess 1001576s  g4:1001576s/3 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:770375s(f4)  f7:60s(e4)  f4:4s
+    time: engine, black 52%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[68 min] 7362 jobs, 35415 positions proven, 198 of 16841 nodes won, guess 1001658s  g4:1001658s/3 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:770375s(f4)  f7:124s(e4)  f4:4s
+    time: engine, black 52%, engine, white 39%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[69 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[70 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[71 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[72 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[73 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[74 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[75 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[76 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[77 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[78 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[79 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[80 min] 7415 jobs, 35480 positions proven, 215 of 16864 nodes won, guess 84332s  g4:84332s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open  d7:1081636s/5 open
+    after g4: g6:64856s(f3)  f4:11s(g3)
+    time: engine, black 53%, engine, white 38%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[81 min] 7516 jobs, 35485 positions proven, 223 of 17055 nodes won, guess 337238s  f4:337238s/4 open  g4:388211s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open
+    after f4: h6:246170s(e4)  f5:13051s(h6)  f7:139s  g4:50s
+    time: engine, black 57%, engine, white 35%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[82 min] 7633 jobs, 35492 positions proven, 227 of 17348 nodes won, guess 153106s  f4:153106s/4 open  g4:694624s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open
+    after f4: h6:91237s(f5)  f5:26344s(h6)  f7:139s  g4:50s
+    time: engine, black 57%, engine, white 35%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[83 min] 7737 jobs, 35492 positions proven, 235 of 17585 nodes won, guess 699555s  f4:699555s/4 open  g4:707240s/2 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  e6:1074173s/4 open  f8:1075047s/5 open
+    after f4: h6:505010s(f7)  f5:32917s(h6)  f7:139s  g4:50s
+    time: engine, black 57%, engine, white 35%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[84 min] 7872 jobs, 35507 positions proven, 238 of 17844 nodes won, guess 374408s  f4:374408s/4 open  g4:860702s/2 open  e6:1063791s/4 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  f8:1075047s/5 open
+    after f4: h6:254897s(f7)  f5:32917s(h6)  f7:139s  g4:50s
+    time: engine, black 56%, engine, white 35%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[85 min] 8016 jobs, 35514 positions proven, 241 of 18177 nodes won, guess 911789s  f4:911789s/4 open  g4:972695s/2 open  e6:1063791s/4 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  f8:1075047s/5 open
+    after f4: h6:668267s(f5)  f5:32917s(h6)  f7:139s  g4:50s
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[86 min] 8131 jobs, 35520 positions proven, 247 of 18413 nodes won, guess 837109s  f4:837109s/4 open  e6:1063791s/4 open  e8:1072850s/4 open  e4:1073237s/4 open  d6:1074090s/4 open  g4:1074242s/2 open  f8:1075047s/5 open
+    after f4: h6:610820s(g4)  f5:32917s(h6)  f7:139s  g4:50s
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[87 min] 8245 jobs, 35520 positions proven, 249 of 18672 nodes won, guess 1056949s  e4:1056949s/4 open  f8:1075884s/5 open  e8:1076112s/4 open  e6:1076134s/4 open  f4:1079648s/4 open  d7:1081636s/5 open  f7:1085214s/4 open
+    after e4: f4:787542s(e9)  g4:25142s(h6)  g6:306s  f7:44s
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[88 min] 8392 jobs, 35520 positions proven, 249 of 19044 nodes won, guess 1098237s  e8:1098237s/4 open  g4:1098819s/2 open  e4:1098982s/4 open  e6:1099225s/4 open  f8:1100780s/5 open  d6:1101564s/4 open  d7:1103345s/5 open
+    after e8: f7:775900s(g7)  g6:64856s(f4)  f8:3058s  h6:979s
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[89 min] 8527 jobs, 35524 positions proven, 253 of 19326 nodes won, guess 676284s  f8:676284s/5 open  e6:688658s/4 open  e8:1100943s/4 open  d6:1101564s/4 open  e4:1102724s/4 open  d7:1103345s/5 open  f4:1106601s/4 open
+    after f8: f7:468020s(e9)  e8:43645s(e9)  f5:6588s  g8:1420s  e6:541s
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[90 min] 8630 jobs, 35525 positions proven, 253 of 19565 nodes won, guess 723527s  e6:723527s/4 open  e8:1100943s/4 open  d6:1101564s/4 open  e4:1102724s/4 open  d7:1103345s/5 open  f4:1106601s/4 open  f8:1106788s/5 open
+    after e6: f7:499604s(g7)  f4:56744s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[91 min] 8736 jobs, 35529 positions proven, 253 of 19811 nodes won, guess 1102724s  e4:1102724s/4 open  e8:1103186s/4 open  d7:1103345s/5 open  e6:1104549s/4 open  d6:1105594s/4 open  f4:1106601s/4 open  f8:1106788s/5 open
+    after e4: f4:822753s(f8)  g4:25142s(h6)  g6:306s  f7:44s
+    time: engine, black 55%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[92 min] 8850 jobs, 35529 positions proven, 257 of 20051 nodes won, guess 1110100s  g4:1110100s/2 open  e4:1110590s/4 open  f8:1111364s/5 open  e8:1111569s/4 open  e6:1111863s/4 open  f4:1115213s/4 open  d6:1115737s/4 open
+    after g4: g6:853909s(h5)  f4:11s(g3)
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[93 min] 8929 jobs, 35529 positions proven, 258 of 20236 nodes won, guess 1117290s  g4:1117290s/2 open  f8:1117300s/5 open  e6:1117600s/4 open  e4:1118175s/4 open  f7:1118807s/4 open  f4:1118900s/4 open  d7:1118905s/5 open
+    after g4: g6:859439s(h5)  f4:11s(g3)
+    time: engine, black 55%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[94 min] 8992 jobs, 35531 positions proven, 258 of 20428 nodes won, guess 1123572s  f4:1123572s/4 open  g4:1123618s/2 open  f8:1123711s/5 open  e6:1124692s/4 open  e8:1124914s/4 open  h6:1126125s/5 open  e4:1126741s/4 open
+    after f4: h6:831177s(d7)  f5:32917s(h6)  f7:139s  g4:50s
+    time: engine, black 55%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[95 min] 9067 jobs, 35531 positions proven, 258 of 20644 nodes won, guess 1133892s  f4:1133892s/4 open  e6:1134093s/4 open  f7:1134798s/4 open  d6:1134944s/4 open  e8:1135153s/4 open  h6:1136316s/5 open  f8:1136792s/5 open
+    after f4: h6:839115s(f7)  f5:32917s(h6)  f7:139s  g4:50s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[96 min] 9162 jobs, 35538 positions proven, 262 of 20880 nodes won, guess 407166s  e8:407166s/4 open  e4:1138396s/4 open  f8:1139027s/5 open  d6:1139485s/4 open  g4:1139738s/2 open  f4:1139928s/4 open  e6:1140731s/4 open
+    after e8: f7:244307s(h6)  g6:64856s(f4)  f8:3058s  h6:979s
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[97 min] 9303 jobs, 35539 positions proven, 265 of 21195 nodes won, guess 539021s  f4:539021s/4 open  e6:975794s/4 open  e4:1144541s/4 open  g4:1145055s/2 open  e8:1145319s/4 open  d6:1151744s/4 open  f8:1155514s/5 open
+    after f4: h6:381522s(e4)  f5:32917s(h6)  f7:139s  g4:50s
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[98 min] 9417 jobs, 35543 positions proven, 265 of 21457 nodes won, guess 855947s  e6:855947s/4 open  e8:1148429s/4 open  f4:1151198s/4 open  d6:1151744s/4 open  e4:1152665s/4 open  g4:1152741s/2 open  f8:1155514s/5 open
+    after e6: f7:601465s(h6)  f4:56744s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[99 min] 9531 jobs, 35548 positions proven, 266 of 21731 nodes won, guess 1081950s  e6:1081950s/4 open  e4:1152665s/4 open  g4:1152741s/2 open  f4:1154952s/4 open  f8:1155514s/5 open  e8:1155793s/4 open  d7:1155829s/5 open
+    after e6: f7:775314s(h6)  f4:56744s(d6)  h6:114s  d6:94s(f4)
+    time: engine, black 55%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[100 min] 9645 jobs, 35548 positions proven, 266 of 22028 nodes won, guess 1092927s  e8:1092927s/4 open  f4:1158310s/4 open  f8:1158381s/5 open  e4:1158441s/4 open  d7:1159264s/5 open  g4:1159431s/2 open  f7:1161911s/4 open
+    after e8: f7:771815s(d7)  g6:64856s(f4)  f8:3058s  h6:979s
+    time: engine, black 55%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[101 min] 9776 jobs, 35548 positions proven, 266 of 22366 nodes won, guess 945817s  f4:945817s/4 open  e8:949453s/4 open  e6:1167102s/4 open  e4:1168080s/4 open  h6:1168379s/5 open  g4:1168442s/2 open  f8:1168939s/5 open
+    after f4: h6:694442s(f7)  f5:32917s(h6)  f7:139s  g4:50s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[102 min] 9849 jobs, 35548 positions proven, 266 of 22599 nodes won, guess 1172564s  f4:1172564s/4 open  f7:1172720s/4 open  e4:1173300s/4 open  e6:1173829s/4 open  g4:1174317s/2 open  f8:1176351s/5 open  d7:1179584s/5 open
+    after f4: h6:868863s(f5)  f5:32917s(h6)  f7:139s  g4:50s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[103 min] 9913 jobs, 35548 positions proven, 266 of 22761 nodes won, guess 440603s  e4:440603s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open  f7:1181496s/4 open
+    after e4: f4:295060s(g3)  g4:43512s(d6)  g6:306s  f7:44s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[104 min] 9977 jobs, 35556 positions proven, 266 of 22900 nodes won, guess 654509s  e4:654509s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open  f7:1181496s/4 open
+    after e4: f4:459603s(g3)  g4:43512s(d6)  g6:306s  f7:44s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[105 min] 10105 jobs, 35556 positions proven, 266 of 23196 nodes won, guess 713997s  e8:713997s/4 open  e4:830843s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open
+    after e8: g6:480330s(f4)  f7:64856s(f8)  f8:3058s  h6:979s
+    time: engine, black 56%, engine, white 36%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[106 min] 10239 jobs, 35557 positions proven, 271 of 23453 nodes won, guess 962846s  e4:962846s/4 open  e8:971055s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open
+    after e4: f4:696785s(g3)  g4:43512s(d6)  g6:306s  f7:44s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[107 min] 10348 jobs, 35557 positions proven, 273 of 23682 nodes won, guess 1094546s  e8:1094546s/4 open  e4:1102658s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open
+    after e8: g6:773061s(e6)  f7:64856s(f8)  f8:3058s  h6:979s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[108 min] 10491 jobs, 35558 positions proven, 281 of 23923 nodes won, guess 921239s  e4:921239s/4 open  e8:1096516s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open
+    after e4: f4:664780s(g3)  g4:43512s(d6)  g6:306s  f7:44s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[109 min] 10588 jobs, 35559 positions proven, 281 of 24130 nodes won, guess 1115491s  e8:1115491s/4 open  e4:1134395s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open
+    after e8: g6:789172s(f8)  f7:64856s(f8)  f8:3058s  h6:979s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[110 min] 10682 jobs, 35559 positions proven, 281 of 24346 nodes won, guess 880005s  e8:880005s/4 open  e4:1169999s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open
+    after e8: g6:608029s(h6)  f7:64856s(f8)  f8:3058s  h6:979s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[111 min] 10817 jobs, 35560 positions proven, 282 of 24668 nodes won, guess 1111083s  e8:1111083s/4 open  e4:1169999s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open
+    after e8: g6:785781s(f4)  f7:64856s(f8)  f8:3058s  h6:979s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[112 min] 10892 jobs, 35562 positions proven, 284 of 24820 nodes won, guess 915757s  e8:915757s/4 open  e4:1169999s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open
+    after e8: g6:635530s(f4)  f7:64856s(f8)  f8:3058s  h6:979s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[113 min] 11009 jobs, 35562 positions proven, 285 of 25099 nodes won, guess 1169202s  e8:1169202s/4 open  e4:1169999s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open
+    after e8: g6:830488s(f8)  f7:64856s(f8)  f8:3058s  h6:979s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+[114 min] 11096 jobs, 35562 positions proven, 285 of 25325 nodes won, guess 1177461s  e8:1177461s/4 open  e4:1179271s/4 open  f8:1179297s/5 open  e6:1179456s/4 open  d7:1179584s/5 open  f4:1180270s/4 open  d6:1180831s/4 open
+    after e8: g6:836841s(h6)  f7:64856s(f8)  f8:3058s  h6:979s
+    time: engine, black 55%, engine, white 37%, prover, one position 8%, prover, best replies 0%, prover, all replies 0%
+time is up

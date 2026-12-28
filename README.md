@@ -136,6 +136,7 @@ build/prove11 --guide net/guide11.net --seconds 600 --threads 4 --book my.book -
 | `tools/duel.py` | 엔진이 백을 잡고 증명서대로 두는 흑과 두게 하는 도구. [65판의 기보](docs/rapfi_games.txt) |
 | `tools/rapfi.py`, `rapfi_11x11.patch` | 위의 도구들이 엔진과 대화하는 부분, 엔진을 11×11에서 쓰게 하는 수정 |
 | `tools/check.py` | 읽기 쉽게 쓴 두 번째 채점기 |
+| `tools/check_book.py` | 수첩의 국면마다 증명서를 만들어 채점한다. 끝나지 않은 탐색이 남긴 수첩이 정말 흑 필승인지 볼 때 쓴다 |
 | `formal/` | 세 번째 채점기: 채점기가 옳다는 것 자체를 Coq로 증명했다 |
 | `lean/` | 네 번째 채점기: 규칙의 정의부터 증명까지 Lean으로 처음부터 다시 썼다 |
 | `web/page/index.html` | 증명된 흑과 직접 두어 보는 페이지. 두 번 눌러 열면 된다. `web/`의 나머지는 이 페이지를 만드는 도구다 |
